@@ -1,0 +1,3245 @@
+{
+  "catalog": {
+    "schemaVersion": 1,
+    "id": "M02",
+    "title": "Électrotechnique et machines électriques",
+    "description": "Chapitrage initial conservé depuis la structure de la v4 : triphasé, transformateurs, machines à courant continu, machines synchrones et moteurs asynchrones. Les contenus sont approfondis et les limites des modèles sont explicitées.",
+    "level": "intermediate",
+    "lessons": [
+      {
+        "id": "M02-L01",
+        "title": "Systèmes triphasés équilibrés",
+        "estimatedMinutes": 100,
+        "status": "developed"
+      },
+      {
+        "id": "M02-L02",
+        "title": "Transformateurs monophasés et triphasés",
+        "estimatedMinutes": 110,
+        "status": "developed"
+      },
+      {
+        "id": "M02-L03",
+        "title": "Machines à courant continu (MCC)",
+        "estimatedMinutes": 110,
+        "status": "developed"
+      },
+      {
+        "id": "M02-L04",
+        "title": "Champ tournant et machines synchrones",
+        "estimatedMinutes": 110,
+        "status": "developed"
+      },
+      {
+        "id": "M02-L05",
+        "title": "Moteurs asynchrones triphasés (MAS)",
+        "estimatedMinutes": 120,
+        "status": "developed"
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "schemaVersion": 1,
+      "id": "M02-L01",
+      "moduleId": "M02",
+      "title": "Systèmes triphasés équilibrés",
+      "level": "intermediate",
+      "estimatedMinutes": 100,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Décrire un système triphasé équilibré et ses grandeurs.",
+        "Appliquer les relations étoile et triangle.",
+        "Calculer les puissances active, réactive et apparente.",
+        "Établir un bilan de puissances selon Boucherot.",
+        "Calculer une compensation du facteur de puissance.",
+        "Choisir un couplage à partir d’une plaque signalétique et de la tension réseau."
+      ],
+      "prerequisites": [
+        "Nombres complexes et représentation sinusoïdale.",
+        "Puissances en régime alternatif monophasé.",
+        "Trigonométrie et calcul vectoriel élémentaire."
+      ],
+      "sections": [
+        {
+          "id": "three-phase",
+          "type": "course",
+          "title": "1. Définition d’un système triphasé",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un système triphasé est constitué de trois grandeurs sinusoïdales de même fréquence et généralement de même amplitude, décalées les unes par rapport aux autres de 120° électriques. Dans un système équilibré, les trois tensions simples ont la même valeur efficace et leur somme instantanée est nulle. Cette propriété permet de transporter la puissance avec trois conducteurs de phase et, selon le réseau, un conducteur neutre."
+            },
+            {
+              "kind": "formula",
+              "text": "v₁=V̂ sin(ωt) ; v₂=V̂ sin(ωt−120°) ; v₃=V̂ sin(ωt−240°)",
+              "explanation": "Écriture d'un système équilibré direct, avec une convention de phase fixée. Le sens de succession des phases dépend de l'ordre retenu."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le terme tension simple désigne la tension entre une phase et le neutre (phase-neutre). La tension composée est mesurée entre deux phases (phase-phase). Le courant de ligne circule dans un conducteur de ligne ; le courant de phase traverse un enroulement ou une impédance de phase."
+            },
+            {
+              "kind": "callout",
+              "text": "Toujours préciser si une valeur est simple ou composée et si elle est efficace ou maximale. Une confusion entre ces grandeurs conduit fréquemment à une erreur d'un facteur √3 ou √2."
+            }
+          ]
+        },
+        {
+          "id": "star",
+          "type": "course",
+          "title": "2. Couplage étoile (Y)",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "En étoile, une extrémité de chacun des trois récepteurs est reliée à un point commun appelé point étoile. Si ce point est relié au neutre de la source, on dispose d'un neutre accessible. Pour une charge équilibrée, les tensions simples sont les tensions aux bornes des impédances de phase et les courants de ligne sont égaux aux courants de phase."
+            },
+            {
+              "kind": "formula",
+              "text": "Étoile équilibrée : Uligne=√3 Uph ; Iligne=Iph",
+              "explanation": "Les tensions de phase sont décalées de 120° ; la tension composée est la différence vectorielle de deux tensions simples."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Exemple de couplage étoile",
+              "steps": [
+                "Un réseau fournit 400 V entre phases.",
+                "La tension simple vaut Uph=400/√3≈230,9 V.",
+                "Chaque impédance de phase reçoit environ 231 V si le réseau est équilibré et le neutre de référence approprié."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dans une charge équilibrée, le courant dans le neutre est nul en régime sinusoïdal idéal car la somme vectorielle des trois courants est nulle. En présence de déséquilibre ou d'harmoniques, notamment certains harmoniques triples, le courant de neutre peut ne plus être nul."
+            },
+            {
+              "kind": "callout",
+              "text": "La relation Uligne=√3 Uph suppose un système triphasé équilibré et la définition usuelle des tensions de ligne et de phase."
+            }
+          ]
+        },
+        {
+          "id": "delta",
+          "type": "course",
+          "title": "3. Couplage triangle (Δ)",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "En triangle, les trois impédances sont raccordées bout à bout pour former une boucle fermée. Chaque impédance est directement soumise à une tension composée. Le courant de ligne est la différence vectorielle de deux courants de phase adjacents ; en régime équilibré, sa valeur efficace est √3 fois le courant de phase."
+            },
+            {
+              "kind": "formula",
+              "text": "Triangle équilibré : Uligne=Uph ; Iligne=√3 Iph",
+              "explanation": "Le facteur √3 provient de la composition vectorielle de deux courants de phase décalés de 120°."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Courant dans un triangle",
+              "steps": [
+                "La tension composée est 400 V et chaque impédance vaut 20 Ω, supposée résistive.",
+                "Chaque branche reçoit 400 V ; Iph=400/20=20 A.",
+                "Le courant de ligne vaut Iligne=√3×20≈34,6 A."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le choix étoile ou triangle dépend des caractéristiques nominales du récepteur et de la tension du réseau. Pour un moteur, il faut lire la plaque signalétique : le couplage ne doit jamais être choisi uniquement à partir d'une règle mémorisée."
+            },
+            {
+              "kind": "callout",
+              "text": "Un moteur marqué 230/400 V Δ/Y est généralement couplé en triangle sur un réseau 230 V entre phases et en étoile sur un réseau 400 V entre phases, sous réserve de la plaque et des prescriptions du constructeur."
+            }
+          ]
+        },
+        {
+          "id": "power",
+          "type": "course",
+          "title": "4. Puissances en triphasé équilibré",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "En régime sinusoïdal, la puissance active P correspond à la puissance moyenne convertie ou dissipée. La puissance réactive Q caractérise les échanges périodiques d'énergie avec les éléments inductifs et capacitifs. La puissance apparente S est le produit des valeurs efficaces de tension et de courant selon le système considéré."
+            },
+            {
+              "kind": "formula",
+              "text": "P=√3 Uligne Iligne cosφ ; Q=√3 Uligne Iligne sinφ ; S=√3 Uligne Iligne",
+              "explanation": "Formules d'un système triphasé équilibré sinusoïdal, Uligne et Iligne étant les valeurs efficaces de ligne."
+            },
+            {
+              "kind": "formula",
+              "text": "S²=P²+Q² ; cosφ=P/S",
+              "explanation": "Triangle des puissances en régime sinusoïdal avec les conventions usuelles."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Puissance active absorbée",
+              "steps": [
+                "Uligne=400 V, Iligne=10 A et cosφ=0,8.",
+                "P=√3×400×10×0,8≈5 543 W.",
+                "S=√3×400×10≈6 928 VA.",
+                "Q=√(S²−P²)≈4 157 var si le facteur de puissance est inductif."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Ne pas mélanger la formule monophasée P=UI cosφ avec la formule triphasée. La formule √3 utilise les grandeurs de ligne d'un système équilibré."
+            }
+          ]
+        },
+        {
+          "id": "boucherot",
+          "type": "course",
+          "title": "5. Théorème de Boucherot et bilan des puissances",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Dans une installation comportant plusieurs récepteurs, les puissances actives s'additionnent : Ptot=ΣPi. Les puissances réactives s'additionnent algébriquement : Qtot=ΣQi, en respectant le signe et la convention des charges. La puissance apparente totale se calcule ensuite à partir de Ptot et Qtot ; elle n'est généralement pas la somme arithmétique des puissances apparentes individuelles."
+            },
+            {
+              "kind": "formula",
+              "text": "Ptot=ΣPi ; Qtot=ΣQi ; Stot=√(Ptot²+Qtot²)",
+              "explanation": "Pour un bilan sinusoïdal où les puissances actives et réactives sont définies avec des conventions cohérentes."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Bilan de deux récepteurs",
+              "steps": [
+                "Récepteur 1 : P1=4 kW et Q1=3 kvar inductif.",
+                "Récepteur 2 : P2=2 kW et Q2=−1 kvar capacitif.",
+                "Ptot=6 kW ; Qtot=2 kvar inductif.",
+                "Stot=√(6²+2²)=√40≈6,32 kVA."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Le signe de Q est important : une charge inductive absorbe généralement Q positif avec la convention récepteur ; une charge capacitive fournit une compensation et peut être représentée par Q négatif."
+            }
+          ]
+        },
+        {
+          "id": "power-factor",
+          "type": "course",
+          "title": "6. Facteur de puissance et compensation",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le facteur de puissance cosφ indique la part de la puissance apparente transformée en puissance active en régime sinusoïdal. Un facteur de puissance faible entraîne, pour une même puissance active et une même tension, un courant plus important. Cela augmente les pertes Joule et peut mobiliser inutilement la capacité du réseau."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Une batterie de condensateurs installée en parallèle fournit une puissance réactive capacitive qui compense une partie de la puissance réactive demandée par les récepteurs inductifs. La puissance active utile n'est pas augmentée par cette compensation ; le courant appelé au réseau diminue généralement."
+            },
+            {
+              "kind": "formula",
+              "text": "Qc=P(tanφ₁−tanφ₂)",
+              "explanation": "Puissance réactive capacitive nécessaire pour passer du facteur de puissance initial cosφ₁ au facteur cible cosφ₂, sous les hypothèses usuelles d'une compensation parallèle."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Calcul de compensation",
+              "steps": [
+                "P=10 kW ; cosφ₁=0,70 et cosφ₂=0,95.",
+                "φ₁≈45,57° et tanφ₁≈1,020 ; tanφ₂≈0,329.",
+                "Qc≈10×(1,020−0,329)=6,91 kvar."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Une surcompensation peut rendre l'installation capacitive et provoquer des surtensions ou des problèmes de résonance. Le dimensionnement réel doit considérer les harmoniques, les paliers et les prescriptions du réseau."
+            }
+          ]
+        },
+        {
+          "id": "measurement",
+          "type": "course",
+          "title": "7. Mesure et méthode de résolution",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour analyser une installation triphasée, identifier d'abord le type de réseau, le couplage et les valeurs de ligne ou de phase. Vérifier ensuite si la charge est équilibrée et si les signaux sont sinusoïdaux. Choisir les formules en conséquence."
+            },
+            {
+              "kind": "bullet",
+              "text": "Un voltmètre entre deux phases mesure une tension composée ; entre phase et neutre, il mesure une tension simple."
+            },
+            {
+              "kind": "bullet",
+              "text": "Un ampèremètre placé dans un conducteur de ligne mesure le courant de ligne."
+            },
+            {
+              "kind": "bullet",
+              "text": "Un analyseur de réseau peut mesurer P, Q, S, cosφ et les harmoniques ; les résultats doivent être interprétés selon la méthode de mesure."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Procédure pour un exercice de puissance",
+              "steps": [
+                "Relever Uligne, Iligne et cosφ.",
+                "Vérifier que le système est équilibré et sinusoïdal.",
+                "Écrire la formule littérale P=√3 Uligne Iligne cosφ.",
+                "Convertir les unités, calculer puis donner W ou kW.",
+                "Contrôler l'ordre de grandeur avec S=√3 Uligne Iligne et P≤S."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Les mesures sur un réseau triphasé réel sont dangereuses. Elles doivent être effectuées par une personne habilitée, avec appareils et catégories de mesure adaptés, procédures de consignation et équipements de protection."
+            }
+          ]
+        },
+        {
+          "id": "summary",
+          "type": "course",
+          "title": "8. Synthèse et choix du couplage",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Les systèmes triphasés équilibrés reposent sur trois phases décalées de 120°. En étoile, Uligne=√3 Uph et Iligne=Iph ; en triangle, Uligne=Uph et Iligne=√3 Iph. Les puissances s'expriment avec les grandeurs de ligne. Le théorème de Boucherot permet de faire le bilan actif et réactif de plusieurs récepteurs, puis de dimensionner une compensation du facteur de puissance."
+            },
+            {
+              "kind": "professional_application",
+              "text": "Le technicien doit savoir lire une plaque moteur, vérifier le couplage compatible avec le réseau, calculer les courants et puissances, et repérer une compensation réactive inadaptée.",
+              "title": "Compétences attendues"
+            },
+            {
+              "kind": "callout",
+              "text": "Avant tout raccordement, se référer à la plaque signalétique, au schéma constructeur, aux protections et aux règles locales. Les calculs pédagogiques ne remplacent pas une vérification de sécurité."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Systèmes triphasés équilibrés",
+              "text": "Précise si U désigne la tension composée (souvent 400 V) ou si V désigne la tension simple (souvent 230 V) dans un réseau 230/400 V, 50 Hz. La relation P=√3·U·I·cosφ suppose un système triphasé équilibré et U composée. Contrôle les unités et le facteur de puissance. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Systèmes triphasés équilibrés",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Systèmes triphasés équilibrés\"><title>Systèmes triphasés équilibrés</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Systèmes triphasés équilibrés</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Réseau triphasé</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">L1</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">L2</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">L3</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Charge équilibrée</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">P = √3 U I cos φ</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un réseau triphasé équilibré présente Uligne=400 V. Calculer la tension simple en étoile.",
+          "correction": {
+            "answer": "Uph=400/√3≈230,9 V.",
+            "explanation": "En étoile, Uligne=√3 Uph."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une charge étoile équilibrée a une impédance de phase de 23 Ω sous 230 V simple. Calculer le courant de ligne.",
+          "correction": {
+            "answer": "Iph=230/23=10 A ; en étoile Iligne=Iph=10 A.",
+            "explanation": "La tension de phase est 230 V et le courant de ligne est égal au courant de phase."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une charge triangle présente 400 V entre phases et une impédance de branche de 40 Ω. Calculer le courant de ligne si la charge est résistive.",
+          "correction": {
+            "answer": "Iph=400/40=10 A ; Iligne=√3×10≈17,32 A.",
+            "explanation": "En triangle chaque branche reçoit la tension composée."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Calculer P pour Uligne=400 V, Iligne=8 A et cosφ=0,75.",
+          "correction": {
+            "answer": "P=√3×400×8×0,75≈4 157 W, soit 4,16 kW.",
+            "explanation": "Utiliser la formule triphasée équilibrée avec les grandeurs de ligne."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Deux récepteurs ont (P1,Q1)=(5 kW, 3 kvar) et (P2,Q2)=(2 kW, −1 kvar). Calculer Ptot, Qtot et Stot.",
+          "correction": {
+            "answer": "Ptot=7 kW ; Qtot=2 kvar ; Stot=√(49+4)=√53≈7,28 kVA.",
+            "explanation": "Additionner algébriquement Q, puis calculer S à partir de P et Q."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Une installation absorbe P=15 kW. Son facteur de puissance passe de 0,8 à 0,95. Estimer Qc avec tanφ1≈0,75 et tanφ2≈0,329.",
+          "correction": {
+            "answer": "Qc=15×(0,75−0,329)=6,315 kvar, soit environ 6,32 kvar.",
+            "explanation": "La compensation demandée est la différence entre les puissances réactives initiale et cible."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "written",
+          "difficulty": 3,
+          "prompt": "Pourquoi le courant dans le neutre est-il nul dans une charge triphasée équilibrée idéale ?",
+          "correction": {
+            "answer": "Parce que les trois courants de même amplitude décalés de 120° ont une somme vectorielle instantanée nulle.",
+            "explanation": "La propriété suppose l’équilibre ; elle n’est plus garantie en cas de déséquilibre ou d’harmoniques."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "written",
+          "difficulty": 3,
+          "prompt": "Un moteur porte la plaque 230/400 V Δ/Y. Quel couplage choisir sur un réseau 400 V entre phases ?",
+          "correction": {
+            "answer": "Le couplage étoile Y, sous réserve de la plaque complète et des consignes constructeur.",
+            "explanation": "En étoile, chaque enroulement reçoit 400/√3≈230 V, correspondant à sa tension nominale de phase."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Dans un système triphasé équilibré, le décalage entre phases est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "90°",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            },
+            {
+              "id": "b",
+              "text": "120°",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "c",
+              "text": "180°",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Les trois grandeurs sinusoïdales sont décalées de 120° électriques."
+        },
+        {
+          "id": "Q2",
+          "prompt": "En étoile, la relation des tensions est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Uligne=Uph",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            },
+            {
+              "id": "b",
+              "text": "Uligne=√3 Uph",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "c",
+              "text": "Uligne=3 Uph",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "La tension composée est √3 fois la tension simple."
+        },
+        {
+          "id": "Q3",
+          "prompt": "En triangle, le courant de ligne vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Iph",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            },
+            {
+              "id": "b",
+              "text": "√3 Iph",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "c",
+              "text": "Iph/√3",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Le courant de ligne est la différence vectorielle de deux courants de branche."
+        },
+        {
+          "id": "Q4",
+          "prompt": "La puissance active triphasée équilibrée vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "√3 Uligne Iligne cosφ",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "Uligne Iligne sinφ",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            },
+            {
+              "id": "c",
+              "text": "3 Uligne Iligne",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La formule utilise les grandeurs efficaces de ligne."
+        },
+        {
+          "id": "Q5",
+          "prompt": "Selon Boucherot, les puissances réactives :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "S’additionnent algébriquement",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "S’additionnent toujours en valeur absolue",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            },
+            {
+              "id": "c",
+              "text": "Ne peuvent pas se compenser",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Une puissance capacitive peut compenser une puissance inductive."
+        },
+        {
+          "id": "Q6",
+          "prompt": "Pour améliorer le facteur de puissance d’une charge inductive, on ajoute généralement :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une batterie de condensateurs",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "Une résistance en série",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            },
+            {
+              "id": "c",
+              "text": "Un autre moteur",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les condensateurs fournissent une puissance réactive capacitive."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Le courant de neutre d’une charge équilibrée idéale est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Nul",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "Toujours égal au courant de phase",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            },
+            {
+              "id": "c",
+              "text": "Infini",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les trois courants équilibrés se compensent vectoriellement."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Sur une plaque 230/400 V Δ/Y, le fonctionnement sur réseau 400 V entre phases se fait généralement en :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Triangle",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            },
+            {
+              "id": "b",
+              "text": "Étoile",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "c",
+              "text": "Aucun couplage possible",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "En étoile, chaque enroulement reçoit environ 230 V."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Décalage des phases triphasées équilibrées ?",
+          "back": "120° électriques."
+        },
+        {
+          "id": "F2",
+          "front": "Relation étoile des tensions ?",
+          "back": "Uligne=√3 Uph ; Iligne=Iph."
+        },
+        {
+          "id": "F3",
+          "front": "Relation triangle des courants ?",
+          "back": "Iligne=√3 Iph ; Uligne=Uph."
+        },
+        {
+          "id": "F4",
+          "front": "Puissance active triphasée équilibrée ?",
+          "back": "P=√3 Uligne Iligne cosφ."
+        },
+        {
+          "id": "F5",
+          "front": "Que dit Boucherot ?",
+          "back": "Les puissances actives et réactives se somment algébriquement."
+        },
+        {
+          "id": "F6",
+          "front": "Formule de compensation Qc ?",
+          "back": "Qc=P(tanφ1−tanφ2)."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Bilan d’une petite installation triphasée",
+          "instructions": [
+            "Une installation 400 V alimente un moteur de 5 kW cosφ=0,8 et un récepteur résistif de 2 kW.",
+            "Calculer la puissance réactive du moteur à partir de tanφ=0,75.",
+            "Appliquer le théorème de Boucherot pour calculer Ptot, Qtot et Stot.",
+            "Calculer le courant de ligne global avec I=S/(√3 Uligne).",
+            "Déterminer la compensation nécessaire pour atteindre cosφ=0,95.",
+            "Comparer les courants avant et après compensation et expliquer l’intérêt."
+          ],
+          "safety": [
+            "Étude de calcul uniquement, sans raccordement réel.",
+            "Toute intervention sur un tableau triphasé nécessite habilitation, consignation et vérification d’absence de tension."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Systèmes triphasés équilibrés",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Un récepteur triphasé équilibré est alimenté sous 400 V entre phases, 50 Hz. Il absorbe une puissance active de 18 kW avec cosφ = 0,80. On néglige les harmoniques pour ce premier calcul.",
+        "tasks": [
+          "Calculer le courant de ligne.",
+          "Calculer la puissance apparente et la puissance réactive.",
+          "Indiquer les informations de plaque et les protections à vérifier avant mise en service."
+        ],
+        "correction": [
+          {
+            "step": "1. Courant",
+            "detail": "P = √3 U I cosφ, donc I = 18 000/(√3 × 400 × 0,80) ≈ 32,5 A."
+          },
+          {
+            "step": "2. Puissances",
+            "detail": "S = P/cosφ = 18/0,8 = 22,5 kVA. φ = arccos(0,8) ≈ 36,87°. Q = P tanφ = 18 × 0,75 = 13,5 kvar."
+          },
+          {
+            "step": "3. Vérifications",
+            "detail": "Vérifier plaque, tension/couplage, courant nominal, régime de service, cosφ, démarrage, section des conducteurs, protection contre surcharge et court-circuit, continuité PE et coordination. Les réglages dépendent du matériel et des règles applicables."
+          }
+        ],
+        "finalAnswer": "I ≈ 32,5 A ; S = 22,5 kVA ; Q ≈ 13,5 kvar. Le calcul suppose une charge équilibrée et sinusoïdale."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "M02-L02",
+      "moduleId": "M02",
+      "title": "Transformateurs monophasés et triphasés",
+      "level": "intermediate",
+      "estimatedMinutes": 110,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Expliquer le principe d’induction du transformateur.",
+        "Calculer les tensions et courants dans le modèle idéal.",
+        "Identifier les pertes d’un transformateur réel.",
+        "Interpréter les essais à vide et en court-circuit.",
+        "Calculer rendement et bilan de puissance.",
+        "Lire les principes des groupes de couplage et de l’indice horaire.",
+        "Énoncer les vérifications avant mise en parallèle."
+      ],
+      "prerequisites": [
+        "Induction électromagnétique et loi de Faraday.",
+        "Puissance active et apparente en alternatif.",
+        "Rapports et calculs de proportionnalité."
+      ],
+      "sections": [
+        {
+          "id": "principle",
+          "type": "course",
+          "title": "1. Principe et constitution du transformateur",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un transformateur est une machine électrique statique qui transfère de l'énergie électrique entre deux circuits par induction électromagnétique. Il comporte au minimum un enroulement primaire, un enroulement secondaire et un circuit magnétique. Une tension alternative au primaire crée un flux magnétique variable dans le noyau ; ce flux lie les enroulements et induit une tension au secondaire."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le transformateur peut élever ou abaisser une tension alternative sans changer sa fréquence dans le modèle usuel. Il permet l'adaptation des niveaux de tension, l'isolement galvanique selon la construction et la distribution de l'énergie."
+            },
+            {
+              "kind": "definition",
+              "text": "",
+              "term": "Primaire et secondaire",
+              "explanation": "Le primaire est l’enroulement alimenté par la source ; le secondaire est l’enroulement qui délivre l’énergie à la charge."
+            },
+            {
+              "kind": "callout",
+              "text": "Un transformateur classique nécessite un flux variable. Une tension continue constante ne permet pas le fonctionnement normal en régime établi et peut provoquer un échauffement dangereux du primaire."
+            }
+          ]
+        },
+        {
+          "id": "ideal",
+          "type": "course",
+          "title": "2. Transformateur idéal et rapport de transformation",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Dans le modèle idéal, les enroulements n'ont aucune résistance, il n'y a pas de flux de fuite, le circuit magnétique ne présente pas de pertes et la perméabilité est considérée idéale. Les tensions efficaces sont proportionnelles aux nombres de spires."
+            },
+            {
+              "kind": "formula",
+              "text": "U₁/U₂=N₁/N₂=m",
+              "explanation": "m est le rapport primaire/secondaire selon cette convention. Certains documents définissent le rapport inverse : toujours vérifier la définition adoptée."
+            },
+            {
+              "kind": "formula",
+              "text": "I₁/I₂=N₂/N₁ ; P₁=P₂",
+              "explanation": "Dans le modèle idéal, les courants sont inversement proportionnels aux nombres de spires et la puissance absorbée égale la puissance délivrée."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Transformateur abaisseur",
+              "steps": [
+                "N1=1000 spires, N2=200 spires et U1=230 V.",
+                "U2=U1×N2/N1=230×0,2=46 V.",
+                "Si la charge absorbe 2 A au secondaire, I1=I2×N2/N1=0,4 A dans le modèle idéal."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Le rapport de tension ne doit pas être inversé : une diminution du nombre de spires secondaires produit une tension secondaire plus faible."
+            }
+          ]
+        },
+        {
+          "id": "real",
+          "type": "course",
+          "title": "3. Transformateur réel et schéma équivalent",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un transformateur réel présente des pertes et des chutes de tension. Les résistances des enroulements provoquent des pertes Joule ; le circuit magnétique présente des pertes fer par hystérésis et courants de Foucault ; une partie du flux ne lie pas les deux enroulements et constitue le flux de fuite."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le schéma équivalent ramène les grandeurs à un même côté et représente une branche magnétisante en parallèle ainsi que des résistances et réactances série. Il sert à prévoir la chute de tension en charge, le courant à vide et le rendement. Les paramètres se déterminent notamment par les essais à vide et en court-circuit."
+            },
+            {
+              "kind": "bullet",
+              "text": "Pertes fer : principalement liées à la tension et à la fréquence, pour un flux donné ; elles existent même à vide."
+            },
+            {
+              "kind": "bullet",
+              "text": "Pertes cuivre : pertes Joule dans les enroulements, proportionnelles au carré du courant pour des résistances données."
+            },
+            {
+              "kind": "bullet",
+              "text": "Pertes supplémentaires : effets de fuite, pertes par courants induits dans les parties métalliques et pertes diélectriques selon la construction."
+            },
+            {
+              "kind": "callout",
+              "text": "À charge et fréquence données, la tension secondaire réelle varie avec le courant et le facteur de puissance à cause des impédances internes."
+            }
+          ]
+        },
+        {
+          "id": "no-load",
+          "type": "course",
+          "title": "4. Essai à vide",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "L'essai à vide consiste à alimenter un enroulement à sa tension et fréquence nominales tandis que l'autre reste ouvert. On mesure la tension, le courant à vide et la puissance absorbée. Le courant à vide est relativement faible devant le courant nominal ; les pertes cuivre à vide sont donc généralement faibles."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La puissance mesurée à vide représente principalement les pertes fer, auxquelles s'ajoutent les petites pertes cuivre dues au courant à vide et les pertes éventuelles de mesure. L'essai renseigne également sur la branche magnétisante."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Interpréter un essai à vide",
+              "steps": [
+                "Un transformateur est alimenté à sa tension nominale ; le secondaire est ouvert.",
+                "Le wattmètre indique 80 W.",
+                "Si les pertes cuivre à vide sont négligeables, on estime les pertes fer à environ 80 W.",
+                "Cette approximation doit être signalée et non présentée comme une égalité exacte dans tous les cas."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "L'essai à vide se réalise à tension nominale et secondaire ouvert ; il ne faut pas confondre cet essai avec un essai de court-circuit."
+            }
+          ]
+        },
+        {
+          "id": "short-circuit",
+          "type": "course",
+          "title": "5. Essai en court-circuit",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour l'essai en court-circuit, un enroulement est court-circuité par un montage de laboratoire adapté et l'autre est alimenté sous une tension réduite, réglée pour obtenir le courant nominal. La tension appliquée est faible par rapport à la tension nominale, ce qui rend les pertes fer généralement faibles devant les pertes cuivre dans les conditions de l'essai."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La puissance mesurée permet alors d'estimer les pertes cuivre à courant nominal et les paramètres de l'impédance série équivalente. La tension de court-circuit est la tension réduite qui fait circuler le courant nominal dans les conditions spécifiées."
+            },
+            {
+              "kind": "formula",
+              "text": "Zeq=Ucc/Icc ; Req≈Pcc/Icc²",
+              "explanation": "Relations ramenées au côté alimenté, pour un essai monophasé équivalent ; respecter la convention de mesure et le couplage triphasé éventuel."
+            },
+            {
+              "kind": "callout",
+              "text": "Un essai en court-circuit est une opération de laboratoire encadrée : la source doit être réglable et limitée en courant. Ne jamais court-circuiter directement un transformateur alimenté au réseau."
+            }
+          ]
+        },
+        {
+          "id": "efficiency",
+          "type": "course",
+          "title": "6. Rendement et chute de tension",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le rendement est le rapport entre la puissance utile délivrée au secondaire et la puissance active absorbée au primaire. Il est inférieur à 1 pour un transformateur réel en raison des pertes. Le bilan de puissance s'écrit P1=P2+Pertes."
+            },
+            {
+              "kind": "formula",
+              "text": "η=P₂/P₁=P₂/(P₂+Pertes)",
+              "explanation": "Le rendement est sans unité ; on peut l'exprimer en pourcentage."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Calcul de rendement",
+              "steps": [
+                "Le transformateur délivre P2=4,5 kW et absorbe P1=5 kW.",
+                "η=4,5/5=0,90.",
+                "Le rendement vaut 90 % et les pertes totales valent 0,5 kW."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "La chute de tension secondaire dépend du courant de charge et du facteur de puissance. Une charge inductive provoque généralement une chute plus importante qu'une charge capacitive de même intensité dans le modèle usuel. Les valeurs exactes dépendent des résistances et réactances de fuite."
+            },
+            {
+              "kind": "callout",
+              "text": "Le rendement maximal théorique d'un transformateur réel survient approximativement lorsque les pertes cuivre variables égalent les pertes fer constantes, sous les hypothèses simplifiées du modèle."
+            }
+          ]
+        },
+        {
+          "id": "three-phase",
+          "type": "course",
+          "title": "7. Transformateurs triphasés et groupes de couplage",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un transformateur triphasé peut être réalisé avec trois colonnes sur un même circuit magnétique ou par association de trois transformateurs monophasés. Les enroulements primaire et secondaire peuvent être couplés en étoile, en triangle ou en zigzag selon les besoins. Le choix influe sur les tensions de ligne, la présence du neutre et les déphasages."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le groupe de couplage indique les connexions des enroulements et le déphasage entre tensions primaire et secondaire. L'indice horaire représente un déphasage par pas de 30°. Par exemple, l'indice 11 correspond à un déphasage de 11×30° selon la convention de lecture adoptée sur la plaque."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Lire un indice horaire",
+              "steps": [
+                "Un indice horaire 11 représente 330° dans le sens horaire, équivalent à −30° dans l’autre convention signée.",
+                "Le déphasage doit être lu avec la convention de référence et le schéma de couplage.",
+                "Avant de mettre des transformateurs en parallèle, vérifier notamment le rapport, le groupe, l’ordre des phases et les impédances."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Deux transformateurs ne doivent pas être mis en parallèle sans vérifier la compatibilité des tensions, polarités, groupes de couplage, ordre des phases et impédances : une erreur peut provoquer des courants de circulation très élevés."
+            }
+          ]
+        },
+        {
+          "id": "method",
+          "type": "course",
+          "title": "8. Méthode de résolution et sécurité",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Dans un exercice de transformateur, identifier les données nominales, le côté auquel elles se rapportent et le modèle demandé (idéal ou réel). Pour un calcul de rapport, écrire d'abord les relations littérales avant de remplacer les valeurs. Pour un bilan, distinguer puissance active, apparente et pertes."
+            },
+            {
+              "kind": "bullet",
+              "text": "Vérifier les unités : VA pour la puissance apparente, W pour la puissance active, V et A pour les grandeurs efficaces."
+            },
+            {
+              "kind": "bullet",
+              "text": "Ne pas utiliser le rapport des courants dans le même sens que le rapport des tensions : il est inverse dans le modèle idéal."
+            },
+            {
+              "kind": "bullet",
+              "text": "Lors d'un essai, préciser le côté alimenté, le côté ouvert ou court-circuité, les valeurs nominales et les appareils de mesure."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les transformateurs peuvent présenter des tensions dangereuses, des courants de court-circuit importants et des températures élevées. Les essais et raccordements sont réservés à des personnes formées, avec protection, consignation et procédures adaptées."
+            },
+            {
+              "kind": "professional_application",
+              "text": "Le technicien doit interpréter une plaque signalétique, choisir un rapport adapté, comprendre les pertes, lire un groupe de couplage et reconnaître les conditions de mise en parallèle.",
+              "title": "Compétences professionnelles"
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Transformateurs monophasés et triphasés",
+              "text": "Sépare les grandeurs primaire et secondaire et précise toujours les tensions composées ou simples. Vérifie rapport de transformation, couplage, puissance apparente, courant nominal et conditions de court-circuit. Les essais et changements de prises se font hors tension selon procédure et par personnel habilité. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Transformateurs monophasés et triphasés",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Transformateurs monophasés et triphasés\"><title>Transformateurs monophasés et triphasés</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Transformateurs monophasés et triphasés</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Réseau primaire</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Enroulement</tspan><tspan x=\"252.0\" dy=\"20\">primaire</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Circuit magnétique</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Enroulement</tspan><tspan x=\"568.0\" dy=\"20\">secondaire</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Charge</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un transformateur idéal a N1=800 spires, N2=200 spires et U1=240 V. Calculer U2.",
+          "correction": {
+            "answer": "U2=U1×N2/N1=240×200/800=60 V.",
+            "explanation": "La tension secondaire est proportionnelle au nombre de spires secondaires."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pour le transformateur précédent, le secondaire débite 5 A. Calculer I1 idéal.",
+          "correction": {
+            "answer": "I1=I2×N2/N1=5×200/800=1,25 A.",
+            "explanation": "Les courants sont inversement proportionnels aux nombres de spires."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un transformateur fournit P2=3,6 kW et absorbe P1=4 kW. Calculer son rendement et ses pertes.",
+          "correction": {
+            "answer": "η=3,6/4=0,90=90 % ; pertes=4−3,6=0,4 kW.",
+            "explanation": "Le bilan est P1=P2+pertes."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Lors d’un essai à vide, la puissance mesurée est 65 W et les pertes cuivre à vide sont estimées à 2 W. Estimer les pertes fer.",
+          "correction": {
+            "answer": "Pfer≈65−2=63 W.",
+            "explanation": "La puissance à vide comprend les pertes fer et les petites pertes cuivre à vide."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "À l’essai en court-circuit, Ucc=20 V, Icc=10 A et Pcc=120 W. Calculer Zeq et Req ramenées au côté alimenté.",
+          "correction": {
+            "answer": "Zeq=20/10=2 Ω ; Req≈120/10²=1,2 Ω.",
+            "explanation": "On utilise les grandeurs mesurées du même côté et le courant efficace."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Un transformateur idéal de 10 kVA délivre 8 kW à cosφ=0,8. Calculer la puissance apparente utilisée et vérifier la cohérence.",
+          "correction": {
+            "answer": "S=P/cosφ=8/0,8=10 kVA. La charge utilise toute la puissance apparente nominale.",
+            "explanation": "La puissance apparente est supérieure ou égale à la puissance active."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "written",
+          "difficulty": 3,
+          "prompt": "Pourquoi l’essai à vide permet-il d’estimer les pertes fer ?",
+          "correction": {
+            "answer": "Le courant à vide est faible, donc les pertes cuivre sont faibles ; la puissance absorbée est principalement due aux pertes fer.",
+            "explanation": "Il s’agit d’une approximation ; on peut corriger des pertes cuivre à vide si elles sont connues."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "written",
+          "difficulty": 3,
+          "prompt": "Citer quatre conditions essentielles avant le couplage en parallèle de deux transformateurs.",
+          "correction": {
+            "answer": "Vérifier rapport de transformation/tensions, polarités, groupe de couplage et ordre des phases ; vérifier aussi les impédances et leurs rapports.",
+            "explanation": "Ces vérifications évitent des tensions incompatibles et des courants de circulation dangereux."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Le rôle principal d’un transformateur est de :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Transférer l’énergie par induction",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "Transformer directement la fréquence",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            },
+            {
+              "id": "c",
+              "text": "Créer une énergie nouvelle",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le transformateur transfère l’énergie entre circuits grâce à un flux magnétique variable."
+        },
+        {
+          "id": "Q2",
+          "prompt": "Pour un transformateur idéal, U1/U2 vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "N2/N1",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            },
+            {
+              "id": "b",
+              "text": "N1/N2",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "c",
+              "text": "I1/I2",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Les tensions sont proportionnelles aux nombres de spires."
+        },
+        {
+          "id": "Q3",
+          "prompt": "Dans le modèle idéal, les courants primaire et secondaire sont :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Dans le même rapport que les spires",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            },
+            {
+              "id": "b",
+              "text": "En rapport inverse des spires",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "c",
+              "text": "Toujours égaux",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "La conservation de puissance impose le rapport inverse."
+        },
+        {
+          "id": "Q4",
+          "prompt": "L’essai à vide renseigne principalement sur :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Les pertes fer",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "Les pertes cuivre nominales",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            },
+            {
+              "id": "c",
+              "text": "Le couple moteur",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le courant à vide est faible et la puissance mesurée est dominée par les pertes fer."
+        },
+        {
+          "id": "Q5",
+          "prompt": "L’essai en court-circuit est réalisé avec :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une tension réduite et courant réglé",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "La tension nominale sans limite",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            },
+            {
+              "id": "c",
+              "text": "Le secondaire ouvert",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "On augmente progressivement une tension réduite jusqu’au courant d’essai prescrit."
+        },
+        {
+          "id": "Q6",
+          "prompt": "Le rendement d’un transformateur est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "P1/P2",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            },
+            {
+              "id": "b",
+              "text": "P2/P1",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "c",
+              "text": "Pertes/P1",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Le rendement est la puissance utile délivrée divisée par la puissance absorbée."
+        },
+        {
+          "id": "Q7",
+          "prompt": "L’indice horaire décrit :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Le déphasage entre tensions primaire et secondaire",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "La fréquence du réseau",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            },
+            {
+              "id": "c",
+              "text": "Le rendement",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Chaque heure correspond à un pas de 30°."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Un transformateur classique alimenté par une tension continue constante :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Fonctionne normalement comme sur AC",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            },
+            {
+              "id": "b",
+              "text": "Ne fonctionne pas normalement en régime établi et peut surchauffer",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "c",
+              "text": "Augmente la fréquence",
+              "feedback": "Réponse incorrecte. Reprends les définitions et les relations de la leçon."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Sans flux variable, il n’y a pas de f.é.m. secondaire normale et le courant primaire peut devenir excessif."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Relation tension/spires idéale ?",
+          "back": "U1/U2=N1/N2."
+        },
+        {
+          "id": "F2",
+          "front": "Relation courants idéale ?",
+          "back": "I1/I2=N2/N1."
+        },
+        {
+          "id": "F3",
+          "front": "Que mesure principalement l’essai à vide ?",
+          "back": "Les pertes fer et la branche magnétisante."
+        },
+        {
+          "id": "F4",
+          "front": "Que mesure principalement l’essai en court-circuit ?",
+          "back": "Les pertes cuivre au courant d’essai et l’impédance série équivalente."
+        },
+        {
+          "id": "F5",
+          "front": "Définition du rendement ?",
+          "back": "η=P2/P1."
+        },
+        {
+          "id": "F6",
+          "front": "À quoi sert l’indice horaire ?",
+          "back": "À indiquer le déphasage des tensions primaire et secondaire par pas de 30°."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Étude simplifiée d’un transformateur monophasé",
+          "instructions": [
+            "Considérer un transformateur 230 V / 24 V, 500 VA. Calculer le rapport de transformation et les courants nominaux idéaux.",
+            "À partir d’un essai à vide de 35 W, estimer les pertes fer si les pertes cuivre à vide sont négligeables.",
+            "À partir d’un essai en court-circuit : Ucc=18 V, Icc=2,2 A et Pcc=42 W, calculer Zeq et Req ramenées au côté alimenté.",
+            "Pour une charge qui reçoit 400 W, calculer le rendement si les pertes totales sont de 50 W.",
+            "Lister les contrôles à réaliser avant toute mise en parallèle de transformateurs.",
+            "Rédiger les limites du modèle idéal par rapport au transformateur réel."
+          ],
+          "safety": [
+            "Activité sur données fictives, à résoudre sur papier.",
+            "Un essai en court-circuit ne doit jamais être improvisé sur une alimentation secteur.",
+            "Les mesures et raccordements réels sont réservés à du personnel formé et habilité."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Transformateurs monophasés et triphasés",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Un récepteur triphasé équilibré est alimenté sous 400 V entre phases, 50 Hz. Il absorbe une puissance active de 18 kW avec cosφ = 0,80. On néglige les harmoniques pour ce premier calcul.",
+        "tasks": [
+          "Calculer le courant de ligne.",
+          "Calculer la puissance apparente et la puissance réactive.",
+          "Indiquer les informations de plaque et les protections à vérifier avant mise en service."
+        ],
+        "correction": [
+          {
+            "step": "1. Courant",
+            "detail": "P = √3 U I cosφ, donc I = 18 000/(√3 × 400 × 0,80) ≈ 32,5 A."
+          },
+          {
+            "step": "2. Puissances",
+            "detail": "S = P/cosφ = 18/0,8 = 22,5 kVA. φ = arccos(0,8) ≈ 36,87°. Q = P tanφ = 18 × 0,75 = 13,5 kvar."
+          },
+          {
+            "step": "3. Vérifications",
+            "detail": "Vérifier plaque, tension/couplage, courant nominal, régime de service, cosφ, démarrage, section des conducteurs, protection contre surcharge et court-circuit, continuité PE et coordination. Les réglages dépendent du matériel et des règles applicables."
+          }
+        ],
+        "finalAnswer": "I ≈ 32,5 A ; S = 22,5 kVA ; Q ≈ 13,5 kvar. Le calcul suppose une charge équilibrée et sinusoïdale."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "M02-L03",
+      "moduleId": "M02",
+      "title": "Machines à courant continu (MCC)",
+      "level": "intermediate",
+      "estimatedMinutes": 110,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Décrire la constitution et le rôle des organes d'une MCC.",
+        "Expliquer la conversion électromécanique en moteur et génératrice.",
+        "Utiliser les relations de f.é.m., couple et puissance.",
+        "Analyser les modes d'excitation.",
+        "Calculer vitesse, pertes et rendement dans un modèle simplifié.",
+        "Identifier des défauts courants et rappeler les règles de sécurité."
+      ],
+      "prerequisites": [
+        "Loi d'Ohm et puissance électrique.",
+        "Champ magnétique et induction.",
+        "Couple et conversion tr/min en rad/s."
+      ],
+      "sections": [
+        {
+          "id": "purpose",
+          "type": "course",
+          "title": "1. Rôle et domaines d'emploi",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une machine à courant continu (MCC) est une machine électromécanique réversible. Alimentée électriquement, elle fonctionne en moteur et transforme l'énergie électrique en puissance mécanique. Entraînée mécaniquement, elle fonctionne en génératrice et fournit une énergie électrique continue."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La MCC a été largement utilisée lorsque le réglage de vitesse et le couple de démarrage étaient prioritaires. On la rencontre encore dans certains équipements spécialisés, installations anciennes et bancs didactiques. Les entraînements modernes emploient souvent des moteurs alternatifs associés à des variateurs électroniques."
+            },
+            {
+              "kind": "professional_application",
+              "text": "Le technicien doit identifier les circuits d'induit et d'inducteur, reconnaître le type d'excitation et comprendre le risque de survitesse en cas de perte de flux.",
+              "title": "Application professionnelle"
+            },
+            {
+              "kind": "callout",
+              "text": "Le mode moteur ou génératrice dépend du sens des échanges de puissance et du couple. La machine est réversible, mais son point de fonctionnement doit respecter les limites thermiques et mécaniques."
+            }
+          ]
+        },
+        {
+          "id": "construction",
+          "type": "course",
+          "title": "2. Constitution : stator, rotor et collecteur",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le stator porte les pôles principaux et les enroulements inducteurs qui créent le flux. L'induit est la partie tournante ; il comporte un noyau feuilleté et des bobinages logés dans des encoches. Le collecteur est un cylindre segmenté en lames de cuivre isolées. Les balais frottent sur le collecteur et assurent la liaison électrique avec l'induit tournant."
+            },
+            {
+              "kind": "bullet",
+              "text": "Les pôles principaux créent le champ magnétique utile."
+            },
+            {
+              "kind": "bullet",
+              "text": "L'induit porte les conducteurs dans lesquels une f.é.m. est induite et circule le courant d'induit."
+            },
+            {
+              "kind": "bullet",
+              "text": "Le collecteur et les balais assurent la commutation et permettent de conserver un couple de sens constant en mode moteur."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les balais et le collecteur nécessitent un entretien. L'usure, l'encrassement, une pression incorrecte ou un mauvais contact peuvent provoquer échauffement et étincelage."
+            },
+            {
+              "kind": "callout",
+              "text": "Le collecteur à lames d'une MCC ne doit pas être confondu avec les bagues d'une machine à courant alternatif à rotor bobiné."
+            }
+          ]
+        },
+        {
+          "id": "emf",
+          "type": "course",
+          "title": "3. F.é.m. induite",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Lorsque l'induit tourne dans le champ magnétique, ses conducteurs coupent le flux et une force électromotrice est induite. Pour une machine donnée, la f.é.m. est proportionnelle au flux utile par pôle et à la vitesse angulaire."
+            },
+            {
+              "kind": "formula",
+              "text": "E = k · Φ · Ω",
+              "explanation": "E en volts, Φ en webers et Ω en rad/s ; k dépend de la construction et du bobinage."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Si la vitesse est exprimée en tours par minute n, convertir Ω=2πn/60. Une constante définie pour n en tr/min ne peut pas être utilisée directement avec Ω en rad/s."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Variation de vitesse à flux constant",
+              "steps": [
+                "Une machine produit 120 V à 1 000 tr/min.",
+                "À 1 250 tr/min, E₂/E₁=1 250/1 000=1,25.",
+                "La f.é.m. devient 150 V si le flux reste constant."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "La proportionnalité E∝ΦΩ suppose une machine donnée et un flux maîtrisé ; la saturation et les limites de commutation peuvent modifier le comportement réel."
+            }
+          ]
+        },
+        {
+          "id": "torque",
+          "type": "course",
+          "title": "4. Couple et puissance convertie",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Les conducteurs de l'induit parcourus par un courant et placés dans le champ subissent des forces électromagnétiques. Leur résultante crée un couple. Pour une machine donnée, le couple électromagnétique est proportionnel au flux et au courant d'induit."
+            },
+            {
+              "kind": "formula",
+              "text": "Cₑ = k · Φ · Iₐ",
+              "explanation": "Cₑ en N·m, Φ en Wb et Iₐ en A, avec une constante cohérente avec la convention de la machine."
+            },
+            {
+              "kind": "formula",
+              "text": "Pconvertie = E · Iₐ = Cₑ · Ω",
+              "explanation": "Puissance électromagnétique convertie dans le modèle idéal, avant déduction des pertes mécaniques et supplémentaires."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Puissance mécanique convertie",
+              "steps": [
+                "Couple Cₑ=8 N·m à 1 500 tr/min.",
+                "Ω=2π×1 500/60≈157,1 rad/s.",
+                "Pconvertie=CₑΩ≈1 257 W, soit 1,26 kW."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "La puissance convertie, la puissance utile à l'arbre et la puissance électrique absorbée sont trois grandeurs différentes dès que les pertes sont prises en compte."
+            }
+          ]
+        },
+        {
+          "id": "excitation",
+          "type": "course",
+          "title": "5. Types d'excitation",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "L'excitation est la manière dont l'inducteur crée le flux magnétique. En excitation séparée, l'inducteur possède une alimentation distincte. En dérivation (shunt), l'inducteur est branché en parallèle. En série, l'inducteur est en série avec l'induit. Une machine compound combine des enroulements série et dérivation."
+            },
+            {
+              "kind": "bullet",
+              "text": "Excitation séparée : le courant d'inducteur peut être réglé indépendamment de l'induit."
+            },
+            {
+              "kind": "bullet",
+              "text": "Dérivation : le flux varie relativement peu avec la charge dans la zone non saturée."
+            },
+            {
+              "kind": "bullet",
+              "text": "Série : le flux augmente avec le courant avant saturation ; le couple de démarrage peut être élevé."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Un moteur série ne doit pas fonctionner à vide dans les conditions usuelles : lorsque le courant et le flux deviennent faibles, la vitesse peut augmenter dangereusement. Une perte d'excitation sur une machine séparée ou shunt peut aussi provoquer une survitesse."
+            },
+            {
+              "kind": "callout",
+              "text": "Les essais doivent être réalisés sur banc didactique protégé, avec surveillance de la vitesse et protections adaptées."
+            }
+          ]
+        },
+        {
+          "id": "speed",
+          "type": "course",
+          "title": "6. Équation de tension et réglage de vitesse",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "En fonctionnement moteur et en régime établi, l'équation simplifiée de l'induit est U=E+RₐIₐ, en négligeant la chute aux balais et les effets inductifs. E est la force contre-électromotrice qui s'oppose à la tension appliquée."
+            },
+            {
+              "kind": "formula",
+              "text": "E = U − Rₐ Iₐ",
+              "explanation": "U en volts, Rₐ en ohms et Iₐ en ampères."
+            },
+            {
+              "kind": "formula",
+              "text": "Ω ≈ (U − RₐIₐ)/(kΦ)",
+              "explanation": "Relation de vitesse issue de E=kΦΩ ; valable dans le modèle simplifié."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Estimer une vitesse",
+              "steps": [
+                "U=220 V, Rₐ=0,5 Ω et Iₐ=20 A.",
+                "E=220−0,5×20=210 V.",
+                "Si kΦ=1,4 V·s/rad, Ω=150 rad/s.",
+                "n=Ω×60/(2π)≈1 432 tr/min."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "L'affaiblissement de flux augmente la vitesse mais réduit le couple disponible à courant donné. Ne jamais dépasser la vitesse mécanique admissible."
+            }
+          ]
+        },
+        {
+          "id": "losses",
+          "type": "course",
+          "title": "7. Bilan de puissance et rendement",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La puissance électrique absorbée par l'induit vaut UIₐ. Les pertes Joule dans l'induit sont RₐIₐ². Il faut également considérer les pertes dans l'inducteur, les pertes fer, les pertes mécaniques, les pertes aux balais et les pertes supplémentaires."
+            },
+            {
+              "kind": "formula",
+              "text": "Pertes Joule induit = Rₐ Iₐ² ; η = P utile / P absorbée",
+              "explanation": "Le rendement est sans unité et s'exprime généralement en pourcentage."
+            },
+            {
+              "kind": "paragraph",
+              "text": "En mode moteur, la puissance utile est mécanique à l'arbre. La puissance convertie E Iₐ est supérieure à la puissance utile lorsqu'il existe des pertes mécaniques. En génératrice, la puissance utile est électrique aux bornes."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Rendement d'un moteur",
+              "steps": [
+                "Puissance absorbée 2 000 W et puissance mécanique utile 1 700 W.",
+                "Pertes totales=300 W.",
+                "η=1 700/2 000=0,85, soit 85 %."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Toujours préciser le sens de conversion et le point où la puissance est mesurée dans le bilan."
+            }
+          ]
+        },
+        {
+          "id": "maintenance",
+          "type": "course",
+          "title": "8. Entretien, diagnostic et méthode",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un diagnostic commence par une observation : état des balais, propreté du collecteur, ventilation, fixation, bruit et odeur anormale. Toute inspection interne impose consignation, vérification d'absence de tension et procédure constructeur."
+            },
+            {
+              "kind": "bullet",
+              "text": "Étincelage excessif : examiner balais, collecteur, charge et commutation."
+            },
+            {
+              "kind": "bullet",
+              "text": "Échauffement : rechercher surcharge, ventilation obstruée, mauvais contact ou défaut mécanique."
+            },
+            {
+              "kind": "bullet",
+              "text": "Vitesse anormale : vérifier tension, excitation, charge et régulation."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour résoudre un exercice MCC, identifier l'excitation, écrire l'équation électrique, calculer E, relier E au flux et à la vitesse, puis établir le bilan de puissance. Vérifier unités et sens physique."
+            },
+            {
+              "kind": "callout",
+              "text": "Une MCC contient des pièces tournantes et des parties conductrices. Les essais réels nécessitent carter, arrêt d'urgence, protection contre la survitesse et supervision qualifiée."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Machines à courant continu (MCC)",
+              "text": "Ne confonds pas puissance électrique absorbée et puissance mécanique utile. Vérifie plaque signalétique, couplage, tension 230/400 V disponible, fréquence 50 Hz, courant nominal, facteur de service et conditions de refroidissement. Tout réglage ou essai réel exige habilitation, consignation et procédure du site. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Machines à courant continu (MCC)",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Machines à courant continu (MCC)\"><title>Machines à courant continu (MCC)</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Machines à courant continu (MCC)</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Réseau 3~ 400 V /</tspan><tspan x=\"94.0\" dy=\"20\">50 Hz</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Protection</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Commande /</tspan><tspan x=\"410.0\" dy=\"20\">variateur</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Moteur</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Charge mécanique</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une MCC tourne à 1 000 tr/min et produit 120 V à flux constant. Quelle f.é.m. obtient-on à 1 250 tr/min ?",
+          "correction": {
+            "answer": "E₂=120×1 250/1 000=150 V.",
+            "explanation": "À flux constant, E est proportionnelle à la vitesse."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un moteur développe 6 N·m à 1 200 tr/min. Calculer la puissance convertie.",
+          "correction": {
+            "answer": "Ω=2π×1 200/60≈125,66 rad/s ; P=CΩ≈754 W.",
+            "explanation": "Convertir les tr/min en rad/s avant P=CΩ."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "U=200 V, Rₐ=0,4 Ω et Iₐ=25 A. Calculer E.",
+          "correction": {
+            "answer": "E=U−RₐIₐ=200−10=190 V.",
+            "explanation": "La chute résistive d'induit vaut RₐIₐ."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "kΦ=1,25 V·s/rad et E=200 V. Calculer Ω et n.",
+          "correction": {
+            "answer": "Ω=E/(kΦ)=160 rad/s ; n≈1 528 tr/min.",
+            "explanation": "La relation E=kΦΩ donne d'abord la vitesse angulaire."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Rₐ=0,6 Ω et Iₐ=15 A. Calculer les pertes Joule de l'induit.",
+          "correction": {
+            "answer": "Pj=RₐIₐ²=0,6×225=135 W.",
+            "explanation": "Le courant est au carré."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Un moteur absorbe 3,2 kW et fournit 2,72 kW à l'arbre. Calculer rendement et pertes.",
+          "correction": {
+            "answer": "η=2,72/3,2=85 % ; pertes=0,48 kW.",
+            "explanation": "Le rendement compare puissance utile et absorbée."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "written",
+          "difficulty": 3,
+          "prompt": "Pourquoi un moteur série ne doit-il pas fonctionner à vide ?",
+          "correction": {
+            "answer": "Le courant et le flux peuvent devenir très faibles ; la vitesse peut augmenter dangereusement.",
+            "explanation": "La vitesse dépend approximativement de E/Φ."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "written",
+          "difficulty": 3,
+          "prompt": "Citer trois contrôles devant un étincelage excessif au collecteur.",
+          "correction": {
+            "answer": "Contrôler usure/position des balais, état du collecteur et charge/commutation.",
+            "explanation": "Rechercher la cause avant de remplacer une pièce."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "La f.é.m. d'une MCC est principalement proportionnelle à :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Φ et Ω",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "Rₐ et Iₐ seulement",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "La masse du rotor",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "E=kΦΩ."
+        },
+        {
+          "id": "Q2",
+          "prompt": "Le collecteur et les balais servent notamment à :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Assurer la commutation de l'induit",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "Créer la fréquence triphasée",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "Supprimer toutes les pertes",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Ils assurent contact électrique et commutation."
+        },
+        {
+          "id": "Q3",
+          "prompt": "En fonctionnement moteur simplifié, l'équation d'induit est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "U=E+RₐIₐ",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "E=U+RₐIₐ",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "U=Rₐ/Iₐ",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La tension appliquée compense la f.c.é.m. et la chute résistive."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Le couple électromagnétique est proportionnel à :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "ΦIₐ",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "U/Rₐ²",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "La fréquence réseau uniquement",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Cₑ=kΦIₐ."
+        },
+        {
+          "id": "Q5",
+          "prompt": "Quel moteur présente un risque de survitesse à vide ?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Moteur série",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "Transformateur",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "Moteur synchrone arrêté",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le flux d'un moteur série peut devenir très faible à vide."
+        },
+        {
+          "id": "Q6",
+          "prompt": "Les pertes Joule d'induit valent :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "RₐIₐ²",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "Rₐ/Iₐ",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "U Iₐ²",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La loi de Joule donne R fois le carré du courant."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Le rendement d'un moteur est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "P absorbée/P utile",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "b",
+              "text": "P utile/P absorbée",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "c",
+              "text": "P pertes/P utile",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Le rendement est la puissance utile divisée par la puissance absorbée."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Une perte d'excitation peut entraîner :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une vitesse dangereuse ou un comportement anormal",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "Une fréquence nulle",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "La suppression des pertes fer",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le flux intervient dans la relation f.é.m.-vitesse."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Relation de f.é.m. ?",
+          "back": "E=kΦΩ."
+        },
+        {
+          "id": "F2",
+          "front": "Relation de couple ?",
+          "back": "Cₑ=kΦIₐ."
+        },
+        {
+          "id": "F3",
+          "front": "Équation d'induit moteur ?",
+          "back": "U=E+RₐIₐ en régime établi."
+        },
+        {
+          "id": "F4",
+          "front": "Pertes Joule d'induit ?",
+          "back": "Pj=RₐIₐ²."
+        },
+        {
+          "id": "F5",
+          "front": "Risque du moteur série à vide ?",
+          "back": "Survitesse possible par diminution du flux."
+        },
+        {
+          "id": "F6",
+          "front": "Rendement ?",
+          "back": "η=P utile/P absorbée."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Bilan énergétique d'une MCC sur banc virtuel",
+          "instructions": [
+            "Saisir U=200 V, Rₐ=0,4 Ω, Iₐ=25 A et calculer E.",
+            "Avec kΦ=1,25 V·s/rad, calculer Ω puis la vitesse en tr/min.",
+            "Calculer les pertes Joule d'induit.",
+            "Avec Cₑ=12 N·m, calculer la puissance convertie à la vitesse obtenue.",
+            "Comparer puissance convertie et puissance électrique d'induit.",
+            "Rédiger trois contrôles préventifs concernant balais, collecteur et ventilation."
+          ],
+          "safety": [
+            "Simulation de calcul uniquement.",
+            "Tout essai réel exige banc protégé, carter, arrêt d'urgence et surveillance de survitesse.",
+            "Consigner et vérifier l'absence de tension avant intervention."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Machines à courant continu (MCC)",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Un récepteur triphasé équilibré est alimenté sous 400 V entre phases, 50 Hz. Il absorbe une puissance active de 18 kW avec cosφ = 0,80. On néglige les harmoniques pour ce premier calcul.",
+        "tasks": [
+          "Calculer le courant de ligne.",
+          "Calculer la puissance apparente et la puissance réactive.",
+          "Indiquer les informations de plaque et les protections à vérifier avant mise en service."
+        ],
+        "correction": [
+          {
+            "step": "1. Courant",
+            "detail": "P = √3 U I cosφ, donc I = 18 000/(√3 × 400 × 0,80) ≈ 32,5 A."
+          },
+          {
+            "step": "2. Puissances",
+            "detail": "S = P/cosφ = 18/0,8 = 22,5 kVA. φ = arccos(0,8) ≈ 36,87°. Q = P tanφ = 18 × 0,75 = 13,5 kvar."
+          },
+          {
+            "step": "3. Vérifications",
+            "detail": "Vérifier plaque, tension/couplage, courant nominal, régime de service, cosφ, démarrage, section des conducteurs, protection contre surcharge et court-circuit, continuité PE et coordination. Les réglages dépendent du matériel et des règles applicables."
+          }
+        ],
+        "finalAnswer": "I ≈ 32,5 A ; S = 22,5 kVA ; Q ≈ 13,5 kvar. Le calcul suppose une charge équilibrée et sinusoïdale."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "M02-L04",
+      "moduleId": "M02",
+      "title": "Champ tournant et machines synchrones",
+      "level": "intermediate",
+      "estimatedMinutes": 110,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Expliquer le principe d'une machine synchrone.",
+        "Identifier stator et types de rotor.",
+        "Calculer vitesse synchrone, fréquence et nombre de pôles.",
+        "Décrire la production de tension d'un alternateur.",
+        "Établir un bilan de puissance et de rendement.",
+        "Énoncer les conditions de synchronisation et le rôle de l'excitation."
+      ],
+      "prerequisites": [
+        "Systèmes triphasés et champ magnétique.",
+        "Induction électromagnétique.",
+        "Puissances triphasées et conversions de vitesse."
+      ],
+      "sections": [
+        {
+          "id": "principle",
+          "type": "course",
+          "title": "1. Principe et domaines d'emploi",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une machine synchrone est une machine à courant alternatif dont la vitesse du rotor est liée à la fréquence électrique et au nombre de paires de pôles. Elle fonctionne en alternateur lorsqu'elle transforme une puissance mécanique en puissance électrique, et en moteur lorsqu'elle transforme une puissance électrique en puissance mécanique."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dans un alternateur, le rotor crée le champ magnétique principal. Sa rotation devant les enroulements statoriques induit des tensions alternatives. Le stator porte généralement les enroulements triphasés de puissance."
+            },
+            {
+              "kind": "professional_application",
+              "text": "Les alternateurs synchrones équipent de nombreux groupes électrogènes et centrales. La régulation de vitesse agit sur la fréquence, tandis que l'excitation agit principalement sur le flux, la tension et les échanges réactifs.",
+              "title": "Application professionnelle"
+            },
+            {
+              "kind": "callout",
+              "text": "En régime moteur synchrone établi, le rotor tourne à la vitesse du champ tournant statorique."
+            }
+          ]
+        },
+        {
+          "id": "construction",
+          "type": "course",
+          "title": "2. Constitution du stator et du rotor",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le stator comporte un circuit magnétique feuilleté et des enroulements, souvent triphasés. Le rotor crée le champ magnétique. Il peut être à pôles saillants, souvent adapté aux faibles vitesses et grands nombres de pôles, ou cylindrique à pôles lisses, fréquent pour les vitesses élevées."
+            },
+            {
+              "kind": "bullet",
+              "text": "Rotor bobiné : excitation continue par bagues et balais ou système sans balais."
+            },
+            {
+              "kind": "bullet",
+              "text": "Rotor à aimants permanents : le flux est fourni par des aimants."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le feuilletage limite les courants de Foucault. Refroidissement, isolation, équilibrage mécanique et tenue des bobinages sont essentiels."
+            },
+            {
+              "kind": "callout",
+              "text": "Le courant d'excitation d'un rotor bobiné est continu ; les tensions statoriques sont alternatives."
+            }
+          ]
+        },
+        {
+          "id": "speed",
+          "type": "course",
+          "title": "3. Vitesse synchrone et nombre de pôles",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La vitesse du champ dépend de la fréquence f et du nombre p de paires de pôles. Un tour mécanique correspond à p périodes électriques. Plus le nombre de pôles augmente, plus la vitesse synchrone diminue à fréquence fixée."
+            },
+            {
+              "kind": "formula",
+              "text": "nₛ = 60 f / p = 120 f / P",
+              "explanation": "nₛ en tr/min, f en Hz, p nombre de paires de pôles et P nombre total de pôles."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Vitesse d'un alternateur",
+              "steps": [
+                "f=50 Hz et P=4 pôles, donc p=2.",
+                "nₛ=60×50/2=1 500 tr/min.",
+                "Avec 6 pôles, nₛ=1 000 tr/min à 50 Hz."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "La vitesse synchrone n'est pas la vitesse d'un moteur asynchrone en charge, qui présente un glissement."
+            }
+          ]
+        },
+        {
+          "id": "induction",
+          "type": "course",
+          "title": "4. Induction et fréquence produite",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La rotation du champ rotorique provoque une variation périodique du flux lié aux enroulements statoriques. Selon la loi de Faraday, une tension est induite. La fréquence électrique dépend de la vitesse mécanique et du nombre de paires de pôles."
+            },
+            {
+              "kind": "formula",
+              "text": "f = p · n / 60",
+              "explanation": "n en tr/min et p en paires de pôles, en fonctionnement synchrone."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La tension induite dépend du flux, de la fréquence, du nombre de spires et du facteur de bobinage. À fréquence et géométrie données, augmenter l'excitation augmente généralement la tension à vide jusqu'aux effets de saturation."
+            },
+            {
+              "kind": "paragraph",
+              "text": "En charge, la tension aux bornes diffère de la f.é.m. interne à cause de la résistance et de la réactance synchrones ainsi que de la réaction d'induit."
+            },
+            {
+              "kind": "callout",
+              "text": "Sur un groupe isolé, la vitesse du moteur primaire agit surtout sur la fréquence et l'excitation sur la tension, même si les deux réglages peuvent interagir."
+            }
+          ]
+        },
+        {
+          "id": "alternator",
+          "type": "course",
+          "title": "5. Alternateur et bilan de puissance",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "L'alternateur reçoit une puissance mécanique sur son arbre et délivre une puissance électrique au stator. Pour un système triphasé équilibré, P=√3 Uligne Iligne cosφ. La puissance mécanique d'entrée couvre la puissance électrique et les pertes."
+            },
+            {
+              "kind": "formula",
+              "text": "η = P électrique délivrée / P mécanique absorbée",
+              "explanation": "Le rendement est inférieur à 1 en présence de pertes."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le régulateur de vitesse du moteur primaire contribue au maintien de la fréquence. Le régulateur d'excitation agit sur le courant d'excitation pour régler le flux et la tension ou contrôler les échanges réactifs."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Bilan d'un groupe",
+              "steps": [
+                "Puissance mécanique à l'arbre : 12 kW ; puissance électrique utile : 10,8 kW.",
+                "Pertes totales=1,2 kW.",
+                "η=10,8/12=90 %."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Respecter puissance apparente, facteur de puissance, courant, température, vitesse et refroidissement nominaux."
+            }
+          ]
+        },
+        {
+          "id": "synchronization",
+          "type": "course",
+          "title": "6. Synchronisation d'un alternateur",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Avant de coupler un alternateur à un réseau déjà alimenté, il faut rendre compatibles sa tension, sa fréquence, son ordre de phases et son angle de phase avec ceux du réseau. Une différence importante peut provoquer des courants transitoires et des efforts mécaniques élevés."
+            },
+            {
+              "kind": "bullet",
+              "text": "Tension efficace compatible avec celle du réseau."
+            },
+            {
+              "kind": "bullet",
+              "text": "Fréquence égale au moment du couplage."
+            },
+            {
+              "kind": "bullet",
+              "text": "Même ordre de succession des phases."
+            },
+            {
+              "kind": "bullet",
+              "text": "Angle de phase suffisamment proche de zéro au moment de la fermeture."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Des dispositifs de synchronisation, synchronoscopes ou relais de contrôle vérifient les conditions. Le couplage est une opération spécialisée."
+            },
+            {
+              "kind": "callout",
+              "text": "Ne jamais tenter de synchroniser manuellement un alternateur sur un réseau réel sans équipement dédié et procédure validée."
+            }
+          ]
+        },
+        {
+          "id": "motor",
+          "type": "course",
+          "title": "7. Moteur synchrone et facteur de puissance",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un moteur synchrone fonctionne à la vitesse du champ tournant lorsque le rotor reste accroché au champ statorique. Une construction classique nécessite une méthode de démarrage adaptée, car le rotor à l'arrêt ne suit pas spontanément le champ à fréquence nominale."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour un moteur à excitation réglable, le courant d'excitation modifie l'échange de puissance réactive avec le réseau. Selon le réglage, le moteur peut fonctionner à facteur de puissance retard, proche de l'unité ou en avance."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La puissance active absorbée dépend de la charge mécanique et des pertes. Le réglage d'excitation agit principalement sur le comportement magnétique et la puissance réactive."
+            },
+            {
+              "kind": "callout",
+              "text": "Préciser la convention de courant et le signe de Q avant de dire si la machine absorbe ou fournit de la puissance réactive."
+            }
+          ]
+        },
+        {
+          "id": "protection",
+          "type": "course",
+          "title": "8. Protection, diagnostic et méthode",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Les risques comprennent défauts d'isolement, surintensités, échauffements, défauts de refroidissement, déséquilibres, perte d'excitation, survitesse et perte de synchronisme."
+            },
+            {
+              "kind": "bullet",
+              "text": "Surveiller températures, vibrations, bruit, ventilation et connexions."
+            },
+            {
+              "kind": "bullet",
+              "text": "Contrôler les protections et la mise à la terre selon le dossier constructeur."
+            },
+            {
+              "kind": "bullet",
+              "text": "Vérifier les paramètres de synchronisation avant couplage."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour un exercice, identifier le nombre de pôles, convertir en paires de pôles, calculer la vitesse synchrone, établir le bilan de puissance et préciser le mode moteur ou alternateur."
+            },
+            {
+              "kind": "callout",
+              "text": "Toute intervention impose consignation, vérification d'absence de tension, décharge des circuits d'excitation et prévention de toute rotation accidentelle."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Champ tournant et machines synchrones",
+              "text": "Ne confonds pas puissance électrique absorbée et puissance mécanique utile. Vérifie plaque signalétique, couplage, tension 230/400 V disponible, fréquence 50 Hz, courant nominal, facteur de service et conditions de refroidissement. Tout réglage ou essai réel exige habilitation, consignation et procédure du site. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Champ tournant et machines synchrones",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Champ tournant et machines synchrones\"><title>Champ tournant et machines synchrones</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Champ tournant et machines synchrones</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Réseau 3~ 400 V /</tspan><tspan x=\"94.0\" dy=\"20\">50 Hz</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Protection</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Commande /</tspan><tspan x=\"410.0\" dy=\"20\">variateur</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Moteur</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Charge mécanique</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un alternateur à 4 pôles fonctionne à 50 Hz. Calculer sa vitesse synchrone.",
+          "correction": {
+            "answer": "p=2 ; nₛ=60×50/2=1 500 tr/min.",
+            "explanation": "Le nombre de paires est la moitié du nombre total de pôles."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une machine tourne à 750 tr/min avec 4 paires de pôles. Calculer la fréquence.",
+          "correction": {
+            "answer": "f=p n/60=4×750/60=50 Hz.",
+            "explanation": "Utiliser p en paires de pôles."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un alternateur fournit 400 V, 18 A et cosφ=0,85. Calculer P.",
+          "correction": {
+            "answer": "P=√3×400×18×0,85≈10,6 kW.",
+            "explanation": "Formule triphasée équilibrée avec grandeurs de ligne."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Un groupe reçoit 15 kW mécaniques et délivre 13,2 kW électriques. Calculer rendement et pertes.",
+          "correction": {
+            "answer": "η=13,2/15=88 % ; pertes=1,8 kW.",
+            "explanation": "Comparer sortie électrique et entrée mécanique."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "written",
+          "difficulty": 2,
+          "prompt": "Citer les quatre conditions de synchronisation.",
+          "correction": {
+            "answer": "Tension compatible, fréquence égale, même ordre des phases et angle proche de zéro.",
+            "explanation": "Elles limitent courants transitoires et efforts mécaniques."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "À 50 Hz, quelle vitesse synchrone correspond à 6 pôles ?",
+          "correction": {
+            "answer": "p=3 ; nₛ=60×50/3=1 000 tr/min.",
+            "explanation": "Plus il y a de pôles, plus la vitesse diminue."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "written",
+          "difficulty": 3,
+          "prompt": "Quel est le rôle de l'excitation d'un alternateur bobiné ?",
+          "correction": {
+            "answer": "Créer le flux rotorique et agir sur la f.é.m., la tension et le comportement réactif.",
+            "explanation": "La vitesse agit principalement sur la fréquence."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "written",
+          "difficulty": 3,
+          "prompt": "Pourquoi un moteur synchrone classique a-t-il besoin d'un démarrage adapté ?",
+          "correction": {
+            "answer": "À l'arrêt, le rotor ne peut pas suivre directement le champ tournant à fréquence nominale ; il faut l'amener près du synchronisme puis l'accrocher.",
+            "explanation": "Les méthodes dépendent de la construction."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "La vitesse synchrone vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "60f/p",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "60p/f",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "f/(60p)",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "nₛ=60f/p."
+        },
+        {
+          "id": "Q2",
+          "prompt": "Une machine à 8 pôles possède :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "8 paires",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "b",
+              "text": "4 paires",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "c",
+              "text": "2 paires",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Le nombre de paires vaut P/2."
+        },
+        {
+          "id": "Q3",
+          "prompt": "Le stator d'un alternateur triphasé porte généralement :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Les enroulements de puissance",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "Le collecteur d'une MCC",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "Le carburateur",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le rotor crée le champ, le stator porte les enroulements de puissance."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Avant couplage réseau, il faut vérifier :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Tension, fréquence, ordre et angle des phases",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "La couleur des câbles seulement",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "La vitesse du ventilateur",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Ce sont les conditions classiques de synchronisation."
+        },
+        {
+          "id": "Q5",
+          "prompt": "La puissance d'entrée d'un alternateur est principalement :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Mécanique",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "Chimique directement",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "Thermique uniquement",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Il convertit puissance mécanique en puissance électrique."
+        },
+        {
+          "id": "Q6",
+          "prompt": "La régulation d'excitation agit principalement sur :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Le flux et la tension/réactif",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "Le nombre de pôles",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "La fréquence réseau indépendamment",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "L'excitation modifie le champ rotorique."
+        },
+        {
+          "id": "Q7",
+          "prompt": "En moteur synchrone établi :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "La vitesse est égale à la vitesse synchrone",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "Le glissement vaut 5 %",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "Le rotor est immobile",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le rotor reste en synchronisme."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Une perte de synchronisme peut provoquer :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Courants et efforts anormaux",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "Amélioration automatique du rendement",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "Disparition de toute tension",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le décrochage est un état anormal."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Vitesse synchrone ?",
+          "back": "nₛ=60f/p=120f/P."
+        },
+        {
+          "id": "F2",
+          "front": "Fréquence ?",
+          "back": "f=pn/60."
+        },
+        {
+          "id": "F3",
+          "front": "Rôle du rotor d'alternateur bobiné ?",
+          "back": "Créer le champ principal par excitation continue."
+        },
+        {
+          "id": "F4",
+          "front": "Conditions de synchronisation ?",
+          "back": "Tension, fréquence, ordre des phases et angle compatibles."
+        },
+        {
+          "id": "F5",
+          "front": "Rôle du régulateur de vitesse ?",
+          "back": "Agir sur la vitesse du groupe et contribuer au maintien de la fréquence."
+        },
+        {
+          "id": "F6",
+          "front": "Rôle de l'excitation ?",
+          "back": "Agir sur le flux, la tension et les échanges réactifs."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Étude d'un alternateur de groupe électrogène",
+          "instructions": [
+            "Choisir 4, 6 ou 8 pôles et calculer la vitesse synchrone à 50 Hz.",
+            "À 1 500 tr/min et 4 pôles, vérifier la fréquence produite.",
+            "Avec U=400 V, I=15 A et cosφ=0,8, calculer P.",
+            "Si la puissance mécanique vaut 6 kW, calculer pertes et rendement.",
+            "Établir une liste de contrôle des conditions de synchronisation.",
+            "Expliquer la différence entre réglage de vitesse et d'excitation."
+          ],
+          "safety": [
+            "Simulation de calcul uniquement.",
+            "Le couplage réseau est réservé au personnel habilité avec relais de synchronisation.",
+            "Consigner le groupe et empêcher tout démarrage intempestif avant maintenance."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Champ tournant et machines synchrones",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Un récepteur triphasé équilibré est alimenté sous 400 V entre phases, 50 Hz. Il absorbe une puissance active de 18 kW avec cosφ = 0,80. On néglige les harmoniques pour ce premier calcul.",
+        "tasks": [
+          "Calculer le courant de ligne.",
+          "Calculer la puissance apparente et la puissance réactive.",
+          "Indiquer les informations de plaque et les protections à vérifier avant mise en service."
+        ],
+        "correction": [
+          {
+            "step": "1. Courant",
+            "detail": "P = √3 U I cosφ, donc I = 18 000/(√3 × 400 × 0,80) ≈ 32,5 A."
+          },
+          {
+            "step": "2. Puissances",
+            "detail": "S = P/cosφ = 18/0,8 = 22,5 kVA. φ = arccos(0,8) ≈ 36,87°. Q = P tanφ = 18 × 0,75 = 13,5 kvar."
+          },
+          {
+            "step": "3. Vérifications",
+            "detail": "Vérifier plaque, tension/couplage, courant nominal, régime de service, cosφ, démarrage, section des conducteurs, protection contre surcharge et court-circuit, continuité PE et coordination. Les réglages dépendent du matériel et des règles applicables."
+          }
+        ],
+        "finalAnswer": "I ≈ 32,5 A ; S = 22,5 kVA ; Q ≈ 13,5 kvar. Le calcul suppose une charge équilibrée et sinusoïdale."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "M02-L05",
+      "moduleId": "M02",
+      "title": "Moteurs asynchrones triphasés (MAS)",
+      "level": "intermediate",
+      "estimatedMinutes": 120,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Expliquer le champ tournant et l'induction rotorique.",
+        "Identifier les éléments d'un moteur à cage et à rotor bobiné.",
+        "Calculer vitesse synchrone, glissement et fréquence rotorique.",
+        "Établir un bilan de puissance rotorique.",
+        "Comparer démarrages et variation de vitesse.",
+        "Identifier protections et défauts courants."
+      ],
+      "prerequisites": [
+        "Systèmes triphasés équilibrés.",
+        "Champ magnétique et induction.",
+        "Puissances triphasées et conversions de vitesse."
+      ],
+      "sections": [
+        {
+          "id": "principle",
+          "type": "course",
+          "title": "1. Principe du moteur asynchrone triphasé",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Les trois courants statoriques créent un champ magnétique tournant. Ce champ coupe les conducteurs du rotor et y induit des courants. L'interaction entre le champ statorique et les courants rotoriques produit le couple électromagnétique."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le rotor tourne à une vitesse différente de celle du champ : cette différence permet l'induction et le transfert d'énergie. En mode moteur, sa vitesse est généralement légèrement inférieure à la vitesse synchrone."
+            },
+            {
+              "kind": "professional_application",
+              "text": "Les moteurs asynchrones à cage sont répandus dans les pompes, ventilateurs, compresseurs, convoyeurs et machines d'atelier grâce à leur robustesse.",
+              "title": "Applications industrielles"
+            },
+            {
+              "kind": "callout",
+              "text": "Sans glissement, la vitesse relative entre champ et rotor serait nulle ; la f.é.m. rotorique et le couple induit tendraient vers zéro dans le modèle usuel."
+            }
+          ]
+        },
+        {
+          "id": "construction",
+          "type": "course",
+          "title": "2. Constitution : stator et rotor",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le stator comporte un circuit magnétique feuilleté et trois enroulements décalés spatialement. Le rotor peut être à cage d'écureuil ou bobiné. Une cage est constituée de barres conductrices reliées par des anneaux. Un rotor bobiné porte un enroulement triphasé raccordé à des bagues."
+            },
+            {
+              "kind": "bullet",
+              "text": "Stator : crée le champ tournant et reçoit l'alimentation triphasée."
+            },
+            {
+              "kind": "bullet",
+              "text": "Rotor à cage : robuste, simple, sans bagues ni balais dans la construction classique."
+            },
+            {
+              "kind": "bullet",
+              "text": "Rotor bobiné : permet d'insérer des résistances externes pour certains démarrages."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La plaque signalétique donne notamment tensions, couplages, puissance, courant, fréquence, vitesse, facteur de puissance et rendement. Le refroidissement, les roulements et la boîte à bornes complètent l'ensemble."
+            },
+            {
+              "kind": "callout",
+              "text": "Lire la plaque avant raccordement : un couplage incorrect peut soumettre chaque enroulement à une surtension."
+            }
+          ]
+        },
+        {
+          "id": "field",
+          "type": "course",
+          "title": "3. Champ tournant et vitesse synchrone",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Les trois courants sinusoïdaux décalés de 120° produisent un champ résultant tournant à vitesse constante dans le cas équilibré. Sa vitesse dépend de la fréquence et du nombre de paires de pôles."
+            },
+            {
+              "kind": "formula",
+              "text": "nₛ = 60 f / p = 120 f / P",
+              "explanation": "nₛ en tr/min, f en Hz, p paires de pôles et P nombre total de pôles."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Vitesse du champ",
+              "steps": [
+                "Réseau 50 Hz, moteur 4 pôles : p=2.",
+                "nₛ=60×50/2=1 500 tr/min.",
+                "Un moteur 6 pôles à 50 Hz a nₛ=1 000 tr/min."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le sens du champ dépend de l'ordre des phases. Permuter deux phases inverse le sens du champ et généralement le sens de rotation du moteur. Cette opération se fait hors tension après consignation."
+            },
+            {
+              "kind": "callout",
+              "text": "Ne jamais permuter des conducteurs sur un équipement sous tension."
+            }
+          ]
+        },
+        {
+          "id": "slip",
+          "type": "course",
+          "title": "4. Glissement et fréquence rotorique",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le glissement s mesure l'écart relatif entre la vitesse synchrone et la vitesse du rotor. En mode moteur, s est positif. À l'arrêt, s=1 ; au synchronisme, il tend vers zéro."
+            },
+            {
+              "kind": "formula",
+              "text": "s = (nₛ − n)/nₛ ; s(%) = 100 × (nₛ − n)/nₛ",
+              "explanation": "nₛ et n doivent être exprimées dans la même unité."
+            },
+            {
+              "kind": "formula",
+              "text": "fᵣ = s f",
+              "explanation": "Fréquence des courants rotoriques en fonctionnement, dans le modèle usuel."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Calcul du glissement",
+              "steps": [
+                "nₛ=1 500 tr/min et n=1 440 tr/min.",
+                "s=60/1 500=0,04, soit 4 %.",
+                "À f=50 Hz, fᵣ=0,04×50=2 Hz."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Un glissement de 4 % signifie que l'écart à la vitesse synchrone est 4 % de nₛ, pas que le rotor tourne à 4 % de nₛ."
+            }
+          ]
+        },
+        {
+          "id": "power",
+          "type": "course",
+          "title": "5. Bilan de puissance",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La puissance active absorbée au stator vaut P₁=√3 Uligne Iligne cosφ pour une alimentation équilibrée. Une partie est perdue dans les enroulements statoriques et dans le fer. La puissance transmise au rotor à travers l'entrefer est Pδ."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dans le modèle classique, les pertes Joule rotoriques représentent une fraction s de Pδ. La puissance électromagnétique développée vaut alors (1−s)Pδ avant déduction des pertes mécaniques et supplémentaires."
+            },
+            {
+              "kind": "formula",
+              "text": "Pjr = s Pδ ; Pdev = (1−s) Pδ",
+              "explanation": "Relations du bilan rotorique en régime moteur."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Bilan rotorique",
+              "steps": [
+                "Pδ=10 kW et s=0,04.",
+                "Pjr=0,04×10=0,4 kW.",
+                "Pdev=0,96×10=9,6 kW.",
+                "La puissance utile à l'arbre est inférieure après les pertes restantes."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Distinguer puissance d'entrefer, puissance développée et puissance utile à l'arbre."
+            }
+          ]
+        },
+        {
+          "id": "torque",
+          "type": "course",
+          "title": "6. Couple et démarrage",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Au démarrage, le rotor est immobile et s=1. Le courant appelé peut être plusieurs fois supérieur au courant nominal. Le couple de démarrage doit être comparé au couple résistant de la machine entraînée."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La caractéristique couple-vitesse présente un couple de démarrage, un couple maximal et un point nominal. Le fonctionnement stable se situe dans la zone où une augmentation de charge produit une augmentation du glissement et du couple, avant la limite de stabilité."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le démarrage direct applique la tension nominale et provoque un courant élevé. Le démarrage étoile-triangle réduit la tension par enroulement au démarrage, mais réduit également le couple. Il n'est adapté que si plaque, réseau et charge le permettent."
+            },
+            {
+              "kind": "callout",
+              "text": "Le choix du démarrage dépend du courant admissible, du couple nécessaire, de la fréquence des démarrages et des prescriptions du constructeur."
+            }
+          ]
+        },
+        {
+          "id": "control",
+          "type": "course",
+          "title": "7. Modes de démarrage et variation de vitesse",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Les méthodes comprennent démarrage direct, étoile-triangle, autotransformateur, démarreur progressif et variateur de fréquence. Le variateur modifie la fréquence et la tension d'alimentation ; la fréquence déplace la vitesse synchrone."
+            },
+            {
+              "kind": "bullet",
+              "text": "Direct : simple, mais courant de démarrage élevé."
+            },
+            {
+              "kind": "bullet",
+              "text": "Étoile-triangle : tension de phase et couple de démarrage réduits."
+            },
+            {
+              "kind": "bullet",
+              "text": "Démarreur progressif : contrôle progressif de la tension et limitation des à-coups."
+            },
+            {
+              "kind": "bullet",
+              "text": "Variateur : contrôle de la fréquence et de la tension pour régler vitesse et couple."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dans une plage de fonctionnement, le rapport tension/fréquence est souvent maintenu approximativement constant pour préserver le flux. Les paramètres du variateur doivent correspondre à la plaque moteur et à la charge."
+            },
+            {
+              "kind": "callout",
+              "text": "Un variateur n'est pas un simple réducteur de tension : il contrôle fréquence et tension selon une loi de commande."
+            }
+          ]
+        },
+        {
+          "id": "protection",
+          "type": "course",
+          "title": "8. Protections, diagnostic et méthode",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le moteur doit être protégé contre courts-circuits, surcharges, défauts de phase et, selon l'installation, défauts à la terre, surchauffe et conditions anormales. Le relais thermique protège contre les surcharges prolongées mais ne remplace pas la protection contre les courts-circuits."
+            },
+            {
+              "kind": "bullet",
+              "text": "Surcharge : courant durablement trop élevé et échauffement."
+            },
+            {
+              "kind": "bullet",
+              "text": "Perte de phase ou déséquilibre : courants anormaux et échauffement."
+            },
+            {
+              "kind": "bullet",
+              "text": "Défaut mécanique : roulement, ventilation, désalignement ou charge bloquée."
+            },
+            {
+              "kind": "bullet",
+              "text": "Défaut d'isolement : déclenchement d'une protection et diagnostic adapté."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour un exercice, calculer nₛ, puis s, la fréquence rotorique, le bilan de puissance et les pertes. Suivre le chemin de l'énergie du stator vers l'arbre."
+            },
+            {
+              "kind": "callout",
+              "text": "Toute intervention impose consignation, vérification d'absence de tension, prévention du redémarrage automatique et maîtrise de l'énergie mécanique stockée."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Moteurs asynchrones triphasés (MAS)",
+              "text": "Ne confonds pas puissance électrique absorbée et puissance mécanique utile. Vérifie plaque signalétique, couplage, tension 230/400 V disponible, fréquence 50 Hz, courant nominal, facteur de service et conditions de refroidissement. Tout réglage ou essai réel exige habilitation, consignation et procédure du site. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Moteurs asynchrones triphasés (MAS)",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Moteurs asynchrones triphasés (MAS)\"><title>Moteurs asynchrones triphasés (MAS)</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Moteurs asynchrones triphasés (MAS)</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Réseau 3~ 400 V /</tspan><tspan x=\"94.0\" dy=\"20\">50 Hz</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Protection</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Commande /</tspan><tspan x=\"410.0\" dy=\"20\">variateur</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Moteur</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Charge mécanique</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un moteur 4 pôles alimenté à 50 Hz tourne à 1 440 tr/min. Calculer s.",
+          "correction": {
+            "answer": "p=2 ; nₛ=1 500 tr/min ; s=(1 500−1 440)/1 500=4 %.",
+            "explanation": "Calculer nₛ avant le glissement."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un moteur a un glissement de 3 % sous 50 Hz. Calculer fᵣ.",
+          "correction": {
+            "answer": "fᵣ=0,03×50=1,5 Hz.",
+            "explanation": "Convertir 3 % en 0,03."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un moteur 6 pôles fonctionne à 50 Hz. Calculer nₛ.",
+          "correction": {
+            "answer": "p=3 ; nₛ=60×50/3=1 000 tr/min.",
+            "explanation": "Utiliser les paires de pôles."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Pδ=12 kW et s=0,05. Calculer Pjr et Pdev.",
+          "correction": {
+            "answer": "Pjr=0,6 kW ; Pdev=11,4 kW.",
+            "explanation": "Pjr=sPδ et Pdev=(1−s)Pδ."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "U=400 V, I=12 A et cosφ=0,82. Calculer la puissance active absorbée.",
+          "correction": {
+            "answer": "P=√3×400×12×0,82≈6,82 kW.",
+            "explanation": "Formule triphasée équilibrée."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "written",
+          "difficulty": 2,
+          "prompt": "Pourquoi le moteur asynchrone ne tourne-t-il pas exactement à nₛ ?",
+          "correction": {
+            "answer": "Le glissement induit les courants rotoriques nécessaires à la production du couple.",
+            "explanation": "À s=0, la fréquence rotorique tend vers zéro dans le modèle usuel."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "written",
+          "difficulty": 3,
+          "prompt": "Comparer démarrage direct et étoile-triangle.",
+          "correction": {
+            "answer": "Le direct applique la tension nominale avec courant élevé. L'étoile-triangle réduit la tension de phase et le courant mais aussi le couple de démarrage ; la compatibilité doit être vérifiée.",
+            "explanation": "Le choix dépend de la plaque, du réseau et de la charge."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "written",
+          "difficulty": 3,
+          "prompt": "Pourquoi un relais thermique ne remplace-t-il pas la protection contre les courts-circuits ?",
+          "correction": {
+            "answer": "Il protège principalement contre les surcharges prolongées ; un dispositif de court-circuit doit interrompre rapidement un courant élevé avec pouvoir de coupure adapté.",
+            "explanation": "Les fonctions de protection sont complémentaires."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Le moteur asynchrone produit son couple grâce :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "À l'interaction du champ tournant et des courants rotoriques induits",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "À un collecteur à lames",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "À un flux sans courant rotorique",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les courants rotoriques sont induits par la vitesse relative champ-rotor."
+        },
+        {
+          "id": "Q2",
+          "prompt": "La vitesse synchrone d'un moteur 4 pôles à 50 Hz est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "750 tr/min",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "b",
+              "text": "1 500 tr/min",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "c",
+              "text": "3 000 tr/min",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "4 pôles correspondent à 2 paires : 60×50/2=1 500."
+        },
+        {
+          "id": "Q3",
+          "prompt": "Le glissement vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "(nₛ−n)/nₛ",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "n/nₛ",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "nₛ/n",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "C'est l'écart relatif à la vitesse du champ."
+        },
+        {
+          "id": "Q4",
+          "prompt": "À l'arrêt, le glissement vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "0",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "b",
+              "text": "0,5",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "1",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            }
+          ],
+          "correctChoiceId": "c",
+          "explanation": "n=0 donc s=1."
+        },
+        {
+          "id": "Q5",
+          "prompt": "La fréquence rotorique vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "s f",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "f/s",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "f+s",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "fᵣ=s f."
+        },
+        {
+          "id": "Q6",
+          "prompt": "Les pertes Joule rotoriques valent :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "sPδ",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "Pδ/s",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "(1−s)Pδ",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La fraction s de la puissance d'entrefer représente les pertes Joule rotor."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Le démarrage étoile-triangle entraîne :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une réduction de tension de phase et de couple",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "Une augmentation systématique du couple",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "Une variation du nombre de pôles",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La tension par enroulement est réduite au démarrage en étoile."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Le variateur de fréquence agit principalement sur :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "La fréquence et la tension d'alimentation",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "La résistance des roulements",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "Le nombre de conducteurs rotor",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La fréquence déplace la vitesse synchrone et la tension est ajustée."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Vitesse synchrone ?",
+          "back": "nₛ=60f/p=120f/P."
+        },
+        {
+          "id": "F2",
+          "front": "Glissement ?",
+          "back": "s=(nₛ−n)/nₛ."
+        },
+        {
+          "id": "F3",
+          "front": "Fréquence rotorique ?",
+          "back": "fᵣ=s f."
+        },
+        {
+          "id": "F4",
+          "front": "Pourquoi un glissement ?",
+          "back": "Pour induire les courants rotoriques nécessaires au couple."
+        },
+        {
+          "id": "F5",
+          "front": "Pertes Joule rotor ?",
+          "back": "Pjr=sPδ."
+        },
+        {
+          "id": "F6",
+          "front": "Puissance développée ?",
+          "back": "Pdev=(1−s)Pδ."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Diagnostic et bilan d'un moteur asynchrone",
+          "instructions": [
+            "Pour un moteur 4 pôles, 50 Hz, 1 450 tr/min, calculer le glissement.",
+            "Calculer la fréquence rotorique.",
+            "Pour Pδ=8 kW, déterminer pertes Joule rotor et puissance développée.",
+            "Avec U=400 V, I=15 A et cosφ=0,8, calculer la puissance absorbée.",
+            "Comparer les données et identifier les pertes restantes.",
+            "Proposer un mode de démarrage pour une pompe et justifier."
+          ],
+          "safety": [
+            "Simulation de calcul uniquement.",
+            "Ne pas démarrer ou raccorder sans schéma validé, protections et supervision.",
+            "Avant maintenance : consignation électrique et mécanique et prévention du redémarrage."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Moteurs asynchrones triphasés (MAS)",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Un récepteur triphasé équilibré est alimenté sous 400 V entre phases, 50 Hz. Il absorbe une puissance active de 18 kW avec cosφ = 0,80. On néglige les harmoniques pour ce premier calcul.",
+        "tasks": [
+          "Calculer le courant de ligne.",
+          "Calculer la puissance apparente et la puissance réactive.",
+          "Indiquer les informations de plaque et les protections à vérifier avant mise en service."
+        ],
+        "correction": [
+          {
+            "step": "1. Courant",
+            "detail": "P = √3 U I cosφ, donc I = 18 000/(√3 × 400 × 0,80) ≈ 32,5 A."
+          },
+          {
+            "step": "2. Puissances",
+            "detail": "S = P/cosφ = 18/0,8 = 22,5 kVA. φ = arccos(0,8) ≈ 36,87°. Q = P tanφ = 18 × 0,75 = 13,5 kvar."
+          },
+          {
+            "step": "3. Vérifications",
+            "detail": "Vérifier plaque, tension/couplage, courant nominal, régime de service, cosφ, démarrage, section des conducteurs, protection contre surcharge et court-circuit, continuité PE et coordination. Les réglages dépendent du matériel et des règles applicables."
+          }
+        ],
+        "finalAnswer": "I ≈ 32,5 A ; S = 22,5 kVA ; Q ≈ 13,5 kvar. Le calcul suppose une charge équilibrée et sinusoïdale."
+      }
+    }
+  ]
+}

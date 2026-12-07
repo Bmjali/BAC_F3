@@ -1,0 +1,2131 @@
+{
+  "catalog": {
+    "schemaVersion": 1,
+    "id": "M05",
+    "title": "Technologie, installations et énergie solaire",
+    "description": "Production/distribution, régimes de neutre, dimensionnement et étude de système technique ; chapitrage repris de la structure v4.",
+    "level": "intermediate",
+    "lessons": [
+      {
+        "id": "M05-L01",
+        "title": "Production, transport et distribution",
+        "estimatedMinutes": 105,
+        "status": "developed"
+      },
+      {
+        "id": "M05-L02",
+        "title": "Régimes de neutre et sécurité (TT, TN, IT)",
+        "estimatedMinutes": 115,
+        "status": "developed"
+      },
+      {
+        "id": "M05-L03",
+        "title": "Dimensionnement des installations et photovoltaïque",
+        "estimatedMinutes": 125,
+        "status": "developed"
+      },
+      {
+        "id": "M05-L04",
+        "title": "Étude de système technique (EST) – SADT et FAST",
+        "estimatedMinutes": 100,
+        "status": "developed"
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "schemaVersion": 1,
+      "id": "M05-L01",
+      "moduleId": "M05",
+      "title": "Production, transport et distribution",
+      "level": "intermediate",
+      "estimatedMinutes": 105,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Décrire les étapes de la chaîne électrique.",
+        "Expliquer l’intérêt du transport à haute tension.",
+        "Identifier les fonctions d’un transformateur et d’un poste.",
+        "Lire un schéma unifilaire simple.",
+        "Calculer courant triphasé et pertes Joule dans un modèle simple.",
+        "Identifier les données nécessaires à une étude de réseau."
+      ],
+      "prerequisites": [
+        "Puissance en monophasé et triphasé.",
+        "Transformateurs et circuits électriques.",
+        "Notions de protection et de sécurité."
+      ],
+      "sections": [
+        {
+          "id": "s1",
+          "type": "course",
+          "title": "1. De la production à l’utilisation",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "L’énergie électrique peut être produite par des centrales thermiques, hydrauliques, solaires, éoliennes ou d’autres moyens. La production doit être adaptée à la demande et coordonnée avec le réseau. Les moyens de stockage et les interconnexions contribuent à l’équilibre, mais ne remplacent pas la planification et l’exploitation du système."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La chaîne électrique comprend généralement production, élévation de tension, transport, postes de transformation, distribution moyenne tension puis basse tension et enfin installations des consommateurs. Les niveaux exacts et les architectures dépendent du réseau étudié."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "course",
+          "title": "2. Pourquoi transporter à haute tension ?",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour une puissance active triphasée donnée, augmenter la tension permet de diminuer le courant nécessaire. À résistance de ligne identique, les pertes Joule sont proportionnelles au carré du courant ; la réduction du courant limite donc les pertes et les chutes de tension."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les lignes haute tension nécessitent cependant des isolations, distances, postes, protections et équipements adaptés. Le choix d’un niveau de tension résulte d’un compromis technique et économique."
+            },
+            {
+              "kind": "formula",
+              "text": "P=√3·U·I·cosφ ; Ppertes=3·R·I²",
+              "explanation": "R est la résistance d’un conducteur de phase, I le courant de ligne et U la tension composée, dans un système triphasé équilibré."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "course",
+          "title": "3. Transformateurs et postes",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un transformateur adapte le niveau de tension alternatif par induction électromagnétique. À la sortie d’une centrale, un transformateur élévateur augmente la tension pour le transport ; près des consommateurs, des transformateurs abaisseurs fournissent des niveaux compatibles avec la distribution."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Un poste peut comprendre transformateurs, jeux de barres, appareillage de coupure, protections, mesure, mise à la terre et dispositifs de contrôle. Les manœuvres sont réservées aux personnels habilités selon les procédures de l’exploitant."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "course",
+          "title": "4. Réseaux HT, MT et BT",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Les appellations HT, MT et BT désignent des domaines de tension définis par les référentiels applicables. Les valeurs limites exactes doivent être vérifiées dans les textes et documents de l’exploitant ; ne pas déduire la catégorie d’un réseau à partir d’un simple aspect visuel."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La distribution peut être aérienne ou souterraine. Les choix dépendent de la densité de charge, de l’environnement, du coût, de la continuité de service et des contraintes de maintenance. Au Niger, les données de réseau et les consignes de l’exploitant local doivent être utilisées pour toute étude réelle."
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "type": "course",
+          "title": "5. Réseau triphasé et distribution BT",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La distribution triphasée permet d’alimenter des charges monophasées et triphasées. Dans un réseau équilibré, les trois courants sont décalés de 120°. Le neutre peut être distribué selon le schéma de réseau et les besoins des récepteurs."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le repère 230/400 V – 50 Hz est un repère BT usuel mentionné dans le programme de référence ; il ne remplace pas la vérification des caractéristiques effectives du point de livraison et du réseau local."
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "type": "course",
+          "title": "6. Continuité de service et qualité de l’énergie",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La qualité de l’énergie concerne notamment fréquence, amplitude de tension, creux, surtensions, déséquilibre, harmoniques et interruptions. Les charges non linéaires peuvent déformer le courant et contribuer à la distorsion de tension."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La continuité de service repose sur la maintenance, la sélectivité des protections, la redondance éventuelle, les automatismes de réseau et les procédures d’exploitation. Les groupes électrogènes et systèmes photovoltaïques peuvent compléter l’alimentation selon une architecture étudiée."
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "type": "course",
+          "title": "7. Lecture d’un schéma unifilaire",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le schéma unifilaire représente les principaux éléments d’un réseau avec une seule ligne pour un circuit multiphasé. Il indique sources, transformateurs, départs, protections, sections, mesures et points de raccordement. Les symboles et repères doivent être cohérents avec la légende."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour analyser un départ, suivre le chemin de l’énergie depuis la source jusqu’au récepteur, identifier les appareils de coupure et de protection, puis relever les caractéristiques nominales et les conditions de défaut prévues dans l’étude."
+            }
+          ]
+        },
+        {
+          "id": "s8",
+          "type": "course",
+          "title": "8. Méthode d’étude et sécurité",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une étude de réseau commence par collecter les données vérifiées : tension, fréquence, puissance disponible, schéma de liaison à la terre, courant de court-circuit présumé, longueurs et sections, environnement et exigences de continuité. Toute donnée absente doit être signalée, jamais inventée."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les réseaux HT/MT et les postes présentent des risques mortels, même sans contact direct. Les distances, consignations, mises à la terre et procédures de manœuvre relèvent de personnels habilités et de l’exploitant."
+            },
+            {
+              "kind": "professional_application",
+              "title": "Application professionnelle",
+              "text": "L’étude d’un atelier ou d’une station de pompage exige de comprendre le raccordement au réseau, le poste éventuel, les départs BT, les protections et les limites de puissance disponibles."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Production, transport et distribution",
+              "text": "Sépare les grandeurs primaire et secondaire et précise toujours les tensions composées ou simples. Vérifie rapport de transformation, couplage, puissance apparente, courant nominal et conditions de court-circuit. Les essais et changements de prises se font hors tension selon procédure et par personnel habilité. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Production, transport et distribution",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Production, transport et distribution\"><title>Production, transport et distribution</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Production, transport et distribution</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Réseau primaire</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Enroulement</tspan><tspan x=\"252.0\" dy=\"20\">primaire</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Circuit magnétique</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Enroulement</tspan><tspan x=\"568.0\" dy=\"20\">secondaire</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Charge</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une charge triphasée absorbe P=30 kW sous U=400 V avec cosφ=0,8. Calculer le courant de ligne.",
+          "correction": {
+            "answer": "I=P/(√3·U·cosφ)=30000/(1,732×400×0,8)≈54,1 A.",
+            "explanation": "La formule de puissance active triphasée équilibrée est P=√3UIcosφ."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "À puissance et facteur de puissance constants, la tension de transport est multipliée par 2. Par quel facteur le courant est-il divisé ?",
+          "correction": {
+            "answer": "Le courant est divisé par 2.",
+            "explanation": "P=√3UIcosφ ; si P et cosφ restent constants, I varie en inverse de U."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Le courant d’une ligne est divisé par 3. Par quel facteur varient les pertes Joule si R reste constante ?",
+          "correction": {
+            "answer": "Elles sont divisées par 9.",
+            "explanation": "Ppertes=3RI² ; le carré du courant est divisé par 9."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Citer quatre informations indispensables pour étudier un départ de distribution.",
+          "correction": {
+            "answer": "Tension, puissance/courant de charge, longueur et section des conducteurs, protection et courant de court-circuit présumé (au moins quatre).",
+            "explanation": "Le dimensionnement exige des données de charge, réseau et installation."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pourquoi installe-t-on un transformateur élévateur près d’une centrale ?",
+          "correction": {
+            "answer": "Pour augmenter la tension de transport et réduire le courant ainsi que les pertes Joule à puissance donnée.",
+            "explanation": "La puissance transmise est approximativement conservée, hors pertes, tandis que le courant diminue si la tension augmente."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un schéma unifilaire montre un transformateur puis trois départs. Que faut-il vérifier avant de conclure qu’un départ est correctement protégé ?",
+          "correction": {
+            "answer": "Les caractéristiques du départ, courant de charge, câble, protection, courant de court-circuit et coordination/sélectivité.",
+            "explanation": "La présence d’un disjoncteur sur le dessin ne prouve pas que son calibre et son pouvoir de coupure conviennent."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Donner deux causes possibles d’une mauvaise qualité de tension dans un réseau de distribution.",
+          "correction": {
+            "answer": "Creux de tension dus à des défauts ou appels de courant ; harmoniques ou déséquilibre dus aux charges.",
+            "explanation": "Les perturbations peuvent provenir du réseau ou des récepteurs."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "conceptual",
+          "difficulty": 3,
+          "prompt": "Pourquoi ne faut-il pas supposer la tension d’un point de livraison à partir du seul repère 230/400 V ?",
+          "correction": {
+            "answer": "Parce que la valeur réelle, la configuration et les conditions du réseau local doivent être confirmées par les documents de l’exploitant et les mesures autorisées.",
+            "explanation": "Un repère pédagogique ne remplace pas les données réelles du site."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Pourquoi élève-t-on la tension pour transporter l’énergie ?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Pour réduire le courant et les pertes Joule à puissance donnée",
+              "feedback": "Bonne réponse. À puissance donnée, le courant diminue quand la tension augmente."
+            },
+            {
+              "id": "b",
+              "text": "Pour augmenter le courant",
+              "feedback": "Cette proposition (« Pour augmenter le courant ») ne répond pas correctement à la question « Pourquoi élève-t-on la tension pour transporter l’énergie ? ». Elle doit être écartée au profit de « Pour réduire le courant et les pertes Joule à puissance donnée ». À retenir : À puissance donnée, le courant diminue quand la tension augmente."
+            },
+            {
+              "id": "c",
+              "text": "Pour supprimer les transformateurs",
+              "feedback": "Cette proposition (« Pour supprimer les transformateurs ») ne répond pas correctement à la question « Pourquoi élève-t-on la tension pour transporter l’énergie ? ». Elle doit être écartée au profit de « Pour réduire le courant et les pertes Joule à puissance donnée ». À retenir : À puissance donnée, le courant diminue quand la tension augmente."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "À puissance donnée, le courant diminue quand la tension augmente."
+        },
+        {
+          "id": "Q2",
+          "prompt": "Les pertes Joule dans les conducteurs sont proportionnelles :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "À I²",
+              "feedback": "Bonne réponse. Pertes par effet Joule : RI² par conducteur."
+            },
+            {
+              "id": "b",
+              "text": "À 1/I",
+              "feedback": "Cette proposition (« À 1/I ») ne répond pas correctement à la question « Les pertes Joule dans les conducteurs sont proportionnelles : ». Elle doit être écartée au profit de « À I² ». À retenir : Pertes par effet Joule : RI² par conducteur."
+            },
+            {
+              "id": "c",
+              "text": "À la fréquence seule",
+              "feedback": "Cette proposition (« À la fréquence seule ») ne répond pas correctement à la question « Les pertes Joule dans les conducteurs sont proportionnelles : ». Elle doit être écartée au profit de « À I² ». À retenir : Pertes par effet Joule : RI² par conducteur."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Pertes par effet Joule : RI² par conducteur."
+        },
+        {
+          "id": "Q3",
+          "prompt": "Un transformateur élévateur sert à :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Augmenter la tension alternative",
+              "feedback": "Bonne réponse. Le transformateur adapte le niveau de tension sans modifier la fréquence."
+            },
+            {
+              "id": "b",
+              "text": "Convertir directement AC en DC",
+              "feedback": "Cette proposition (« Convertir directement AC en DC ») ne répond pas correctement à la question « Un transformateur élévateur sert à : ». Elle doit être écartée au profit de « Augmenter la tension alternative ». À retenir : Le transformateur adapte le niveau de tension sans modifier la fréquence."
+            },
+            {
+              "id": "c",
+              "text": "Modifier la fréquence du réseau",
+              "feedback": "Cette proposition (« Modifier la fréquence du réseau ») ne répond pas correctement à la question « Un transformateur élévateur sert à : ». Elle doit être écartée au profit de « Augmenter la tension alternative ». À retenir : Le transformateur adapte le niveau de tension sans modifier la fréquence."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le transformateur adapte le niveau de tension sans modifier la fréquence."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Un schéma unifilaire représente :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Un circuit multiphasé de façon simplifiée par une ligne",
+              "feedback": "Bonne réponse. Le schéma unifilaire simplifie la représentation des circuits multiphasés."
+            },
+            {
+              "id": "b",
+              "text": "Uniquement la mise à la terre",
+              "feedback": "Cette proposition (« Uniquement la mise à la terre ») ne répond pas correctement à la question « Un schéma unifilaire représente : ». Elle doit être écartée au profit de « Un circuit multiphasé de façon simplifiée par une ligne ». À retenir : Le schéma unifilaire simplifie la représentation des circuits multiphasés."
+            },
+            {
+              "id": "c",
+              "text": "Un programme API",
+              "feedback": "Cette proposition (« Un programme API ») ne répond pas correctement à la question « Un schéma unifilaire représente : ». Elle doit être écartée au profit de « Un circuit multiphasé de façon simplifiée par une ligne ». À retenir : Le schéma unifilaire simplifie la représentation des circuits multiphasés."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le schéma unifilaire simplifie la représentation des circuits multiphasés."
+        },
+        {
+          "id": "Q5",
+          "prompt": "Pour une charge triphasée équilibrée, la puissance active vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "√3 U I cosφ",
+              "feedback": "Bonne réponse. La relation utilise tension composée et courant de ligne."
+            },
+            {
+              "id": "b",
+              "text": "U/I",
+              "feedback": "Cette proposition (« U/I ») ne répond pas correctement à la question « Pour une charge triphasée équilibrée, la puissance active vaut : ». Elle doit être écartée au profit de « √3 U I cosφ ». À retenir : La relation utilise tension composée et courant de ligne."
+            },
+            {
+              "id": "c",
+              "text": "3U/I",
+              "feedback": "Cette proposition (« 3U/I ») ne répond pas correctement à la question « Pour une charge triphasée équilibrée, la puissance active vaut : ». Elle doit être écartée au profit de « √3 U I cosφ ». À retenir : La relation utilise tension composée et courant de ligne."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La relation utilise tension composée et courant de ligne."
+        },
+        {
+          "id": "Q6",
+          "prompt": "La tension réelle d’un site doit être confirmée par :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Les données de l’exploitant et des mesures autorisées",
+              "feedback": "Bonne réponse. Les études doivent utiliser les caractéristiques vérifiées du réseau."
+            },
+            {
+              "id": "b",
+              "text": "La couleur des poteaux",
+              "feedback": "Cette proposition (« La couleur des poteaux ») ne répond pas correctement à la question « La tension réelle d’un site doit être confirmée par : ». Elle doit être écartée au profit de « Les données de l’exploitant et des mesures autorisées ». À retenir : Les études doivent utiliser les caractéristiques vérifiées du réseau."
+            },
+            {
+              "id": "c",
+              "text": "Une valeur supposée",
+              "feedback": "Cette proposition (« Une valeur supposée ») ne répond pas correctement à la question « La tension réelle d’un site doit être confirmée par : ». Elle doit être écartée au profit de « Les données de l’exploitant et des mesures autorisées ». À retenir : Les études doivent utiliser les caractéristiques vérifiées du réseau."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les études doivent utiliser les caractéristiques vérifiées du réseau."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Les harmoniques peuvent être générées notamment par :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Des charges non linéaires",
+              "feedback": "Bonne réponse. Les redresseurs et convertisseurs électroniques absorbent des courants non sinusoïdaux."
+            },
+            {
+              "id": "b",
+              "text": "Un conducteur idéal sans charge",
+              "feedback": "Cette proposition (« Un conducteur idéal sans charge ») ne répond pas correctement à la question « Les harmoniques peuvent être générées notamment par : ». Elle doit être écartée au profit de « Des charges non linéaires ». À retenir : Les redresseurs et convertisseurs électroniques absorbent des courants non sinusoïdaux."
+            },
+            {
+              "id": "c",
+              "text": "Un transformateur à vide uniquement dans tous les cas",
+              "feedback": "Cette proposition (« Un transformateur à vide uniquement dans tous les cas ») ne répond pas correctement à la question « Les harmoniques peuvent être générées notamment par : ». Elle doit être écartée au profit de « Des charges non linéaires ». À retenir : Les redresseurs et convertisseurs électroniques absorbent des courants non sinusoïdaux."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les redresseurs et convertisseurs électroniques absorbent des courants non sinusoïdaux."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Les manœuvres sur un poste HT/MT sont réservées :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Aux personnels habilités selon les procédures",
+              "feedback": "Bonne réponse. Les risques et procédures exigent habilitation et organisation de sécurité."
+            },
+            {
+              "id": "b",
+              "text": "À toute personne équipée de gants ordinaires",
+              "feedback": "Cette proposition (« À toute personne équipée de gants ordinaires ») ne répond pas correctement à la question « Les manœuvres sur un poste HT/MT sont réservées : ». Elle doit être écartée au profit de « Aux personnels habilités selon les procédures ». À retenir : Les risques et procédures exigent habilitation et organisation de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Aux élèves seuls",
+              "feedback": "Cette proposition (« Aux élèves seuls ») ne répond pas correctement à la question « Les manœuvres sur un poste HT/MT sont réservées : ». Elle doit être écartée au profit de « Aux personnels habilités selon les procédures ». À retenir : Les risques et procédures exigent habilitation et organisation de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les risques et procédures exigent habilitation et organisation de sécurité."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Pourquoi transporter à haute tension ?",
+          "back": "Réduire le courant à puissance donnée et limiter les pertes Joule."
+        },
+        {
+          "id": "F2",
+          "front": "Pertes Joule triphasées équilibrées ?",
+          "back": "Ppertes=3RI² pour trois conducteurs de même résistance."
+        },
+        {
+          "id": "F3",
+          "front": "Rôle d’un transformateur élévateur ?",
+          "back": "Augmenter la tension alternative pour le transport."
+        },
+        {
+          "id": "F4",
+          "front": "Que représente un schéma unifilaire ?",
+          "back": "La structure simplifiée d’un réseau multiphasé."
+        },
+        {
+          "id": "F5",
+          "front": "Formule de puissance active triphasée ?",
+          "back": "P=√3 U I cosφ pour un système équilibré."
+        },
+        {
+          "id": "F6",
+          "front": "Données à vérifier avant étude réseau ?",
+          "back": "Tension, fréquence, charge, câble, protection, court-circuit présumé et schéma de terre."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Lire le schéma unifilaire d’une petite installation",
+          "instructions": [
+            "Repérer la source, le transformateur éventuel, le tableau général et les départs.",
+            "Pour un départ triphasé de 15 kW sous 400 V et cosφ=0,85, calculer le courant théorique.",
+            "Expliquer l’effet d’une multiplication par deux de la tension sur le courant à puissance constante.",
+            "Identifier les données manquantes pour vérifier la section de câble et le pouvoir de coupure.",
+            "Rédiger une liste des vérifications documentaires à demander à l’exploitant local."
+          ],
+          "safety": [
+            "Étude documentaire uniquement ; aucune manœuvre sur réseau ou poste réel.",
+            "Les données du réseau nigérien doivent provenir des documents actuels de l’exploitant ou d’une mesure autorisée.",
+            "Ne jamais approcher ou ouvrir un poste HT/MT sans habilitation et procédure officielle."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Production, transport et distribution",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Un récepteur triphasé équilibré est alimenté sous 400 V entre phases, 50 Hz. Il absorbe une puissance active de 18 kW avec cosφ = 0,80. On néglige les harmoniques pour ce premier calcul.",
+        "tasks": [
+          "Calculer le courant de ligne.",
+          "Calculer la puissance apparente et la puissance réactive.",
+          "Indiquer les informations de plaque et les protections à vérifier avant mise en service."
+        ],
+        "correction": [
+          {
+            "step": "1. Courant",
+            "detail": "P = √3 U I cosφ, donc I = 18 000/(√3 × 400 × 0,80) ≈ 32,5 A."
+          },
+          {
+            "step": "2. Puissances",
+            "detail": "S = P/cosφ = 18/0,8 = 22,5 kVA. φ = arccos(0,8) ≈ 36,87°. Q = P tanφ = 18 × 0,75 = 13,5 kvar."
+          },
+          {
+            "step": "3. Vérifications",
+            "detail": "Vérifier plaque, tension/couplage, courant nominal, régime de service, cosφ, démarrage, section des conducteurs, protection contre surcharge et court-circuit, continuité PE et coordination. Les réglages dépendent du matériel et des règles applicables."
+          }
+        ],
+        "finalAnswer": "I ≈ 32,5 A ; S = 22,5 kVA ; Q ≈ 13,5 kvar. Le calcul suppose une charge équilibrée et sinusoïdale."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "M05-L02",
+      "moduleId": "M05",
+      "title": "Régimes de neutre et sécurité (TT, TN, IT)",
+      "level": "intermediate",
+      "estimatedMinutes": 115,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Distinguer les schémas TT, TN et IT.",
+        "Expliquer les chemins de courant lors d’un défaut d’isolement.",
+        "Décrire le rôle des DDR et du CPI.",
+        "Identifier les fonctions des prises de terre et conducteurs PE/PEN.",
+        "Décrire les principes de consignation et de VAT.",
+        "Distinguer normes de référence et prescriptions locales."
+      ],
+      "prerequisites": [
+        "Notions de courant de défaut et de protection.",
+        "Conducteurs de phase, neutre et protection.",
+        "Lois électriques fondamentales."
+      ],
+      "sections": [
+        {
+          "id": "s1",
+          "type": "course",
+          "title": "1. Pourquoi un schéma de liaison à la terre ?",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le schéma de liaison à la terre (SLT) décrit les relations entre le neutre de la source, les masses des matériels et la terre. Il influence le courant de défaut, les dispositifs de protection et les conditions de coupure automatique."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les trois familles étudiées sont TT, TN et IT. Leur choix dépend de la continuité de service, de la nature de l’installation, des exigences réglementaires et de l’analyse de risque."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "course",
+          "title": "2. Régime TT",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "En TT, un point de la source, généralement le neutre, est relié à la terre. Les masses de l’installation sont reliées à une prise de terre locale indépendante électriquement de la prise de terre de la source, même si les terres peuvent être interconnectées selon conception."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Lors d’un défaut phase-masse, le courant circule par les prises de terre et le sol. L’impédance de boucle peut limiter ce courant ; un dispositif différentiel résiduel (DDR) adapté est donc généralement essentiel pour assurer la coupure automatique."
+            },
+            {
+              "kind": "formula",
+              "text": "RA × IΔn ≤ UL",
+              "explanation": "Relation de principe de protection TT : RA est la résistance de la prise de terre des masses, IΔn le courant différentiel assigné du DDR et UL la tension limite conventionnelle de contact retenue par le référentiel applicable. La valeur UL et les conditions exactes doivent être vérifiées dans les règles locales en vigueur."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "course",
+          "title": "3. Régime TN",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "En TN, le neutre de la source est relié à la terre et les masses sont reliées à ce point par un conducteur de protection (PE) ou un conducteur combiné PEN dans les variantes autorisées. Le défaut phase-masse crée une boucle métallique de faible impédance, favorisant un courant de défaut élevé."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La coupure automatique repose généralement sur les dispositifs de surintensité lorsque les conditions d’impédance de boucle et de temps de coupure sont satisfaites. Il faut vérifier continuité du PE/PEN, section, impédance de boucle et coordination."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "course",
+          "title": "4. Régime IT",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "En IT, les parties actives de la source sont isolées de la terre ou reliées à la terre par une impédance. Les masses sont reliées à la terre. Au premier défaut d’isolement, le courant peut être limité et l’alimentation peut être maintenue si les conditions de sécurité sont respectées."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Un contrôleur permanent d’isolement (CPI) surveille le réseau et signale le premier défaut. Celui-ci doit être localisé et éliminé rapidement. Un second défaut sur un autre conducteur actif peut entraîner un courant dangereux et impose des dispositifs de protection adaptés."
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "type": "course",
+          "title": "5. DDR et protection différentielle",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un DDR compare les courants qui traversent les conducteurs actifs et détecte un courant résiduel. Il peut contribuer à la protection contre les contacts indirects et, selon le type et le calibre, à la protection complémentaire des personnes. Il ne remplace pas la protection contre les surcharges et courts-circuits sauf appareil combiné prévu pour cela."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le type de DDR (AC, A, F, B ou autre selon le référentiel et les charges) doit être choisi en fonction des courants résiduels possibles et des équipements alimentés. Les convertisseurs et variateurs peuvent nécessiter un type particulier selon le constructeur."
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "type": "course",
+          "title": "6. Prise de terre et conducteurs de protection",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La prise de terre comprend électrodes, conducteurs et connexions assurant une liaison électrique durable avec le sol. Sa résistance dépend de la nature du terrain, de l’humidité, de la géométrie et de la profondeur. La valeur seule ne suffit pas : continuité, corrosion, équipotentialité et conditions de mesure comptent également."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le conducteur PE relie les masses à la borne principale de terre. Il ne doit pas être interrompu par un fusible ou un organe de coupure ordinaire. Le conducteur PEN cumule fonctions neutre et protection et obéit à des règles spécifiques strictes."
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "type": "course",
+          "title": "7. Consignation et vérification d’absence de tension",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La consignation comprend l’identification de l’installation, la séparation de toutes les sources, la condamnation, l’identification et la vérification d’absence de tension (VAT), puis les mises à la terre et en court-circuit lorsqu’elles sont requises par la procédure. L’ordre précis dépend du domaine de tension et des règles de l’exploitant."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Une VAT doit être réalisée avec un appareil adapté et vérifié avant et après usage selon la procédure. Un bouton arrêt, un voyant éteint ou une mesure indirecte ne constituent pas une preuve d’absence de tension."
+            }
+          ]
+        },
+        {
+          "id": "s8",
+          "type": "course",
+          "title": "8. Choix du SLT et vérifications",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour analyser une installation, identifier le schéma à partir des documents et contrôles autorisés, vérifier la continuité des conducteurs de protection, les prises de terre, les DDR, les dispositifs de surintensité et les temps de coupure exigés. Ne jamais déduire un SLT à partir d’une couleur de conducteur seule."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les règles exactes de dimensionnement et de vérification dépendent des normes et prescriptions locales applicables. La NF C 15-100 est une référence française ; elle ne doit pas être présentée comme automatiquement obligatoire au Niger sans confirmation officielle."
+            },
+            {
+              "kind": "professional_application",
+              "title": "Application professionnelle",
+              "text": "Le contrôle périodique des installations doit confirmer le schéma de terre, la continuité des conducteurs de protection, le fonctionnement des DDR et la qualité des connexions de terre."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Régimes de neutre et sécurité (TT, TN, IT)",
+              "text": "La sécurité ne se déduit jamais d'un voyant éteint ni d'une commande ouverte. Identifie toutes les sources d'énergie, applique la consignation du site, vérifie l'absence de tension avec un VAT adapté selon la procédure (contrôle avant/après), puis protège contre toute réalimentation. Les travaux réels sont réservés aux personnes habilitées. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Régimes de neutre et sécurité (TT, TN, IT)",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Régimes de neutre et sécurité (TT, TN, IT)\"><title>Régimes de neutre et sécurité (TT, TN, IT)</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Régimes de neutre et sécurité (TT, TN, IT)</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Identifier sources</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Séparer / isoler</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Condamner</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Vérifier VAT</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Mise à la terre si</tspan><tspan x=\"726.0\" dy=\"20\">prescrite</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Autoriser les</tspan><tspan x=\"884.0\" dy=\"20\">travaux</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Dans un schéma TT, les masses sont reliées à :",
+          "correction": {
+            "answer": "Une prise de terre de l’installation, distincte de la mise à la terre du neutre de la source.",
+            "explanation": "C’est la caractéristique principale du TT."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un DDR possède IΔn=30 mA. Convertir ce courant en ampères.",
+          "correction": {
+            "answer": "0,030 A.",
+            "explanation": "30 mA = 30/1000 A."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Dans le modèle de vérification TT, RA=100 Ω et IΔn=30 mA. Calculer RA×IΔn.",
+          "correction": {
+            "answer": "100×0,03=3 V.",
+            "explanation": "Le produit s’exprime en volts ; sa comparaison à UL doit utiliser le référentiel applicable."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Quel appareil surveille l’isolement d’un réseau IT ?",
+          "correction": {
+            "answer": "Le contrôleur permanent d’isolement (CPI).",
+            "explanation": "Le CPI signale le premier défaut d’isolement."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pourquoi le courant d’un premier défaut IT peut-il être limité ?",
+          "correction": {
+            "answer": "Parce que la source est isolée de la terre ou reliée par une impédance, ce qui limite le courant de défaut.",
+            "explanation": "La continuité peut être maintenue sous conditions et avec surveillance."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "En TN, quel chemin emprunte principalement le courant de défaut phase-masse ?",
+          "correction": {
+            "answer": "Une boucle métallique via PE/PEN vers le point neutre mis à la terre.",
+            "explanation": "La faible impédance favorise un courant élevé permettant la coupure par protection adaptée."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Citer deux éléments qui influencent la résistance d’une prise de terre.",
+          "correction": {
+            "answer": "Nature/résistivité du sol, humidité, profondeur, géométrie et état des connexions.",
+            "explanation": "La prise de terre est un ensemble électrode-sol-connexions."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "conceptual",
+          "difficulty": 3,
+          "prompt": "Pourquoi un voyant éteint ne prouve-t-il pas l’absence de tension ?",
+          "correction": {
+            "answer": "Le voyant peut être défectueux ou mal alimenté ; seule une VAT adaptée et réalisée selon procédure vérifie l’absence de tension.",
+            "explanation": "La sécurité exige une méthode de vérification formelle."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "En régime TT, les masses sont reliées :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "À une prise de terre locale",
+              "feedback": "Bonne réponse. Les masses possèdent une prise de terre locale."
+            },
+            {
+              "id": "b",
+              "text": "Directement à la phase",
+              "feedback": "Cette proposition (« Directement à la phase ») ne répond pas correctement à la question « En régime TT, les masses sont reliées : ». Elle doit être écartée au profit de « À une prise de terre locale ». À retenir : Les masses possèdent une prise de terre locale."
+            },
+            {
+              "id": "c",
+              "text": "À aucune liaison de protection",
+              "feedback": "Cette proposition (« À aucune liaison de protection ») ne répond pas correctement à la question « En régime TT, les masses sont reliées : ». Elle doit être écartée au profit de « À une prise de terre locale ». À retenir : Les masses possèdent une prise de terre locale."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les masses possèdent une prise de terre locale."
+        },
+        {
+          "id": "Q2",
+          "prompt": "En TT, la protection contre les défauts à la masse repose généralement sur :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Un DDR adapté",
+              "feedback": "Bonne réponse. Le courant de défaut peut être limité par les prises de terre ; le DDR assure la coupure selon conditions."
+            },
+            {
+              "id": "b",
+              "text": "Un simple interrupteur de commande",
+              "feedback": "Cette proposition (« Un simple interrupteur de commande ») ne répond pas correctement à la question « En TT, la protection contre les défauts à la masse repose généralement sur : ». Elle doit être écartée au profit de « Un DDR adapté ». À retenir : Le courant de défaut peut être limité par les prises de terre ; le DDR assure la coupure selon conditions."
+            },
+            {
+              "id": "c",
+              "text": "Un voyant lumineux",
+              "feedback": "Cette proposition (« Un voyant lumineux ») ne répond pas correctement à la question « En TT, la protection contre les défauts à la masse repose généralement sur : ». Elle doit être écartée au profit de « Un DDR adapté ». À retenir : Le courant de défaut peut être limité par les prises de terre ; le DDR assure la coupure selon conditions."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le courant de défaut peut être limité par les prises de terre ; le DDR assure la coupure selon conditions."
+        },
+        {
+          "id": "Q3",
+          "prompt": "En régime TN, le courant de défaut circule principalement :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Par une boucle métallique PE/PEN",
+              "feedback": "Bonne réponse. Le retour de défaut est assuré par le conducteur de protection relié au neutre de la source."
+            },
+            {
+              "id": "b",
+              "text": "Uniquement dans l’air",
+              "feedback": "Cette proposition (« Uniquement dans l’air ») ne répond pas correctement à la question « En régime TN, le courant de défaut circule principalement : ». Elle doit être écartée au profit de « Par une boucle métallique PE/PEN ». À retenir : Le retour de défaut est assuré par le conducteur de protection relié au neutre de la source."
+            },
+            {
+              "id": "c",
+              "text": "Par le circuit hydraulique",
+              "feedback": "Cette proposition (« Par le circuit hydraulique ») ne répond pas correctement à la question « En régime TN, le courant de défaut circule principalement : ». Elle doit être écartée au profit de « Par une boucle métallique PE/PEN ». À retenir : Le retour de défaut est assuré par le conducteur de protection relié au neutre de la source."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le retour de défaut est assuré par le conducteur de protection relié au neutre de la source."
+        },
+        {
+          "id": "Q4",
+          "prompt": "En régime IT, le premier défaut est surveillé par :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Un CPI",
+              "feedback": "Bonne réponse. Le contrôleur permanent d’isolement signale le défaut."
+            },
+            {
+              "id": "b",
+              "text": "Un relais temporisé seul",
+              "feedback": "Cette proposition (« Un relais temporisé seul ») ne répond pas correctement à la question « En régime IT, le premier défaut est surveillé par : ». Elle doit être écartée au profit de « Un CPI ». À retenir : Le contrôleur permanent d’isolement signale le défaut."
+            },
+            {
+              "id": "c",
+              "text": "Un compteur d’énergie",
+              "feedback": "Cette proposition (« Un compteur d’énergie ») ne répond pas correctement à la question « En régime IT, le premier défaut est surveillé par : ». Elle doit être écartée au profit de « Un CPI ». À retenir : Le contrôleur permanent d’isolement signale le défaut."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le contrôleur permanent d’isolement signale le défaut."
+        },
+        {
+          "id": "Q5",
+          "prompt": "Un DDR mesure principalement :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Le courant résiduel/différentiel",
+              "feedback": "Bonne réponse. Il compare les courants des conducteurs actifs."
+            },
+            {
+              "id": "b",
+              "text": "La puissance mécanique",
+              "feedback": "Cette proposition (« La puissance mécanique ») ne répond pas correctement à la question « Un DDR mesure principalement : ». Elle doit être écartée au profit de « Le courant résiduel/différentiel ». À retenir : Il compare les courants des conducteurs actifs."
+            },
+            {
+              "id": "c",
+              "text": "La température ambiante",
+              "feedback": "Cette proposition (« La température ambiante ») ne répond pas correctement à la question « Un DDR mesure principalement : ». Elle doit être écartée au profit de « Le courant résiduel/différentiel ». À retenir : Il compare les courants des conducteurs actifs."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Il compare les courants des conducteurs actifs."
+        },
+        {
+          "id": "Q6",
+          "prompt": "Le conducteur PE doit :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Assurer la liaison de protection des masses",
+              "feedback": "Bonne réponse. Le PE assure la continuité de protection."
+            },
+            {
+              "id": "b",
+              "text": "Être protégé par un fusible ordinaire",
+              "feedback": "Cette proposition (« Être protégé par un fusible ordinaire ») ne répond pas correctement à la question « Le conducteur PE doit : ». Elle doit être écartée au profit de « Assurer la liaison de protection des masses ». À retenir : Le PE assure la continuité de protection."
+            },
+            {
+              "id": "c",
+              "text": "Être utilisé comme conducteur de phase",
+              "feedback": "Cette proposition (« Être utilisé comme conducteur de phase ») ne répond pas correctement à la question « Le conducteur PE doit : ». Elle doit être écartée au profit de « Assurer la liaison de protection des masses ». À retenir : Le PE assure la continuité de protection."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le PE assure la continuité de protection."
+        },
+        {
+          "id": "Q7",
+          "prompt": "La consignation comprend notamment :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Séparation, condamnation et VAT selon procédure",
+              "feedback": "Bonne réponse. La consignation suit une procédure formelle adaptée."
+            },
+            {
+              "id": "b",
+              "text": "Simple arrêt par bouton poussoir",
+              "feedback": "Cette proposition (« Simple arrêt par bouton poussoir ») ne répond pas correctement à la question « La consignation comprend notamment : ». Elle doit être écartée au profit de « Séparation, condamnation et VAT selon procédure ». À retenir : La consignation suit une procédure formelle adaptée."
+            },
+            {
+              "id": "c",
+              "text": "Retrait d’un seul fusible sans contrôle",
+              "feedback": "Cette proposition (« Retrait d’un seul fusible sans contrôle ») ne répond pas correctement à la question « La consignation comprend notamment : ». Elle doit être écartée au profit de « Séparation, condamnation et VAT selon procédure ». À retenir : La consignation suit une procédure formelle adaptée."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La consignation suit une procédure formelle adaptée."
+        },
+        {
+          "id": "Q8",
+          "prompt": "La NF C 15-100 doit être considérée au Niger comme :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une référence française dont l’applicabilité locale doit être vérifiée",
+              "feedback": "Bonne réponse. Il faut distinguer référence technique et exigences locales en vigueur."
+            },
+            {
+              "id": "b",
+              "text": "Automatiquement la seule règle obligatoire",
+              "feedback": "Cette proposition (« Automatiquement la seule règle obligatoire ») ne répond pas correctement à la question « La NF C 15-100 doit être considérée au Niger comme : ». Elle doit être écartée au profit de « Une référence française dont l’applicabilité locale doit être vérifiée ». À retenir : Il faut distinguer référence technique et exigences locales en vigueur."
+            },
+            {
+              "id": "c",
+              "text": "Une notice de moteur",
+              "feedback": "Cette proposition (« Une notice de moteur ») ne répond pas correctement à la question « La NF C 15-100 doit être considérée au Niger comme : ». Elle doit être écartée au profit de « Une référence française dont l’applicabilité locale doit être vérifiée ». À retenir : Il faut distinguer référence technique et exigences locales en vigueur."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Il faut distinguer référence technique et exigences locales en vigueur."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "SLT : que décrit-il ?",
+          "back": "Les relations entre neutre/source, masses et terre."
+        },
+        {
+          "id": "F2",
+          "front": "Caractéristique TT ?",
+          "back": "Masses reliées à une prise de terre locale ; DDR adapté généralement essentiel."
+        },
+        {
+          "id": "F3",
+          "front": "Caractéristique TN ?",
+          "back": "Masses reliées au point neutre mis à la terre par PE ou PEN selon variante."
+        },
+        {
+          "id": "F4",
+          "front": "Rôle du CPI en IT ?",
+          "back": "Surveiller l’isolement et signaler le premier défaut."
+        },
+        {
+          "id": "F5",
+          "front": "Que mesure un DDR ?",
+          "back": "Le courant résiduel résultant d’un déséquilibre des courants actifs."
+        },
+        {
+          "id": "F6",
+          "front": "Que signifie VAT ?",
+          "back": "Vérification d’absence de tension avec un appareil adapté et selon procédure."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Comparer TT, TN et IT sur schémas pédagogiques",
+          "instructions": [
+            "Dessiner les liaisons source-terre-masses des trois schémas TT, TN et IT.",
+            "Pour chaque schéma, tracer le chemin du courant lors d’un défaut phase-masse.",
+            "Associer les dispositifs de protection : DDR en TT, protection de surintensité adaptée en TN, CPI et surveillance en IT.",
+            "Pour RA=100 Ω et IΔn=30 mA, calculer le produit RA×IΔn et expliquer pourquoi la vérification réglementaire exige aussi la valeur UL et les conditions applicables.",
+            "Établir une séquence de consignation/VAT à partir d’une procédure pédagogique validée."
+          ],
+          "safety": [
+            "Aucune intervention sous tension : étude de schémas et de documents uniquement.",
+            "Ne jamais réaliser soi-même une mesure de terre ou une VAT sur installation réelle sans habilitation, matériel adapté et procédure.",
+            "Les seuils, temps de coupure et prescriptions doivent être vérifiés dans les règles applicables localement."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Régimes de neutre et sécurité (TT, TN, IT)",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Une intervention de maintenance est prévue sur un départ moteur alimenté par un réseau 230/400 V, 50 Hz. Le dossier indique également une alimentation auxiliaire et un risque de réalimentation par un groupe électrogène.",
+        "tasks": [
+          "Lister les sources d’énergie à identifier avant intervention.",
+          "Décrire l’ordre général des mesures de consignation et de vérification, sans remplacer la procédure du site.",
+          "Expliquer pourquoi un voyant éteint ne prouve pas l’absence de tension."
+        ],
+        "correction": [
+          {
+            "step": "1. Sources",
+            "detail": "Identifier réseau principal, groupe électrogène, alimentation auxiliaire, circuits de commande, éventuelle énergie stockée (condensateurs) et toute source de retour."
+          },
+          {
+            "step": "2. Sécurisation",
+            "detail": "Appliquer la procédure de consignation approuvée : séparation de toutes les sources, condamnation/identification, dissipation des énergies stockées et vérification d’absence de tension avec VAT adapté, contrôlé avant et après usage. Ajouter les mesures complémentaires prévues par la procédure et l’analyse de risque."
+          },
+          {
+            "step": "3. Voyant",
+            "detail": "Un voyant peut être défectueux, mal câblé ou alimenté par une autre source. Il n’est pas un appareil de vérification d’absence de tension."
+          }
+        ],
+        "finalAnswer": "Toutes les sources doivent être identifiées et maîtrisées. Seule la procédure formelle de consignation et la VAT réalisée correctement permettent de confirmer l’absence de tension dans le cadre prévu."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "M05-L03",
+      "moduleId": "M05",
+      "title": "Dimensionnement des installations et photovoltaïque",
+      "level": "intermediate",
+      "estimatedMinutes": 125,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Établir un bilan de puissance et d’énergie.",
+        "Calculer des courants monophasés et triphasés.",
+        "Identifier les critères de choix des conducteurs et protections.",
+        "Estimer le productible d’un champ photovoltaïque.",
+        "Expliquer les associations de modules, batteries, régulateurs et onduleurs.",
+        "Distinguer pré-dimensionnement et étude réglementaire détaillée."
+      ],
+      "prerequisites": [
+        "Puissances active, réactive et apparente.",
+        "Loi d’Ohm et circuits DC/AC.",
+        "Notions de panneaux PV et batteries."
+      ],
+      "sections": [
+        {
+          "id": "s1",
+          "type": "course",
+          "title": "1. Bilan de puissance et besoin énergétique",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le dimensionnement commence par l’inventaire des récepteurs : puissance nominale, quantité, durée d’utilisation, facteur d’utilisation et simultanéité. Distinguer puissance active (W), puissance apparente (VA), énergie (Wh ou kWh) et puissance de pointe."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour un système autonome, établir l’énergie quotidienne en additionnant les consommations : Ejour=Σ(Pi×ti). Les puissances de démarrage des moteurs et les appels transitoires doivent aussi être étudiés pour choisir l’onduleur et les protections."
+            },
+            {
+              "kind": "formula",
+              "text": "Ejour=Σ(Pi·ti) ; S=P/cosφ",
+              "explanation": "Pi en watts et ti en heures donnent une énergie en Wh. S est la puissance apparente en VA pour un récepteur sinusoïdal caractérisé par son facteur de puissance."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "course",
+          "title": "2. Courant d’emploi et choix des conducteurs",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le courant d’emploi dépend du type de réseau et de la puissance à transmettre. En monophasé sinusoïdal, P=UIcosφ ; en triphasé équilibré, P=√3UIcosφ. Pour une charge continue, P=UI dans le modèle simple."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La section du conducteur ne se choisit pas uniquement à partir du courant. Il faut considérer matériau, isolation, mode de pose, température, groupement, longueur, chute de tension admissible, courant de court-circuit et coordination avec la protection."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "course",
+          "title": "3. Chute de tension et protection",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La résistance des conducteurs provoque une chute de tension et des pertes. Pour un circuit continu ou monophasé simplifié, ΔU≈2ρLI/S pour un aller-retour cuivre de longueur L, section S et résistivité ρ, en négligeant réactance et effets thermiques. Pour un réseau AC, le calcul détaillé doit intégrer facteur de puissance et réactance selon la méthode applicable."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La protection contre les surintensités doit protéger le conducteur et être coordonnée avec son courant admissible. Le pouvoir de coupure doit être supérieur ou égal au courant de court-circuit présumé au point d’installation, selon les règles et caractéristiques applicables."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "course",
+          "title": "4. Ressource solaire et productible",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le dimensionnement photovoltaïque utilise l’énergie quotidienne, l’irradiation ou les heures de soleil équivalent, l’orientation/inclinaison, la température et les pertes. Une estimation simplifiée de l’énergie produite est E≈Pcrête×HSP×PR, où HSP représente les heures de soleil de pointe et PR le ratio de performance global."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les données solaires doivent être représentatives du site et de la période défavorable retenue. Une moyenne annuelle ne garantit pas l’autonomie pendant les périodes de faible irradiation. Prévoir marge, gestion de charge ou source d’appoint selon le niveau de service attendu."
+            },
+            {
+              "kind": "formula",
+              "text": "Epv≈Ppv,crête×HSP×PR",
+              "explanation": "Ppv en kWc, HSP en heures équivalentes par jour et PR sans unité donnent une énergie approximative en kWh/jour."
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "type": "course",
+          "title": "5. Modules PV et association",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Les modules sont associés en série pour augmenter la tension et en parallèle pour augmenter le courant. Vérifier les valeurs Voc, Isc, Vmp et Imp de la fiche technique, ainsi que les coefficients de température. La tension à vide augmente par temps froid ; elle ne doit pas dépasser la tension maximale admissible de l’onduleur ou du régulateur."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les strings doivent être protégés et sectionnés selon architecture et exigences. Les connecteurs de marques ou familles différentes ne doivent pas être mélangés sans compatibilité déclarée. La polarité doit être vérifiée avant raccordement."
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "type": "course",
+          "title": "6. Batteries, régulateur et onduleur",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La capacité batterie dépend de l’énergie quotidienne, du nombre de jours d’autonomie, de la profondeur de décharge admissible, du rendement et de la tension du parc. Les caractéristiques de la chimie (plomb, lithium, etc.), température, courant maximal et système de gestion doivent être respectés."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le régulateur MPPT adapte le point de fonctionnement du champ PV au bus batterie ; un régulateur PWM fonctionne différemment et nécessite une compatibilité de tension. L’onduleur doit supporter la puissance permanente, le facteur de puissance et les appels de démarrage des charges."
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "type": "course",
+          "title": "7. Exemple de pré-dimensionnement",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Considérons un besoin de 2 kWh/j, une ressource de 5 HSP/j et un PR estimé à 0,75. La puissance PV minimale théorique est Ppv≈E/(HSP×PR)=2/(5×0,75)=0,533 kWc. Cette estimation ne tient pas encore compte de la saison défavorable, du stockage, des limites de tension ni des marges."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour un stockage, il faut définir jours d’autonomie, profondeur de décharge et rendement. Les calculs doivent utiliser les données réelles des batteries et les recommandations du fabricant."
+            }
+          ]
+        },
+        {
+          "id": "s8",
+          "type": "course",
+          "title": "8. Normes, contexte local et sécurité",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La NF C 15-100 est une référence française pour les installations électriques basse tension. Son usage dans une étude au Niger doit être distingué des textes, prescriptions de l’exploitant et règles locales effectivement applicables. Toujours citer la source et l’édition d’une exigence normative."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les circuits PV DC peuvent présenter une tension dangereuse dès qu’ils sont éclairés ; l’arc DC est difficile à interrompre. Prévoir sectionnement DC approprié, fusibles de strings si nécessaires, parafoudres selon étude, mise à la terre, protection mécanique, ventilation et procédures d’intervention."
+            },
+            {
+              "kind": "professional_application",
+              "title": "Application professionnelle",
+              "text": "Le pré-dimensionnement d’une installation solaire autonome doit partir des usages réels et des données climatiques du site, puis être validé avec les notices et prescriptions des fabricants et autorités compétentes."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Dimensionnement des installations et photovoltaïque",
+              "text": "Ne confonds pas puissance crête (kWc), puissance instantanée (kW) et énergie (kWh). Dimensionne à partir du profil réel des charges, de l'irradiation du site et des pertes ; les températures élevées du Sahel peuvent réduire la puissance des modules. Vérifie les limites de tension/courant des équipements et les protections DC/AC selon leurs notices. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Dimensionnement des installations et photovoltaïque",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Dimensionnement des installations et photovoltaïque\"><title>Dimensionnement des installations et photovoltaïque</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Dimensionnement des installations et photovoltaïque</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Rayonnement</tspan><tspan x=\"94.0\" dy=\"20\">solaire</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Modules PV</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Régulateur / MPPT</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Batterie</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Onduleur</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Charges AC / DC</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Quatre lampes de 20 W fonctionnent 5 h/j. Calculer leur énergie quotidienne.",
+          "correction": {
+            "answer": "E=4×20×5=400 Wh/j.",
+            "explanation": "L’énergie est la somme puissance multipliée par durée."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une charge monophasée absorbe 1 500 W sous 230 V avec cosφ=0,9. Calculer le courant approximatif.",
+          "correction": {
+            "answer": "I=P/(Ucosφ)=1500/(230×0,9)≈7,25 A.",
+            "explanation": "Utiliser la relation de puissance active monophasée."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un champ PV de 1 kWc reçoit 4,5 HSP/j avec PR=0,8. Estimer l’énergie quotidienne.",
+          "correction": {
+            "answer": "E≈1×4,5×0,8=3,6 kWh/j.",
+            "explanation": "Le productible simplifié est Pcrête×HSP×PR."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un site consomme 2,4 kWh/j. Avec 5 HSP/j et PR=0,75, calculer la puissance crête PV théorique minimale.",
+          "correction": {
+            "answer": "Ppv≈2,4/(5×0,75)=0,64 kWc.",
+            "explanation": "Ce calcul est un pré-dimensionnement, sans saison défavorable ni marges."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pour un circuit cuivre continu de 20 m (aller simple), I=10 A, S=4 mm² et ρ=0,0175 Ω·mm²/m. Estimer la chute de tension aller-retour.",
+          "correction": {
+            "answer": "ΔU≈2×0,0175×20×10/4=1,75 V.",
+            "explanation": "La longueur aller-retour est 2L dans cette approximation résistive."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pourquoi vérifier Voc du champ PV par température minimale ?",
+          "correction": {
+            "answer": "Parce que la tension à vide des modules augmente lorsque la température baisse et peut dépasser la limite d’entrée du régulateur/onduleur.",
+            "explanation": "Les limites de tension DC doivent être respectées dans les conditions extrêmes."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un parc batterie doit fournir 2 kWh utiles par jour pendant 2 jours. Quelle énergie utile minimale doit-il délivrer, avant marges ?",
+          "correction": {
+            "answer": "4 kWh utiles.",
+            "explanation": "Énergie utile = consommation journalière × autonomie ; capacité nominale dépend ensuite de la profondeur de décharge et du rendement."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "conceptual",
+          "difficulty": 3,
+          "prompt": "Pourquoi le courant admissible d’un câble ne suffit-il pas pour choisir sa section ?",
+          "correction": {
+            "answer": "Il faut aussi vérifier chute de tension, mode de pose, température, groupement, court-circuit et coordination de protection.",
+            "explanation": "Le dimensionnement est multicritère et doit suivre le référentiel applicable."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "La première étape d’un dimensionnement autonome est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Établir le bilan énergétique des usages",
+              "feedback": "Bonne réponse. L’énergie consommée pilote le générateur et le stockage."
+            },
+            {
+              "id": "b",
+              "text": "Choisir une batterie au hasard",
+              "feedback": "Cette proposition (« Choisir une batterie au hasard ») ne répond pas correctement à la question « La première étape d’un dimensionnement autonome est : ». Elle doit être écartée au profit de « Établir le bilan énergétique des usages ». À retenir : L’énergie consommée pilote le générateur et le stockage."
+            },
+            {
+              "id": "c",
+              "text": "Choisir la couleur des modules",
+              "feedback": "Cette proposition (« Choisir la couleur des modules ») ne répond pas correctement à la question « La première étape d’un dimensionnement autonome est : ». Elle doit être écartée au profit de « Établir le bilan énergétique des usages ». À retenir : L’énergie consommée pilote le générateur et le stockage."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "L’énergie consommée pilote le générateur et le stockage."
+        },
+        {
+          "id": "Q2",
+          "prompt": "La puissance active monophasée sinusoïdale vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "UIcosφ",
+              "feedback": "Bonne réponse : UIcosφ. P=UIcosφ."
+            },
+            {
+              "id": "b",
+              "text": "√3UI",
+              "feedback": "Cette proposition (« √3UI ») ne répond pas correctement à la question « La puissance active monophasée sinusoïdale vaut : ». Elle doit être écartée au profit de « UIcosφ ». À retenir : P=UIcosφ."
+            },
+            {
+              "id": "c",
+              "text": "U/I",
+              "feedback": "Cette proposition (« U/I ») ne répond pas correctement à la question « La puissance active monophasée sinusoïdale vaut : ». Elle doit être écartée au profit de « UIcosφ ». À retenir : P=UIcosφ."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "P=UIcosφ."
+        },
+        {
+          "id": "Q3",
+          "prompt": "Le choix d’une section de câble dépend notamment :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Courant, pose, température et chute de tension",
+              "feedback": "Bonne réponse. Le dimensionnement dépend des conditions thermiques et électriques."
+            },
+            {
+              "id": "b",
+              "text": "De la marque seulement",
+              "feedback": "Cette proposition (« De la marque seulement ») ne répond pas correctement à la question « Le choix d’une section de câble dépend notamment : ». Elle doit être écartée au profit de « Courant, pose, température et chute de tension ». À retenir : Le dimensionnement dépend des conditions thermiques et électriques."
+            },
+            {
+              "id": "c",
+              "text": "De la couleur du câble seulement",
+              "feedback": "Cette proposition (« De la couleur du câble seulement ») ne répond pas correctement à la question « Le choix d’une section de câble dépend notamment : ». Elle doit être écartée au profit de « Courant, pose, température et chute de tension ». À retenir : Le dimensionnement dépend des conditions thermiques et électriques."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le dimensionnement dépend des conditions thermiques et électriques."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Dans l’estimation E≈Pcrête×HSP×PR, PR représente :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Le ratio de performance global",
+              "feedback": "Bonne réponse. PR regroupe les pertes et rendements du système."
+            },
+            {
+              "id": "b",
+              "text": "La résistance de terre",
+              "feedback": "Cette proposition (« La résistance de terre ») ne répond pas correctement à la question « Dans l’estimation E≈Pcrête×HSP×PR, PR représente : ». Elle doit être écartée au profit de « Le ratio de performance global ». À retenir : PR regroupe les pertes et rendements du système."
+            },
+            {
+              "id": "c",
+              "text": "Le nombre de phases",
+              "feedback": "Cette proposition (« Le nombre de phases ») ne répond pas correctement à la question « Dans l’estimation E≈Pcrête×HSP×PR, PR représente : ». Elle doit être écartée au profit de « Le ratio de performance global ». À retenir : PR regroupe les pertes et rendements du système."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "PR regroupe les pertes et rendements du système."
+        },
+        {
+          "id": "Q5",
+          "prompt": "Les modules PV en série augmentent principalement :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "La tension",
+              "feedback": "Bonne réponse. Les tensions s’additionnent en série."
+            },
+            {
+              "id": "b",
+              "text": "Le courant de chaque module",
+              "feedback": "Cette proposition (« Le courant de chaque module ») ne répond pas correctement à la question « Les modules PV en série augmentent principalement : ». Elle doit être écartée au profit de « La tension ». À retenir : Les tensions s’additionnent en série."
+            },
+            {
+              "id": "c",
+              "text": "La fréquence",
+              "feedback": "Cette proposition (« La fréquence ») ne répond pas correctement à la question « Les modules PV en série augmentent principalement : ». Elle doit être écartée au profit de « La tension ». À retenir : Les tensions s’additionnent en série."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les tensions s’additionnent en série."
+        },
+        {
+          "id": "Q6",
+          "prompt": "La tension Voc d’un champ PV est particulièrement à vérifier :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "À basse température",
+              "feedback": "Bonne réponse. La tension à vide augmente généralement quand la température des cellules diminue."
+            },
+            {
+              "id": "b",
+              "text": "Uniquement à midi et à chaud",
+              "feedback": "Cette proposition (« Uniquement à midi et à chaud ») ne répond pas correctement à la question « La tension Voc d’un champ PV est particulièrement à vérifier : ». Elle doit être écartée au profit de « À basse température ». À retenir : La tension à vide augmente généralement quand la température des cellules diminue."
+            },
+            {
+              "id": "c",
+              "text": "Seulement lorsque les modules sont sales",
+              "feedback": "Cette proposition (« Seulement lorsque les modules sont sales ») ne répond pas correctement à la question « La tension Voc d’un champ PV est particulièrement à vérifier : ». Elle doit être écartée au profit de « À basse température ». À retenir : La tension à vide augmente généralement quand la température des cellules diminue."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La tension à vide augmente généralement quand la température des cellules diminue."
+        },
+        {
+          "id": "Q7",
+          "prompt": "La capacité nominale d’une batterie dépend notamment :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "De l’énergie, de l’autonomie, de la profondeur de décharge et du rendement",
+              "feedback": "Bonne réponse. Ces paramètres déterminent l’énergie nominale nécessaire."
+            },
+            {
+              "id": "b",
+              "text": "De la couleur du boîtier",
+              "feedback": "Cette proposition (« De la couleur du boîtier ») ne répond pas correctement à la question « La capacité nominale d’une batterie dépend notamment : ». Elle doit être écartée au profit de « De l’énergie, de l’autonomie, de la profondeur de décharge et du rendement ». À retenir : Ces paramètres déterminent l’énergie nominale nécessaire."
+            },
+            {
+              "id": "c",
+              "text": "Du nombre de lampes témoins",
+              "feedback": "Cette proposition (« Du nombre de lampes témoins ») ne répond pas correctement à la question « La capacité nominale d’une batterie dépend notamment : ». Elle doit être écartée au profit de « De l’énergie, de l’autonomie, de la profondeur de décharge et du rendement ». À retenir : Ces paramètres déterminent l’énergie nominale nécessaire."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Ces paramètres déterminent l’énergie nominale nécessaire."
+        },
+        {
+          "id": "Q8",
+          "prompt": "La NF C 15-100 dans un dossier au Niger doit être :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Présentée comme référence française dont l’applicabilité locale est à vérifier",
+              "feedback": "Bonne réponse. Il faut distinguer une référence technique des exigences locales applicables."
+            },
+            {
+              "id": "b",
+              "text": "Présentée automatiquement comme loi locale",
+              "feedback": "Cette proposition (« Présentée automatiquement comme loi locale ») ne répond pas correctement à la question « La NF C 15-100 dans un dossier au Niger doit être : ». Elle doit être écartée au profit de « Présentée comme référence française dont l’applicabilité locale est à vérifier ». À retenir : Il faut distinguer une référence technique des exigences locales applicables."
+            },
+            {
+              "id": "c",
+              "text": "Ignorée dans tous les cas",
+              "feedback": "Cette proposition (« Ignorée dans tous les cas ») ne répond pas correctement à la question « La NF C 15-100 dans un dossier au Niger doit être : ». Elle doit être écartée au profit de « Présentée comme référence française dont l’applicabilité locale est à vérifier ». À retenir : Il faut distinguer une référence technique des exigences locales applicables."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Il faut distinguer une référence technique des exigences locales applicables."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Comment calculer une énergie quotidienne ?",
+          "back": "Ejour=Σ(Pi×ti), avec puissance en W et durée en h."
+        },
+        {
+          "id": "F2",
+          "front": "Puissance monophasée active ?",
+          "back": "P=UIcosφ en régime sinusoïdal."
+        },
+        {
+          "id": "F3",
+          "front": "Productible PV simplifié ?",
+          "back": "E≈Pcrête×HSP×PR."
+        },
+        {
+          "id": "F4",
+          "front": "Effet d’une mise en série de modules ?",
+          "back": "Les tensions s’additionnent."
+        },
+        {
+          "id": "F5",
+          "front": "Pourquoi vérifier Voc à froid ?",
+          "back": "La tension à vide augmente généralement lorsque la température baisse."
+        },
+        {
+          "id": "F6",
+          "front": "Quels critères pour une section de câble ?",
+          "back": "Courant admissible, pose, température, groupement, chute de tension, court-circuit et protection."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Pré-dimensionner un système photovoltaïque autonome",
+          "instructions": [
+            "Établir un tableau de charges avec puissance et durée ; calculer l’énergie quotidienne totale.",
+            "Pour 2,4 kWh/j, 5 HSP/j et PR=0,75, calculer la puissance PV théorique.",
+            "Définir les données à obtenir pour dimensionner le stockage : autonomie, profondeur de décharge, rendement, tension DC et température.",
+            "À partir d’une fiche module fournie par l’enseignant, vérifier Voc à froid et Vmp/Imp dans la plage du régulateur.",
+            "Lister les protections DC/AC, sectionnements et mesures à prévoir selon l’architecture.",
+            "Identifier les règles et documents locaux à vérifier avant toute installation réelle."
+          ],
+          "safety": [
+            "Le champ photovoltaïque peut être sous tension dès qu’il est éclairé ; ne jamais déconnecter un connecteur DC en charge.",
+            "Les calculs sont un pré-dimensionnement pédagogique ; les choix définitifs exigent fiches techniques, données climatiques et normes applicables.",
+            "Les batteries présentent des risques de court-circuit, d’incendie, de gaz ou de choc électrique selon la technologie."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Dimensionnement des installations et photovoltaïque",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Un petit poste isolé du réseau doit alimenter une charge de 2,4 kWh/j. Le site reçoit 5 h solaires équivalentes par jour. On retient provisoirement un ratio de performance PR = 0,75. La charge fonctionne sous 230 V AC après conversion.",
+        "tasks": [
+          "Calculer la puissance crête PV minimale théorique.",
+          "Calculer l’énergie journalière à fournir par la batterie si l’autonomie demandée est de 1 jour, en négligeant provisoirement les pertes de stockage.",
+          "Citer les vérifications et protections indispensables avant validation du dimensionnement."
+        ],
+        "correction": [
+          {
+            "step": "1. Puissance PV",
+            "detail": "Ppv = E/(HSP × PR) = 2,4/(5 × 0,75) = 0,64 kWc. Il s’agit d’un pré-dimensionnement énergétique, pas d’un choix final de modules."
+          },
+          {
+            "step": "2. Énergie batterie",
+            "detail": "Énergie utile minimale = 2,4 kWh pour une journée. La capacité nominale doit être supérieure après prise en compte de la profondeur de décharge autorisée, du rendement, de la température et du vieillissement."
+          },
+          {
+            "step": "3. Validation",
+            "detail": "Vérifier Voc à la température minimale, Vmp, courant Isc, limites MPPT, sections, protections DC/AC, mise à la terre, ventilation/échauffement et notices. En climat chaud sahélien, appliquer les coefficients de température du fabricant."
+          }
+        ],
+        "finalAnswer": "Pré-dimensionnement PV : 0,64 kWc ; stockage utile : au moins 2,4 kWh avant marges et pertes. Les valeurs finales exigent le profil horaire, la tension batterie, la profondeur de décharge et les fiches fabricants."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "M05-L04",
+      "moduleId": "M05",
+      "title": "Étude de système technique (EST) – SADT et FAST",
+      "level": "intermediate",
+      "estimatedMinutes": 100,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Formuler un besoin et les fonctions de service.",
+        "Lire les diagrammes bête à cornes et pieuvre.",
+        "Construire une décomposition SADT simple.",
+        "Utiliser la logique fonctionnelle FAST.",
+        "Distinguer fonctions et solutions techniques.",
+        "Rédiger une étude structurée sans inventer les données."
+      ],
+      "prerequisites": [
+        "Lecture de schémas techniques.",
+        "Notions de système, fonction et contraintes.",
+        "Bases d’électrotechnique et d’automatisme."
+      ],
+      "sections": [
+        {
+          "id": "s1",
+          "type": "course",
+          "title": "1. Objectif de l’étude de système technique",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "L’étude de système technique (EST) consiste à comprendre le besoin, le fonctionnement, l’organisation et les solutions d’un système. Elle mobilise analyse fonctionnelle, lecture de documents, schémas, calculs et justification des choix."
+            },
+            {
+              "kind": "paragraph",
+              "text": "À l’examen, lire entièrement l’énoncé, repérer les données utiles, distinguer données fournies et hypothèses, puis répondre dans l’ordre demandé avec unités, schémas annotés et résultats vérifiables."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "course",
+          "title": "2. Besoin et fonctions de service",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le besoin exprime la raison d’être du système du point de vue de l’utilisateur. Une fonction de service décrit une action attendue sur une matière d’œuvre ou un environnement. Elle s’exprime généralement par un verbe à l’infinitif et un complément : « transporter une charge », « maintenir une température »."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les fonctions contraintes précisent les limites à respecter : sécurité, énergie disponible, environnement, coût, encombrement, maintenance, réglementation et ergonomie. Il faut éviter de confondre fonction et solution technique."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "course",
+          "title": "3. Diagramme bête à cornes et pieuvre",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le diagramme bête à cornes aide à formuler le besoin en répondant à trois questions : à qui le système rend-il service, sur quoi agit-il et dans quel but ? Il permet de vérifier que le besoin est clairement défini."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le diagramme pieuvre représente le système au centre et les éléments extérieurs autour. Les fonctions principales relient plusieurs éléments extérieurs ; les fonctions contraintes expriment les interactions à respecter."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "course",
+          "title": "4. Méthode SADT",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "SADT (Structured Analysis and Design Technique) décrit un système par fonctions hiérarchisées. Un bloc fonctionnel représente une activité ; les flèches indiquent données d’entrée, sorties, contraintes de contrôle et moyens/mécanismes."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le niveau A-0 présente la fonction globale et son environnement. Le niveau A0 décompose cette fonction en activités plus détaillées. Les décompositions doivent conserver la cohérence entre entrées et sorties du niveau supérieur et celles des sous-fonctions."
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "type": "course",
+          "title": "5. Méthode FAST",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "FAST (Function Analysis System Technique) organise les fonctions en répondant à « pourquoi ? » et « comment ? ». La lecture horizontale relie la finalité aux moyens fonctionnels ; les fonctions de soutien et contraintes peuvent être ajoutées selon la méthode retenue."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Une solution technique ne doit pas être placée à la place d’une fonction. Par exemple, « entraîner la pompe » est une fonction ; « moteur asynchrone » est une solution technique possible."
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "type": "course",
+          "title": "6. Du fonctionnel au technique",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Après l’analyse fonctionnelle, identifier les solutions techniques qui réalisent les fonctions : capteur, automate, contacteur, moteur, pompe, vanne, structure mécanique, alimentation. Vérifier que chaque solution répond aux fonctions et contraintes."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les diagrammes fonctionnels ne remplacent pas les schémas électriques, plans mécaniques ou programmes. Ils les complètent en donnant une vue cohérente du besoin et de l’architecture."
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "type": "course",
+          "title": "7. Données, hypothèses et justification",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une étude correcte utilise uniquement les données de l’énoncé et les documents fournis. Si une donnée manque, le signaler et préciser ce qu’il faudrait mesurer ou demander. Ne pas inventer une puissance moteur, une section de câble ou une valeur de capteur."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Toute hypothèse de calcul doit être explicitée : régime permanent, rendement, facteur de puissance, pertes négligées, fonctionnement équilibré, modèle idéal. Les résultats doivent être accompagnés d’unités et d’un commentaire de cohérence."
+            }
+          ]
+        },
+        {
+          "id": "s8",
+          "type": "course",
+          "title": "8. Méthode de rédaction à l’examen",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Commencer par reformuler la fonction globale, dresser les fonctions de service et contraintes, puis construire les diagrammes demandés. Répondre ensuite aux questions techniques avec les formules appropriées et un schéma propre."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour chaque calcul : écrire la relation littérale, remplacer par les valeurs et unités, effectuer le calcul, arrondir raisonnablement et conclure. Terminer par une vérification de cohérence avec le fonctionnement réel du système."
+            },
+            {
+              "kind": "professional_application",
+              "title": "Application professionnelle",
+              "text": "L’analyse SADT/FAST est utile pour rédiger un cahier des charges, comparer des solutions et communiquer entre maintenance, automatisme, électrotechnique et mécanique."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Étude de système technique (EST) – SADT et FAST",
+              "text": "Sépare clairement chaîne d'information et chaîne d'énergie. Dans un GRAFCET, distingue étapes, transitions, réceptivités et actions ; dans un API, vérifie les états sûrs au démarrage et en défaut. Ne neutralise jamais un arrêt d'urgence ou un interverrouillage pour faciliter un essai. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Étude de système technique (EST) – SADT et FAST",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Étude de système technique (EST) – SADT et FAST\"><title>Étude de système technique (EST) – SADT et FAST</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Étude de système technique (EST) – SADT et FAST</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Capteurs</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Entrées API</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Traitement /</tspan><tspan x=\"410.0\" dy=\"20\">GRAFCET</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Sorties API</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Préactionneurs</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Actionneurs</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Formuler une fonction de service pour une station de pompage.",
+          "correction": {
+            "answer": "Acheminer l’eau depuis la source vers le réservoir à la demande, par exemple.",
+            "explanation": "Une fonction de service décrit une action attendue et non un composant."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Dans un diagramme bête à cornes, quelles sont les trois questions fondamentales ?",
+          "correction": {
+            "answer": "À qui le système rend-il service ? Sur quoi agit-il ? Dans quel but ?",
+            "explanation": "Ces questions permettent de formuler le besoin."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Dans SADT, que représentent les flèches de contrôle/contrainte ?",
+          "correction": {
+            "answer": "Les règles, consignes ou conditions qui pilotent ou contraignent l’activité.",
+            "explanation": "Les flèches SADT distinguent entrées, sorties, contrôles et moyens."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Dans FAST, quelle question permet de remonter vers la finalité ?",
+          "correction": {
+            "answer": "Pourquoi cette fonction existe-t-elle ?",
+            "explanation": "La logique FAST relie fonctions par le « pourquoi » et le « comment »."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "« Moteur asynchrone » est-il une fonction ou une solution technique ?",
+          "correction": {
+            "answer": "Une solution technique.",
+            "explanation": "La fonction pourrait être « fournir un mouvement de rotation »."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une étude ne donne pas le rendement du moteur. Que faire ?",
+          "correction": {
+            "answer": "Signaler la donnée manquante et demander la valeur ou expliciter une hypothèse autorisée, sans inventer.",
+            "explanation": "Les résultats doivent rester traçables aux données et hypothèses."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Citer trois contraintes possibles d’un système de pompage.",
+          "correction": {
+            "answer": "Sécurité, débit/hauteur, énergie disponible, coût, environnement, maintenance ou autonomie.",
+            "explanation": "Les contraintes encadrent les solutions techniques."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pourquoi faut-il vérifier la cohérence d’un résultat numérique ?",
+          "correction": {
+            "answer": "Pour détecter erreur d’unité, ordre de grandeur incorrect ou incompatibilité avec le fonctionnement du système.",
+            "explanation": "Un calcul correct doit aussi être interprétable et cohérent."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Une fonction de service s’exprime généralement par :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Un verbe à l’infinitif et un complément",
+              "feedback": "Bonne réponse. La fonction décrit une action attendue."
+            },
+            {
+              "id": "b",
+              "text": "Une référence commerciale",
+              "feedback": "Cette proposition (« Une référence commerciale ») ne répond pas correctement à la question « Une fonction de service s’exprime généralement par : ». Elle doit être écartée au profit de « Un verbe à l’infinitif et un complément ». À retenir : La fonction décrit une action attendue."
+            },
+            {
+              "id": "c",
+              "text": "Un numéro de série",
+              "feedback": "Cette proposition (« Un numéro de série ») ne répond pas correctement à la question « Une fonction de service s’exprime généralement par : ». Elle doit être écartée au profit de « Un verbe à l’infinitif et un complément ». À retenir : La fonction décrit une action attendue."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La fonction décrit une action attendue."
+        },
+        {
+          "id": "Q2",
+          "prompt": "Le diagramme bête à cornes sert à :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Formuler le besoin",
+              "feedback": "Bonne réponse. Il répond à qui, sur quoi et dans quel but."
+            },
+            {
+              "id": "b",
+              "text": "Calculer un courant de court-circuit",
+              "feedback": "Cette proposition (« Calculer un courant de court-circuit ») ne répond pas correctement à la question « Le diagramme bête à cornes sert à : ». Elle doit être écartée au profit de « Formuler le besoin ». À retenir : Il répond à qui, sur quoi et dans quel but."
+            },
+            {
+              "id": "c",
+              "text": "Programmer un API",
+              "feedback": "Cette proposition (« Programmer un API ») ne répond pas correctement à la question « Le diagramme bête à cornes sert à : ». Elle doit être écartée au profit de « Formuler le besoin ». À retenir : Il répond à qui, sur quoi et dans quel but."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Il répond à qui, sur quoi et dans quel but."
+        },
+        {
+          "id": "Q3",
+          "prompt": "Le diagramme pieuvre représente :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Le système et ses interactions avec les éléments extérieurs",
+              "feedback": "Bonne réponse. Il met en évidence fonctions de service et contraintes."
+            },
+            {
+              "id": "b",
+              "text": "Uniquement le câblage interne",
+              "feedback": "Cette proposition (« Uniquement le câblage interne ») ne répond pas correctement à la question « Le diagramme pieuvre représente : ». Elle doit être écartée au profit de « Le système et ses interactions avec les éléments extérieurs ». À retenir : Il met en évidence fonctions de service et contraintes."
+            },
+            {
+              "id": "c",
+              "text": "La courbe d’un moteur",
+              "feedback": "Cette proposition (« La courbe d’un moteur ») ne répond pas correctement à la question « Le diagramme pieuvre représente : ». Elle doit être écartée au profit de « Le système et ses interactions avec les éléments extérieurs ». À retenir : Il met en évidence fonctions de service et contraintes."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Il met en évidence fonctions de service et contraintes."
+        },
+        {
+          "id": "Q4",
+          "prompt": "SADT décompose principalement :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une fonction globale en fonctions plus détaillées",
+              "feedback": "Bonne réponse. SADT organise une analyse fonctionnelle hiérarchique."
+            },
+            {
+              "id": "b",
+              "text": "Un courant en harmoniques",
+              "feedback": "Cette proposition (« Un courant en harmoniques ») ne répond pas correctement à la question « SADT décompose principalement : ». Elle doit être écartée au profit de « Une fonction globale en fonctions plus détaillées ». À retenir : SADT organise une analyse fonctionnelle hiérarchique."
+            },
+            {
+              "id": "c",
+              "text": "Une batterie en cellules",
+              "feedback": "Cette proposition (« Une batterie en cellules ») ne répond pas correctement à la question « SADT décompose principalement : ». Elle doit être écartée au profit de « Une fonction globale en fonctions plus détaillées ». À retenir : SADT organise une analyse fonctionnelle hiérarchique."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "SADT organise une analyse fonctionnelle hiérarchique."
+        },
+        {
+          "id": "Q5",
+          "prompt": "FAST relie principalement :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Pourquoi et comment",
+              "feedback": "Bonne réponse. La logique FAST relie finalités et moyens fonctionnels."
+            },
+            {
+              "id": "b",
+              "text": "Phase et neutre uniquement",
+              "feedback": "Cette proposition (« Phase et neutre uniquement ») ne répond pas correctement à la question « FAST relie principalement : ». Elle doit être écartée au profit de « Pourquoi et comment ». À retenir : La logique FAST relie finalités et moyens fonctionnels."
+            },
+            {
+              "id": "c",
+              "text": "Masse et poids",
+              "feedback": "Cette proposition (« Masse et poids ») ne répond pas correctement à la question « FAST relie principalement : ». Elle doit être écartée au profit de « Pourquoi et comment ». À retenir : La logique FAST relie finalités et moyens fonctionnels."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La logique FAST relie finalités et moyens fonctionnels."
+        },
+        {
+          "id": "Q6",
+          "prompt": "« Pompe centrifuge » est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une solution technique",
+              "feedback": "Bonne réponse. C’est un composant/solution possible."
+            },
+            {
+              "id": "b",
+              "text": "Une fonction de service",
+              "feedback": "Cette proposition (« Une fonction de service ») ne répond pas correctement à la question « « Pompe centrifuge » est : ». Elle doit être écartée au profit de « Une solution technique ». À retenir : C’est un composant/solution possible."
+            },
+            {
+              "id": "c",
+              "text": "Une contrainte réglementaire",
+              "feedback": "Cette proposition (« Une contrainte réglementaire ») ne répond pas correctement à la question « « Pompe centrifuge » est : ». Elle doit être écartée au profit de « Une solution technique ». À retenir : C’est un composant/solution possible."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "C’est un composant/solution possible."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Si une donnée est absente de l’énoncé, il faut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "La signaler et expliciter toute hypothèse autorisée",
+              "feedback": "Bonne réponse. La traçabilité des données est essentielle."
+            },
+            {
+              "id": "b",
+              "text": "Inventer une valeur plausible",
+              "feedback": "Cette proposition (« Inventer une valeur plausible ») ne répond pas correctement à la question « Si une donnée est absente de l’énoncé, il faut : ». Elle doit être écartée au profit de « La signaler et expliciter toute hypothèse autorisée ». À retenir : La traçabilité des données est essentielle."
+            },
+            {
+              "id": "c",
+              "text": "La cacher dans le calcul",
+              "feedback": "Cette proposition (« La cacher dans le calcul ») ne répond pas correctement à la question « Si une donnée est absente de l’énoncé, il faut : ». Elle doit être écartée au profit de « La signaler et expliciter toute hypothèse autorisée ». À retenir : La traçabilité des données est essentielle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La traçabilité des données est essentielle."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Une réponse de calcul bien rédigée comprend :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Relation, application numérique, unité et conclusion",
+              "feedback": "Bonne réponse. La démarche rend le résultat vérifiable."
+            },
+            {
+              "id": "b",
+              "text": "Uniquement le résultat sans unité",
+              "feedback": "Cette proposition (« Uniquement le résultat sans unité ») ne répond pas correctement à la question « Une réponse de calcul bien rédigée comprend : ». Elle doit être écartée au profit de « Relation, application numérique, unité et conclusion ». À retenir : La démarche rend le résultat vérifiable."
+            },
+            {
+              "id": "c",
+              "text": "Une estimation sans hypothèse",
+              "feedback": "Cette proposition (« Une estimation sans hypothèse ») ne répond pas correctement à la question « Une réponse de calcul bien rédigée comprend : ». Elle doit être écartée au profit de « Relation, application numérique, unité et conclusion ». À retenir : La démarche rend le résultat vérifiable."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La démarche rend le résultat vérifiable."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "À quoi sert l’analyse fonctionnelle ?",
+          "back": "À définir le besoin, les fonctions attendues et les contraintes."
+        },
+        {
+          "id": "F2",
+          "front": "Bête à cornes : les trois questions ?",
+          "back": "À qui ? Sur quoi ? Dans quel but ?"
+        },
+        {
+          "id": "F3",
+          "front": "Que montre le diagramme pieuvre ?",
+          "back": "Les interactions du système avec les éléments extérieurs."
+        },
+        {
+          "id": "F4",
+          "front": "Que décompose SADT ?",
+          "back": "La fonction globale en activités/fonctions hiérarchisées."
+        },
+        {
+          "id": "F5",
+          "front": "FAST répond à quelles questions ?",
+          "back": "Pourquoi et comment."
+        },
+        {
+          "id": "F6",
+          "front": "Comment traiter une donnée absente ?",
+          "back": "La signaler et préciser l’information ou l’hypothèse autorisée, sans l’inventer."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Réaliser l’analyse fonctionnelle d’une station de pompage",
+          "instructions": [
+            "Formuler le besoin avec le diagramme bête à cornes.",
+            "Identifier les éléments extérieurs : source d’eau, réservoir, énergie, utilisateur, environnement et maintenance.",
+            "Lister au moins deux fonctions principales et quatre contraintes.",
+            "Décomposer la fonction globale en trois sous-fonctions avec SADT A-0/A0.",
+            "Construire une chaîne FAST reliant pourquoi et comment pour une fonction principale.",
+            "Associer à chaque fonction une ou plusieurs solutions techniques possibles sans les confondre avec les fonctions."
+          ],
+          "safety": [
+            "Étude documentaire et schématique ; aucune intervention sur une station réelle.",
+            "Ne pas inventer de débit, hauteur manométrique, puissance ou rendement absents des données fournies.",
+            "Les exigences de sécurité et de conformité doivent être vérifiées dans les documents locaux applicables."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Étude de système technique (EST) – SADT et FAST",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Une petite installation automatise le remplissage d’une cuve. Un capteur bas autorise le cycle, un capteur haut arrête le remplissage, un arrêt d’urgence impose l’état sûr et une électrovanne commande l’arrivée d’eau.",
+        "tasks": [
+          "Décrire la séquence fonctionnelle en étapes et transitions.",
+          "Proposer les entrées/sorties de l’API.",
+          "Expliquer le comportement attendu en cas d’arrêt d’urgence ou de perte d’alimentation."
+        ],
+        "correction": [
+          {
+            "step": "1. Séquence",
+            "detail": "Étape initiale : attente cuve basse. Transition niveau bas détecté et conditions sûres valides : ouverture électrovanne. Étape remplissage. Transition niveau haut détecté : fermeture électrovanne et retour à l’attente."
+          },
+          {
+            "step": "2. E/S",
+            "detail": "Entrées : capteur bas, capteur haut, retour arrêt d’urgence/chaîne de sécurité (selon architecture). Sortie de commande : électrovanne. Les organes de sécurité ne doivent pas dépendre uniquement d’un programme standard si l’analyse de risque impose une fonction de sécurité dédiée."
+          },
+          {
+            "step": "3. Défaut",
+            "detail": "En arrêt d’urgence ou perte d’énergie, la sortie doit retomber et l’électrovanne prendre l’état sûr défini par l’analyse de risque. Le redémarrage ne doit pas être automatique sans réarmement et conditions vérifiées."
+          }
+        ],
+        "finalAnswer": "Cycle : attente niveau bas → remplissage → niveau haut → arrêt. L’arrêt d’urgence et la perte d’énergie conduisent à l’état sûr défini ; architecture et catégorie de sécurité à valider par analyse de risque."
+      }
+    }
+  ]
+}

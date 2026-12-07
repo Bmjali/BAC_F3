@@ -1,0 +1,2741 @@
+{
+  "catalog": {
+    "schemaVersion": 1,
+    "id": "M01",
+    "title": "Outils mathématiques et sciences physiques appliquées",
+    "description": "Outils mathématiques et physiques utiles à l’analyse des circuits et des systèmes électrotechniques. Progression initiale issue de la structure pédagogique v4, à contrôler avec le référentiel détaillé du Niger.",
+    "level": "intermediate",
+    "lessons": [
+      {
+        "id": "M01-L01",
+        "title": "Nombres complexes appliqués à l’électricité",
+        "estimatedMinutes": 90,
+        "status": "developed"
+      },
+      {
+        "id": "M01-L02",
+        "title": "Calcul intégral : valeurs moyennes et efficaces",
+        "estimatedMinutes": 75,
+        "status": "developed"
+      },
+      {
+        "id": "M01-L03",
+        "title": "Équations différentielles et régimes transitoires",
+        "estimatedMinutes": 100,
+        "status": "developed"
+      },
+      {
+        "id": "M01-L04",
+        "title": "Électromagnétisme et lois fondamentales",
+        "estimatedMinutes": 100,
+        "status": "developed"
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "schemaVersion": 1,
+      "id": "M01-L01",
+      "moduleId": "M01",
+      "title": "Nombres complexes appliqués à l’électricité",
+      "level": "intermediate",
+      "estimatedMinutes": 90,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Identifier partie réelle, partie imaginaire et conjugué.",
+        "Effectuer les opérations sur les nombres complexes.",
+        "Calculer module et argument en tenant compte du quadrant.",
+        "Passer de la forme algébrique à la forme trigonométrique.",
+        "Établir les impédances complexes des résistances, bobines et condensateurs idéaux.",
+        "Appliquer U=ZI à un circuit sinusoïdal simple."
+      ],
+      "prerequisites": [
+        "Module 0 complet : calcul littéral, racines carrées, repérage, trigonométrie et radians."
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "type": "course",
+          "title": "1. Pourquoi les nombres complexes en électrotechnique ?",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "En régime sinusoïdal, les tensions et les courants alternatifs varient au cours du temps. Résoudre directement chaque circuit avec des fonctions sinusoïdales peut devenir long, surtout lorsque plusieurs résistances, bobines et condensateurs sont associés. Les nombres complexes permettent de transformer ces calculs en opérations algébriques, tout en conservant l’information sur l’amplitude et le déphasage."
+            },
+            {
+              "kind": "professional_application",
+              "text": "Dans un circuit R-L-C alimenté par une source sinusoïdale, la résistance s’oppose au courant sans créer de déphasage idéal, tandis que la bobine et le condensateur introduisent des déphasages. L’impédance complexe regroupe ces effets dans une seule grandeur.",
+              "title": "Application électrotechnique"
+            },
+            {
+              "kind": "callout",
+              "text": "La méthode complexe s’applique à l’étude en régime sinusoïdal permanent, à fréquence donnée. Elle ne remplace pas l’étude temporelle d’un régime transitoire ni l’analyse harmonique complète d’un signal fortement non sinusoïdal."
+            }
+          ]
+        },
+        {
+          "id": "definition",
+          "type": "course",
+          "title": "2. Définition et forme algébrique",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un nombre complexe s’écrit z=a+jb, où a et b sont des nombres réels et où j est l’unité imaginaire vérifiant j²=−1. En mathématiques, on utilise souvent la lettre i. En électrotechnique, on préfère fréquemment j afin de ne pas confondre cette unité avec i, symbole courant du courant électrique."
+            },
+            {
+              "kind": "definition",
+              "text": "Forme algébrique",
+              "term": "z = a + jb",
+              "explanation": "a est la partie réelle Re(z) et b la partie imaginaire Im(z). Attention : la partie imaginaire est b, et non jb."
+            },
+            {
+              "kind": "example",
+              "title": "Identifier les parties réelle et imaginaire",
+              "steps": [
+                "Pour z=5−3j, Re(z)=5 et Im(z)=−3.",
+                "Pour w=−2+7j, Re(w)=−2 et Im(w)=7.",
+                "Un réel r est un complexe particulier dont la partie imaginaire est nulle : r=r+0j."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Deux nombres complexes sont égaux si et seulement si leurs parties réelles sont égales et leurs parties imaginaires sont égales. Ainsi, a+jb=c+jd équivaut à a=c et b=d."
+            }
+          ]
+        },
+        {
+          "id": "operations",
+          "type": "course",
+          "title": "3. Addition, soustraction et multiplication",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "L’addition et la soustraction se font en regroupant séparément les parties réelles et les coefficients de j. On applique la distributivité pour multiplier, puis on remplace chaque occurrence de j² par −1."
+            },
+            {
+              "kind": "formula",
+              "text": "(a+jb)+(c+jd)=(a+c)+j(b+d).",
+              "explanation": "Additionner les parties réelles entre elles et les parties imaginaires entre elles."
+            },
+            {
+              "kind": "formula",
+              "text": "(a+jb)(c+jd)=(ac−bd)+j(ad+bc).",
+              "explanation": "Le terme bd j² devient −bd puisque j²=−1."
+            },
+            {
+              "kind": "example",
+              "title": "Exemple de multiplication",
+              "steps": [
+                "Calculer (2+3j)(4−j).",
+                "Développer : 8−2j+12j−3j².",
+                "Comme j²=−1, on obtient 8+10j+3.",
+                "Résultat : 11+10j."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Erreur fréquente : remplacer j² par +1 ou oublier le signe moins issu de j²=−1."
+            }
+          ]
+        },
+        {
+          "id": "conjugate",
+          "type": "course",
+          "title": "4. Conjugué, module et division",
+          "content": [
+            {
+              "kind": "definition",
+              "text": "Conjugué",
+              "term": "Si z=a+jb, alors z̄=a−jb.",
+              "explanation": "Le conjugué conserve la partie réelle et change le signe de la partie imaginaire."
+            },
+            {
+              "kind": "formula",
+              "text": "z × z̄ = a²+b² = |z|².",
+              "explanation": "Le produit d’un complexe par son conjugué est un réel positif ou nul."
+            },
+            {
+              "kind": "formula",
+              "text": "|z| = √(a²+b²).",
+              "explanation": "Le module est la distance entre le point d’affixe z et l’origine du plan complexe."
+            },
+            {
+              "kind": "example",
+              "title": "Calculer le module et le conjugué",
+              "steps": [
+                "Pour z=3+4j, le conjugué est z̄=3−4j.",
+                "Le module vaut |z|=√(3²+4²)=√25=5.",
+                "Le produit z z̄ vaut 25."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour diviser par un complexe non nul, on multiplie le numérateur et le dénominateur par le conjugué du dénominateur. Le dénominateur devient alors un réel égal au carré du module."
+            },
+            {
+              "kind": "example",
+              "title": "Exemple de division",
+              "steps": [
+                "Calculer (4+2j)/(1−j).",
+                "Multiplier en haut et en bas par (1+j).",
+                "Au numérateur : (4+2j)(1+j)=2+6j ; au dénominateur : (1−j)(1+j)=2.",
+                "Résultat : 1+3j."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geometry",
+          "type": "course",
+          "title": "5. Représentation géométrique et argument",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Au nombre z=a+jb, on associe le point M de coordonnées (a ; b) dans un plan muni d’un repère orthonormé. L’axe horizontal est l’axe réel et l’axe vertical l’axe imaginaire. Le module |z| est la distance OM."
+            },
+            {
+              "kind": "definition",
+              "text": "Argument",
+              "term": "arg(z)=θ (modulo 2π)",
+              "explanation": "Pour z non nul, un argument est un angle orienté entre l’axe réel positif et le vecteur OM. Il est défini à 2π près."
+            },
+            {
+              "kind": "paragraph",
+              "text": "L’argument doit être déterminé en tenant compte du quadrant. La formule tan θ=b/a ne suffit pas à elle seule, car elle ne distingue pas toujours les quadrants et ne fonctionne pas directement lorsque a=0. Une fonction de type atan2(b,a), lorsqu’elle est disponible, gère ces situations."
+            },
+            {
+              "kind": "example",
+              "title": "Exemple : z=1+j",
+              "steps": [
+                "Le point associé est M(1 ; 1), dans le premier quadrant.",
+                "Le module vaut √(1²+1²)=√2.",
+                "L’argument principal vaut π/4 rad, soit 45°."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Le nombre zéro n’a pas d’argument : son point associé est l’origine et aucune direction ne peut être définie."
+            }
+          ]
+        },
+        {
+          "id": "polar",
+          "type": "course",
+          "title": "6. Forme trigonométrique et forme exponentielle",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un complexe non nul peut être décrit par son module r et un argument θ. Les coordonnées du point associé donnent a=r cos θ et b=r sin θ. On obtient ainsi une écriture adaptée aux grandeurs sinusoïdales et aux diagrammes de Fresnel."
+            },
+            {
+              "kind": "formula",
+              "text": "z = r(cos θ + j sin θ), avec r=|z|>0.",
+              "explanation": "C’est la forme trigonométrique d’un complexe non nul."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Avec la formule d’Euler, on peut aussi écrire z=r e^(jθ). Cette écriture exponentielle est particulièrement pratique pour multiplier et diviser des complexes : les modules se multiplient ou se divisent et les arguments s’ajoutent ou se soustraient."
+            },
+            {
+              "kind": "example",
+              "title": "Passer de la forme algébrique à la forme trigonométrique",
+              "steps": [
+                "Pour z=√3+j, le module vaut √(3+1)=2.",
+                "Le point est dans le premier quadrant et tan θ=1/√3, donc θ=π/6.",
+                "z=2(cos(π/6)+j sin(π/6))."
+              ]
+            },
+            {
+              "kind": "example",
+              "title": "Produit en forme trigonométrique",
+              "steps": [
+                "z1=2(cos30°+j sin30°) et z2=3(cos20°+j sin20°).",
+                "Le module du produit vaut 2×3=6.",
+                "L’argument vaut 30°+20°=50°.",
+                "Le produit vaut 6(cos50°+j sin50°)."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "impedance",
+          "type": "course",
+          "title": "7. Impédances complexes R, L et C",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "En régime sinusoïdal permanent de pulsation ω=2πf, on associe à chaque dipôle idéal une impédance complexe. La résistance ne déphase pas la tension et le courant ; la bobine idéale présente une réactance inductive positive ; le condensateur idéal présente une réactance capacitive négative."
+            },
+            {
+              "kind": "formula",
+              "text": "ZR=R ; ZL=jωL ; ZC=1/(jωC)=−j/(ωC).",
+              "explanation": "R en ohms, L en henrys, C en farads, ω en rad/s. Chaque impédance s’exprime en ohms."
+            },
+            {
+              "kind": "formula",
+              "text": "Pour un R-L-C série : Z=R+j(ωL−1/(ωC)).",
+              "explanation": "Les impédances s’additionnent en série. La partie imaginaire est la réactance résultante."
+            },
+            {
+              "kind": "example",
+              "title": "Exemple : circuit R-L série",
+              "steps": [
+                "R=10 Ω, L=0,1 H et f=50 Hz.",
+                "ω=2πf≈314,16 rad/s ; XL=ωL≈31,42 Ω.",
+                "Z=10+j31,42 Ω.",
+                "|Z|=√(10²+31,42²)≈32,97 Ω ; l’argument est environ 72,34°."
+              ]
+            },
+            {
+              "kind": "professional_application",
+              "text": "La loi d’Ohm complexe s’écrit U=ZI, avec des grandeurs complexes cohérentes en amplitude et en référence de phase. Si les tensions et courants sont exprimés en valeurs efficaces, les calculs de puissance doivent respecter la convention de phase utilisée.",
+              "title": "Loi d’Ohm en régime sinusoïdal"
+            },
+            {
+              "kind": "callout",
+              "text": "Ne pas confondre réactance et résistance : la réactance est la partie imaginaire de l’impédance. L’impédance totale est complexe et son module ne s’obtient pas en additionnant simplement R et X."
+            }
+          ]
+        },
+        {
+          "id": "method",
+          "type": "course",
+          "title": "8. Méthode de résolution et contrôles",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour traiter un exercice de circuit en régime sinusoïdal, procéder dans l’ordre : identifier la fréquence et la pulsation ; convertir les données en unités SI ; calculer les impédances des dipôles ; associer les impédances selon la topologie du circuit ; appliquer les lois de Kirchhoff et U=ZI ; enfin revenir au module et à l’argument pour interpréter l’amplitude et le déphasage."
+            },
+            {
+              "kind": "bullet",
+              "text": "Toujours écrire l’unité de chaque grandeur : Ω, H, F, Hz, rad/s, V ou A."
+            },
+            {
+              "kind": "bullet",
+              "text": "Vérifier que l’argument est dans le quadrant cohérent avec les signes de la partie réelle et de la partie imaginaire."
+            },
+            {
+              "kind": "bullet",
+              "text": "Pour un circuit capacitif dominant, l’impédance a une partie imaginaire négative ; pour un circuit inductif dominant, elle est positive."
+            },
+            {
+              "kind": "bullet",
+              "text": "Conserver plusieurs chiffres pendant le calcul et arrondir à la fin."
+            },
+            {
+              "kind": "callout",
+              "text": "Une tension et un courant complexes représentent des phaseurs. Ils ne sont pas les valeurs instantanées u(t) et i(t) ; le passage au domaine temporel nécessite une convention d’amplitude et de phase."
+            }
+          ]
+        },
+        {
+          "id": "bilan",
+          "type": "course",
+          "title": "9. Synthèse",
+          "content": [
+            {
+              "kind": "bullet",
+              "text": "z=a+jb ; Re(z)=a et Im(z)=b."
+            },
+            {
+              "kind": "bullet",
+              "text": "j²=−1 ; z̄=a−jb ; |z|=√(a²+b²)."
+            },
+            {
+              "kind": "bullet",
+              "text": "La forme trigonométrique est z=r(cosθ+j sinθ)."
+            },
+            {
+              "kind": "bullet",
+              "text": "ZR=R, ZL=jωL et ZC=−j/(ωC)."
+            },
+            {
+              "kind": "bullet",
+              "text": "En régime sinusoïdal permanent : U=ZI, avec des phaseurs cohérents."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Nombres complexes appliqués à l’électricité",
+              "text": "Écris les données, les unités et la relation avant de calculer. Conserve les valeurs exactes pendant les étapes intermédiaires, vérifie le domaine de validité et arrondis seulement à la fin. Contrôle le résultat par estimation ou opération inverse avant de l'utiliser dans un calcul électrique. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Nombres complexes appliqués à l’électricité",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Nombres complexes appliqués à l’électricité\"><title>Nombres complexes appliqués à l’électricité</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Nombres complexes appliqués à l’électricité</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Données</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Modèle / formule</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Calcul ordonné</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Contrôle unités</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Vérification</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Conclusion</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "written",
+          "difficulty": 1,
+          "prompt": "Écrire les parties réelle et imaginaire de z=−4+7j.",
+          "correction": {
+            "answer": "Re(z)=−4 ; Im(z)=7.",
+            "explanation": "Dans z=a+jb, la partie imaginaire est le coefficient b, sans le facteur j."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "written",
+          "difficulty": 1,
+          "prompt": "Calculer (3+2j)+(−5+6j).",
+          "correction": {
+            "answer": "−2+8j.",
+            "explanation": "Partie réelle : 3−5=−2 ; coefficient imaginaire : 2+6=8."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "written",
+          "difficulty": 1,
+          "prompt": "Calculer (2+3j)(4−j).",
+          "correction": {
+            "answer": "11+10j.",
+            "explanation": "Développer : 8−2j+12j−3j². Comme j²=−1, on obtient 8+10j+3=11+10j."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "written",
+          "difficulty": 1,
+          "prompt": "Donner le conjugué et le module de z=5−12j.",
+          "correction": {
+            "answer": "z̄=5+12j ; |z|=13.",
+            "explanation": "Le conjugué change le signe de la partie imaginaire. Le module vaut √(25+144)=13."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "written",
+          "difficulty": 1,
+          "prompt": "Calculer (4+2j)/(1−j).",
+          "correction": {
+            "answer": "1+3j.",
+            "explanation": "Multiplier par le conjugué 1+j : numérateur 2+6j, dénominateur 2, donc 1+3j."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "written",
+          "difficulty": 1,
+          "prompt": "Mettre z=1+j sous forme trigonométrique.",
+          "correction": {
+            "answer": "z=√2(cos(π/4)+j sin(π/4)).",
+            "explanation": "Le module vaut √2 et l’argument vaut π/4 car le point (1 ; 1) est dans le premier quadrant."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "written",
+          "difficulty": 1,
+          "prompt": "Une bobine idéale de L=50 mH fonctionne à f=50 Hz. Calculer XL.",
+          "correction": {
+            "answer": "XL≈15,71 Ω.",
+            "explanation": "XL=2πfL=2π×50×0,05≈15,708 Ω."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "written",
+          "difficulty": 1,
+          "prompt": "Un circuit R-L série comporte R=6 Ω et XL=8 Ω. Donner Z, son module et son argument principal.",
+          "correction": {
+            "answer": "Z=6+j8 Ω ; |Z|=10 Ω ; θ≈53,13°.",
+            "explanation": "Le module vaut √(6²+8²)=10. L’argument vaut arctan(8/6)≈53,13°, dans le premier quadrant."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Dans z=4−9j, Im(z) vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "−9",
+              "feedback": "Exact : Im(z) est le coefficient de j."
+            },
+            {
+              "id": "b",
+              "text": "−9j",
+              "feedback": "La partie imaginaire est le coefficient réel −9, sans j."
+            },
+            {
+              "id": "c",
+              "text": "4",
+              "feedback": "C’est la partie réelle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La forme algébrique est a+jb ; la partie imaginaire est b."
+        },
+        {
+          "id": "Q2",
+          "prompt": "La valeur de j² est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "1",
+              "feedback": "Non : j est défini par son carré égal à −1."
+            },
+            {
+              "id": "b",
+              "text": "−1",
+              "feedback": "Bonne réponse : −1. L’unité imaginaire vérifie j²=−1."
+            },
+            {
+              "id": "c",
+              "text": "j",
+              "feedback": "Cela confond j et son carré."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "L’unité imaginaire vérifie j²=−1."
+        },
+        {
+          "id": "Q3",
+          "prompt": "Le conjugué de 2−5j est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "−2+5j",
+              "feedback": "La partie réelle ne change pas."
+            },
+            {
+              "id": "b",
+              "text": "2+5j",
+              "feedback": "Exact : seul le signe de la partie imaginaire change."
+            },
+            {
+              "id": "c",
+              "text": "2−5j",
+              "feedback": "C’est le nombre initial."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Le conjugué de a+jb est a−jb."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Le module de 3+4j vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "7",
+              "feedback": "La somme des composantes n’est pas le module."
+            },
+            {
+              "id": "b",
+              "text": "1",
+              "feedback": "Ce n’est pas la différence."
+            },
+            {
+              "id": "c",
+              "text": "5",
+              "feedback": "Bonne réponse : 5. Le module est la distance à l’origine."
+            }
+          ],
+          "correctChoiceId": "c",
+          "explanation": "Le module est la distance à l’origine."
+        },
+        {
+          "id": "Q5",
+          "prompt": "L’impédance d’une bobine idéale est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "jωL",
+              "feedback": "Exact : réactance inductive positive."
+            },
+            {
+              "id": "b",
+              "text": "−jωL",
+              "feedback": "Le signe négatif correspond à la forme capacitive."
+            },
+            {
+              "id": "c",
+              "text": "R",
+              "feedback": "C’est l’impédance d’une résistance idéale."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Pour une bobine idéale ZL=jωL."
+        },
+        {
+          "id": "Q6",
+          "prompt": "L’impédance d’un condensateur idéal peut s’écrire :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "jωC",
+              "feedback": "Cette expression n’a pas l’unité d’une impédance."
+            },
+            {
+              "id": "b",
+              "text": "−j/(ωC)",
+              "feedback": "Bonne réponse : −j/(ωC). ZC=1/(jωC)=−j/(ωC)."
+            },
+            {
+              "id": "c",
+              "text": "ωC",
+              "feedback": "Il manque l’inverse et le facteur imaginaire."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "ZC=1/(jωC)=−j/(ωC)."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Pour z=1+j, un argument principal est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "π/4 rad",
+              "feedback": "Exact : le point (1 ; 1) est sur la bissectrice du premier quadrant."
+            },
+            {
+              "id": "b",
+              "text": "−π/4 rad",
+              "feedback": "Cela placerait le point dans le quatrième quadrant."
+            },
+            {
+              "id": "c",
+              "text": "π rad",
+              "feedback": "Cela placerait le point sur l’axe réel négatif."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "tanθ=1 et le point est dans le premier quadrant."
+        },
+        {
+          "id": "Q8",
+          "prompt": "La loi d’Ohm complexe s’écrit :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "U=Z/I",
+              "feedback": "La relation correcte est U=ZI."
+            },
+            {
+              "id": "b",
+              "text": "U=ZI",
+              "feedback": "Exact pour les phaseurs et impédances cohérents."
+            },
+            {
+              "id": "c",
+              "text": "Z=UI",
+              "feedback": "Les unités ne conviennent pas."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "La tension complexe est le produit de l’impédance par le courant complexe."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Forme algébrique d’un complexe ?",
+          "back": "z=a+jb, avec a=Re(z), b=Im(z), j²=−1."
+        },
+        {
+          "id": "F2",
+          "front": "Conjugué de a+jb ?",
+          "back": "a−jb."
+        },
+        {
+          "id": "F3",
+          "front": "Module de a+jb ?",
+          "back": "√(a²+b²)."
+        },
+        {
+          "id": "F4",
+          "front": "Impédance d’une bobine idéale ?",
+          "back": "ZL=jωL."
+        },
+        {
+          "id": "F5",
+          "front": "Impédance d’un condensateur idéal ?",
+          "back": "ZC=−j/(ωC)."
+        },
+        {
+          "id": "F6",
+          "front": "Loi d’Ohm complexe ?",
+          "back": "U=ZI, en régime sinusoïdal permanent."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Étudier un circuit R-L série par les nombres complexes",
+          "instructions": [
+            "On considère une résistance R=12 Ω en série avec une bobine idéale L=40 mH, alimentées sous une tension sinusoïdale de fréquence 50 Hz.",
+            "Calculer ω=2πf puis XL=ωL.",
+            "Écrire l’impédance Z=R+jXL.",
+            "Calculer le module |Z| et l’argument θ.",
+            "Pour une tension efficace U=24 V, calculer le module du courant I=U/|Z|.",
+            "Expliquer le signe positif de l’argument et le caractère inductif du circuit."
+          ],
+          "safety": [
+            "Exercice entièrement numérique sur valeurs fictives. Ne pas réaliser de branchement secteur pour reproduire l’activité. Toute manipulation réelle doit être effectuée hors tension, sous encadrement qualifié et selon les procédures de sécurité."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 75,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Nombres complexes appliqués à l’électricité",
+        "difficulty": 3,
+        "durationMinutes": 30,
+        "scenario": "Une petite installation industrielle du Niger doit être étudiée dans le cadre de la compétence « Nombres complexes appliqués à l’électricité ». Le réseau de référence est 230/400 V, 50 Hz. Les données détaillées doivent être confirmées sur le dossier technique et les plaques signalétiques ; les montants éventuels sont exprimés en FCFA.",
+        "tasks": [
+          "Extraire les données utiles, les inconnues et les hypothèses avant de choisir une méthode.",
+          "Présenter un calcul ou une justification technique cohérente avec le sujet, en indiquant les unités et limites du modèle.",
+          "Proposer deux contrôles de cohérence et une mesure de sécurité ou de validation avant toute application réelle."
+        ],
+        "correction": [
+          {
+            "step": "1. Analyse",
+            "detail": "Classer les données, les unités, les conditions d’exploitation et les informations manquantes liées à « Nombres complexes appliqués à l’électricité ». Ne pas inventer une valeur absente du dossier."
+          },
+          {
+            "step": "2. Résolution",
+            "detail": "Écrire la relation applicable, isoler l’inconnue, remplacer par les données disponibles, effectuer le calcul avec unités et conserver les chiffres intermédiaires avant arrondi."
+          },
+          {
+            "step": "3. Validation",
+            "detail": "Contrôler ordre de grandeur, cohérence dimensionnelle et compatibilité avec les plaques/notices. Faire confirmer les hypothèses, protections, conditions thermiques et procédure de sécurité par une personne habilitée."
+          }
+        ],
+        "finalAnswer": "Une copie complète explicite données, hypothèses, modèle, calcul, unités, interprétation et vérifications. Aucune mise en œuvre réelle ne doit être engagée sur la seule base d’un exercice pédagogique."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "M01-L02",
+      "moduleId": "M01",
+      "title": "Calcul intégral : valeurs moyennes et efficaces",
+      "level": "intermediate",
+      "estimatedMinutes": 75,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Définir période, fréquence et pulsation.",
+        "Calculer la valeur moyenne d’un signal périodique.",
+        "Calculer la valeur efficace à partir de la moyenne du carré.",
+        "Retrouver les formules usuelles pour les sinusoïdes.",
+        "Analyser des signaux carrés et redressés simples.",
+        "Distinguer valeur maximale, crête-à-crête et valeur efficace."
+      ],
+      "prerequisites": [
+        "Calcul des intégrales élémentaires et trigonométrie.",
+        "Notions de signaux périodiques et unités électriques."
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "type": "course",
+          "title": "1. Pourquoi distinguer valeur moyenne et valeur efficace ?",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une grandeur électrique variable peut changer de valeur et de signe au cours du temps. Une seule lecture instantanée ne suffit donc pas à la caractériser. La valeur moyenne décrit une composante moyenne sur une durée choisie ; la valeur efficace permet de comparer l’effet thermique d’un courant ou d’une tension variables à celui d’une grandeur continue."
+            },
+            {
+              "kind": "professional_application",
+              "text": "La valeur efficace est celle qu’un appareil de mesure alternatif doit généralement fournir lorsqu’on veut connaître l’effet thermique équivalent dans une résistance. La valeur moyenne est utile pour étudier la composante continue d’un signal, par exemple à la sortie d’un redresseur.",
+              "title": "Mesures électriques"
+            },
+            {
+              "kind": "callout",
+              "text": "La valeur moyenne et la valeur efficace ne sont pas interchangeables. Un signal alternatif symétrique peut avoir une moyenne nulle tout en ayant une valeur efficace non nulle."
+            }
+          ]
+        },
+        {
+          "id": "periodic",
+          "type": "course",
+          "title": "2. Période et fréquence",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un signal périodique se répète identiquement après une durée T appelée période. La fréquence f est le nombre de périodes par seconde. Elle s’exprime en hertz. La pulsation ω relie la fréquence à la phase angulaire."
+            },
+            {
+              "kind": "formula",
+              "text": "f=1/T et ω=2πf=2π/T.",
+              "explanation": "T en secondes, f en hertz et ω en radians par seconde."
+            },
+            {
+              "kind": "example",
+              "title": "Exemple : réseau à 50 Hz",
+              "steps": [
+                "f=50 Hz signifie 50 périodes par seconde.",
+                "T=1/50=0,02 s, soit 20 ms.",
+                "ω=2π×50≈314,16 rad/s."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour calculer les valeurs moyennes et efficaces d’un signal périodique, on choisit en général un intervalle de longueur égale à une période. Si le signal est périodique, le résultat est le même sur toute période complète, quel que soit le point de départ."
+            }
+          ]
+        },
+        {
+          "id": "average",
+          "type": "course",
+          "title": "3. Valeur moyenne",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La valeur moyenne est la moyenne temporelle du signal sur une période. Géométriquement, elle correspond à l’aire algébrique sous la courbe pendant une période, divisée par la durée de cette période. Les aires situées au-dessus de l’axe du temps sont positives ; celles situées en dessous sont négatives."
+            },
+            {
+              "kind": "formula",
+              "text": "Ū=(1/T)∫₀ᵀ u(t) dt.",
+              "explanation": "La même définition s’applique à un courant : Ī=(1/T)∫₀ᵀ i(t)dt."
+            },
+            {
+              "kind": "example",
+              "title": "Exemple : tension constante",
+              "steps": [
+                "Si u(t)=12 V pendant toute la période, alors l’intégrale vaut 12T.",
+                "La moyenne est Ū=(1/T)×12T.",
+                "Donc Ū=12 V."
+              ]
+            },
+            {
+              "kind": "example",
+              "title": "Exemple : signal rectangulaire symétrique",
+              "steps": [
+                "Le signal vaut +10 V pendant une demi-période et −10 V pendant l’autre demi-période.",
+                "L’aire positive est compensée par l’aire négative.",
+                "La valeur moyenne sur une période est nulle."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Une moyenne nulle ne signifie pas que le signal est nul : elle signifie que les contributions positives et négatives se compensent sur l’intervalle étudié."
+            }
+          ]
+        },
+        {
+          "id": "rms",
+          "type": "course",
+          "title": "4. Valeur efficace",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La valeur efficace est définie comme la racine carrée de la moyenne du carré du signal. Le carré rend toutes les contributions positives, même lorsque le signal est négatif. La racine carrée finale ramène l’unité à celle de la grandeur initiale."
+            },
+            {
+              "kind": "formula",
+              "text": "Ueff=√[(1/T)∫₀ᵀ u²(t)dt].",
+              "explanation": "Pour le courant : Ieff=√[(1/T)∫₀ᵀ i²(t)dt]."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Cette définition a une interprétation énergétique : dans une résistance R, la puissance instantanée dissipée vaut p(t)=u²(t)/R. La puissance moyenne est donc Ueff²/R. Une tension continue de valeur Ueff produirait la même puissance moyenne dans cette résistance idéale."
+            },
+            {
+              "kind": "example",
+              "title": "Exemple : signal rectangulaire ±24 V",
+              "steps": [
+                "Le carré vaut 24²=576 V² pendant toute la période.",
+                "La moyenne du carré vaut 576 V².",
+                "La valeur efficace est √576=24 V."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "La valeur efficace est toujours positive ou nulle. Elle est nulle seulement si le signal est nul presque partout sur la période."
+            }
+          ]
+        },
+        {
+          "id": "sinus",
+          "type": "course",
+          "title": "5. Cas d’une sinusoïde",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Considérons u(t)=Û sin(ωt), sans composante continue. Sur une période complète, les alternances positives et négatives se compensent ; la valeur moyenne est donc nulle. Pour la valeur efficace, on intègre le carré du signal et on utilise la moyenne de sin² sur une période, égale à 1/2."
+            },
+            {
+              "kind": "formula",
+              "text": "Ū=0 et Ueff=Û/√2 pour une sinusoïde pure sur une période complète.",
+              "explanation": "Û désigne la valeur maximale ou valeur de crête."
+            },
+            {
+              "kind": "example",
+              "title": "Exemple : sinusoïde de crête 100 V",
+              "steps": [
+                "Û=100 V.",
+                "Ueff=100/√2.",
+                "Ueff≈70,71 V."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Inversement, la valeur maximale vaut Û=√2 Ueff. Cette relation ne s’applique pas automatiquement à toutes les formes d’onde : elle est spécifique à une sinusoïde pure."
+            },
+            {
+              "kind": "callout",
+              "text": "Ne pas diviser systématiquement par √2 une valeur maximale de signal quelconque. Pour un signal carré, triangulaire ou redressé, il faut repartir de la définition intégrale."
+            }
+          ]
+        },
+        {
+          "id": "other-signals",
+          "type": "course",
+          "title": "6. Signaux non sinusoïdaux et redressement",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour un signal non sinusoïdal, les intégrales de définition restent valables. Il faut étudier la forme du signal et ses intervalles. Pour un signal rectangulaire symétrique de niveaux +A et −A pendant des durées égales, la moyenne est nulle et la valeur efficace vaut A."
+            },
+            {
+              "kind": "example",
+              "title": "Sinusoïde redressée simple alternance",
+              "steps": [
+                "Sur 0≤θ≤π, le signal vaut Û sinθ ; sur π≤θ≤2π, il vaut zéro.",
+                "La moyenne vaut (1/2π)∫₀π Û sinθ dθ = Û/π.",
+                "La valeur efficace au carré vaut (1/2π)∫₀π Û² sin²θ dθ = Û²/4.",
+                "Donc Ueff=Û/2."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dans les montages réels, les diodes, thyristors, charges et filtres modifient la forme d’onde. Les valeurs moyennes et efficaces doivent alors être calculées sur le signal réellement obtenu, ou mesurées avec un appareil adapté."
+            },
+            {
+              "kind": "callout",
+              "text": "Un appareil « valeur moyenne redressée, étalonné RMS » peut donner une erreur sur une forme d’onde très différente d’une sinusoïde. Un appareil true RMS mesure la valeur efficace selon une méthode adaptée, dans sa bande passante spécifiée."
+            }
+          ]
+        },
+        {
+          "id": "method",
+          "type": "course",
+          "title": "7. Méthode de calcul et pièges",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Avant d’intégrer, déterminer la période et écrire le signal sur chaque intervalle. Pour la moyenne, intégrer u(t) avec son signe. Pour la valeur efficace, élever d’abord le signal au carré, intégrer u²(t), diviser par T, puis prendre la racine carrée. Ne jamais prendre la racine avant la moyenne."
+            },
+            {
+              "kind": "bullet",
+              "text": "La valeur moyenne peut être positive, négative ou nulle."
+            },
+            {
+              "kind": "bullet",
+              "text": "La valeur efficace est toujours positive ou nulle."
+            },
+            {
+              "kind": "bullet",
+              "text": "Les unités restent V pour une tension et A pour un courant."
+            },
+            {
+              "kind": "bullet",
+              "text": "Pour une sinusoïde, vérifier si l’énoncé donne la valeur maximale, crête-à-crête ou efficace."
+            },
+            {
+              "kind": "example",
+              "title": "Distinguer les amplitudes",
+              "steps": [
+                "Une sinusoïde de crête Û=100 V a une valeur crête-à-crête de 200 V.",
+                "Sa valeur efficace est 100/√2≈70,7 V.",
+                "La valeur crête-à-crête n’est ni la valeur maximale ni la valeur efficace."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "La notation Umax ou Û désigne souvent la crête, mais toujours vérifier la convention de l’énoncé ou du schéma."
+            }
+          ]
+        },
+        {
+          "id": "bilan",
+          "type": "course",
+          "title": "8. Synthèse",
+          "content": [
+            {
+              "kind": "bullet",
+              "text": "Ū=(1/T)∫₀ᵀu(t)dt."
+            },
+            {
+              "kind": "bullet",
+              "text": "Ueff=√[(1/T)∫₀ᵀu²(t)dt]."
+            },
+            {
+              "kind": "bullet",
+              "text": "Pour une sinusoïde pure : Ū=0 et Ueff=Û/√2."
+            },
+            {
+              "kind": "bullet",
+              "text": "Pour un carré symétrique ±A : Ū=0 et Ueff=A."
+            },
+            {
+              "kind": "bullet",
+              "text": "Pour une demi-onde sinusoïdale redressée : Ū=Û/π et Ueff=Û/2."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Calcul intégral : valeurs moyennes et efficaces",
+              "text": "Écris les données, les unités et la relation avant de calculer. Conserve les valeurs exactes pendant les étapes intermédiaires, vérifie le domaine de validité et arrondis seulement à la fin. Contrôle le résultat par estimation ou opération inverse avant de l'utiliser dans un calcul électrique. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Calcul intégral : valeurs moyennes et efficaces",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Calcul intégral : valeurs moyennes et efficaces\"><title>Calcul intégral : valeurs moyennes et efficaces</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Calcul intégral : valeurs moyennes et efficaces</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Données</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Modèle / formule</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Calcul ordonné</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Contrôle unités</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Vérification</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Conclusion</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "written",
+          "difficulty": 1,
+          "prompt": "Une tension constante vaut 12 V. Donner sa valeur moyenne et sa valeur efficace.",
+          "correction": {
+            "answer": "Ū=12 V ; Ueff=12 V.",
+            "explanation": "Pour une constante, l’intégrale moyenne restitue la constante et la moyenne de son carré vaut 12²."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "written",
+          "difficulty": 1,
+          "prompt": "Une sinusoïde pure est centrée sur zéro et observée sur une période complète. Quelle est sa valeur moyenne ?",
+          "correction": {
+            "answer": "0 V.",
+            "explanation": "Les alternances positives et négatives ont des aires algébriques opposées."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "written",
+          "difficulty": 1,
+          "prompt": "Une tension sinusoïdale a une valeur maximale de 100 V. Calculer sa valeur efficace.",
+          "correction": {
+            "answer": "70,71 V environ.",
+            "explanation": "Ueff=Û/√2=100/1,4142≈70,71 V."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "written",
+          "difficulty": 1,
+          "prompt": "La valeur efficace d’une sinusoïde est 230 V. Calculer sa valeur maximale.",
+          "correction": {
+            "answer": "325,27 V environ.",
+            "explanation": "Û=√2 Ueff=1,4142×230≈325,27 V."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "written",
+          "difficulty": 1,
+          "prompt": "Un signal carré symétrique prend les valeurs +24 V et −24 V pendant des durées égales. Calculer Ū et Ueff.",
+          "correction": {
+            "answer": "Ū=0 V ; Ueff=24 V.",
+            "explanation": "Les niveaux se compensent pour la moyenne ; le carré vaut toujours 24², donc la racine de sa moyenne vaut 24."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "written",
+          "difficulty": 1,
+          "prompt": "Une sinusoïde redressée simple alternance a une crête Û=100 V. Calculer sa valeur moyenne.",
+          "correction": {
+            "answer": "31,83 V environ.",
+            "explanation": "Ū=Û/π=100/π≈31,83 V."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "written",
+          "difficulty": 1,
+          "prompt": "Pour le même signal redressé simple alternance de crête 100 V, calculer la valeur efficace.",
+          "correction": {
+            "answer": "50 V.",
+            "explanation": "Ueff=Û/2=100/2=50 V."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "written",
+          "difficulty": 1,
+          "prompt": "Un signal vaut +10 V pendant la moitié de la période et −5 V pendant l’autre moitié. Calculer sa valeur moyenne et sa valeur efficace.",
+          "correction": {
+            "answer": "Ū=2,5 V ; Ueff≈7,91 V.",
+            "explanation": "Moyenne : (10−5)/2=2,5 V. Moyenne du carré : (100+25)/2=62,5 ; racine √62,5≈7,906 V."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "La période T est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "la durée d’un cycle complet",
+              "feedback": "Bonne réponse : la durée d’un cycle complet. La période est la durée après laquelle le signal se répète."
+            },
+            {
+              "id": "b",
+              "text": "le nombre de cycles par seconde",
+              "feedback": "C’est la fréquence."
+            },
+            {
+              "id": "c",
+              "text": "l’amplitude maximale",
+              "feedback": "Ce n’est pas une durée."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La période est la durée après laquelle le signal se répète."
+        },
+        {
+          "id": "Q2",
+          "prompt": "La relation entre fréquence et période est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "f=T",
+              "feedback": "Les unités ne conviennent pas."
+            },
+            {
+              "id": "b",
+              "text": "f=1/T",
+              "feedback": "Bonne réponse : f=1/T. La fréquence est l’inverse de la période."
+            },
+            {
+              "id": "c",
+              "text": "f=2πT",
+              "feedback": "La pulsation vaut 2πf."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "La fréquence est l’inverse de la période."
+        },
+        {
+          "id": "Q3",
+          "prompt": "La valeur moyenne d’une sinusoïde pure sur une période complète est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Û/2",
+              "feedback": "Ce n’est pas la moyenne d’une sinusoïde bipolaire."
+            },
+            {
+              "id": "b",
+              "text": "Û/√2",
+              "feedback": "C’est sa valeur efficace."
+            },
+            {
+              "id": "c",
+              "text": "0",
+              "feedback": "Exact : les alternances se compensent."
+            }
+          ],
+          "correctChoiceId": "c",
+          "explanation": "L’intégrale algébrique d’une sinusoïde sur une période complète est nulle."
+        },
+        {
+          "id": "Q4",
+          "prompt": "La définition de la valeur efficace est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "la moyenne du signal",
+              "feedback": "C’est la valeur moyenne."
+            },
+            {
+              "id": "b",
+              "text": "la racine de la moyenne du carré",
+              "feedback": "Bonne réponse : la racine de la moyenne du carré. On élève au carré, on calcule la moyenne, puis on prend la racine."
+            },
+            {
+              "id": "c",
+              "text": "le maximum du signal",
+              "feedback": "C’est la valeur de crête."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "On élève au carré, on calcule la moyenne, puis on prend la racine."
+        },
+        {
+          "id": "Q5",
+          "prompt": "Pour une sinusoïde pure de crête 100 V, Ueff vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "100 V",
+              "feedback": "C’est la valeur de crête."
+            },
+            {
+              "id": "b",
+              "text": "70,7 V",
+              "feedback": "Bonne réponse : 70,7 V. La valeur efficace sinusoïdale vaut la crête divisée par √2."
+            },
+            {
+              "id": "c",
+              "text": "50 V",
+              "feedback": "Ce n’est pas la relation sinusoïdale."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "La valeur efficace sinusoïdale vaut la crête divisée par √2."
+        },
+        {
+          "id": "Q6",
+          "prompt": "Un signal carré symétrique ±A a une valeur efficace :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "A",
+              "feedback": "Bonne réponse : A. Le carré du signal vaut A² pendant toute la période."
+            },
+            {
+              "id": "b",
+              "text": "0",
+              "feedback": "Sa moyenne est nulle, pas sa valeur efficace."
+            },
+            {
+              "id": "c",
+              "text": "A/√2",
+              "feedback": "Cette relation est propre à une sinusoïde."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le carré du signal vaut A² pendant toute la période."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Pour un signal redressé simple alternance sinusoïdale, la moyenne vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Û/π",
+              "feedback": "Bonne réponse : Û/π. L’intégrale sur la demi-période positive vaut 2Û ; divisée par 2π, elle donne Û/π."
+            },
+            {
+              "id": "b",
+              "text": "Û/√2",
+              "feedback": "C’est la valeur efficace de la sinusoïde non redressée."
+            },
+            {
+              "id": "c",
+              "text": "0",
+              "feedback": "Le signal ne prend pas de valeurs négatives après redressement."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "L’intégrale sur la demi-période positive vaut 2Û ; divisée par 2π, elle donne Û/π."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Pour calculer une valeur efficace, il faut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "intégrer directement u(t) puis prendre la racine",
+              "feedback": "Il faut intégrer le carré."
+            },
+            {
+              "id": "b",
+              "text": "calculer la moyenne de u² puis prendre la racine",
+              "feedback": "Bonne réponse : calculer la moyenne de u² puis prendre la racine. La définition est la racine carrée de la moyenne du carré du signal."
+            },
+            {
+              "id": "c",
+              "text": "prendre la moyenne de |u| dans tous les cas",
+              "feedback": "Ce n’est pas la définition RMS."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "La définition est la racine carrée de la moyenne du carré du signal."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Formule de la valeur moyenne ?",
+          "back": "Ū=(1/T)∫₀ᵀu(t)dt."
+        },
+        {
+          "id": "F2",
+          "front": "Formule de la valeur efficace ?",
+          "back": "Ueff=√[(1/T)∫₀ᵀu²(t)dt]."
+        },
+        {
+          "id": "F3",
+          "front": "Valeur efficace d’une sinusoïde de crête Û ?",
+          "back": "Û/√2."
+        },
+        {
+          "id": "F4",
+          "front": "Moyenne d’une sinusoïde centrée sur zéro ?",
+          "back": "Nulle sur une période complète."
+        },
+        {
+          "id": "F5",
+          "front": "Valeur efficace d’un carré symétrique ±A ?",
+          "back": "A."
+        },
+        {
+          "id": "F6",
+          "front": "Fréquence et période ?",
+          "back": "f=1/T ; ω=2πf."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Comparer les valeurs moyenne et efficace de quatre signaux",
+          "instructions": [
+            "Étudier un signal constant de 12 V.",
+            "Étudier un signal carré symétrique ±12 V.",
+            "Étudier une sinusoïde de crête 12 V.",
+            "Étudier une sinusoïde redressée simple alternance de crête 12 V.",
+            "Calculer pour chacun la valeur moyenne et la valeur efficace.",
+            "Présenter les résultats dans un tableau et expliquer pourquoi certains signaux ont une moyenne nulle mais une valeur efficace non nulle."
+          ],
+          "safety": [
+            "Activité de calcul sur signaux théoriques. Aucun branchement électrique n’est demandé."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 75,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Calcul intégral : valeurs moyennes et efficaces",
+        "difficulty": 3,
+        "durationMinutes": 30,
+        "scenario": "Une petite installation industrielle du Niger doit être étudiée dans le cadre de la compétence « Calcul intégral : valeurs moyennes et efficaces ». Le réseau de référence est 230/400 V, 50 Hz. Les données détaillées doivent être confirmées sur le dossier technique et les plaques signalétiques ; les montants éventuels sont exprimés en FCFA.",
+        "tasks": [
+          "Extraire les données utiles, les inconnues et les hypothèses avant de choisir une méthode.",
+          "Présenter un calcul ou une justification technique cohérente avec le sujet, en indiquant les unités et limites du modèle.",
+          "Proposer deux contrôles de cohérence et une mesure de sécurité ou de validation avant toute application réelle."
+        ],
+        "correction": [
+          {
+            "step": "1. Analyse",
+            "detail": "Classer les données, les unités, les conditions d’exploitation et les informations manquantes liées à « Calcul intégral : valeurs moyennes et efficaces ». Ne pas inventer une valeur absente du dossier."
+          },
+          {
+            "step": "2. Résolution",
+            "detail": "Écrire la relation applicable, isoler l’inconnue, remplacer par les données disponibles, effectuer le calcul avec unités et conserver les chiffres intermédiaires avant arrondi."
+          },
+          {
+            "step": "3. Validation",
+            "detail": "Contrôler ordre de grandeur, cohérence dimensionnelle et compatibilité avec les plaques/notices. Faire confirmer les hypothèses, protections, conditions thermiques et procédure de sécurité par une personne habilitée."
+          }
+        ],
+        "finalAnswer": "Une copie complète explicite données, hypothèses, modèle, calcul, unités, interprétation et vérifications. Aucune mise en œuvre réelle ne doit être engagée sur la seule base d’un exercice pédagogique."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "M01-L03",
+      "moduleId": "M01",
+      "title": "Équations différentielles et régimes transitoires",
+      "level": "intermediate",
+      "estimatedMinutes": 100,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Expliquer le rôle du stockage d’énergie dans les condensateurs et les bobines.",
+        "Établir l’équation différentielle d’un circuit RC et d’un circuit RL série.",
+        "Calculer les constantes de temps et les réponses exponentielles.",
+        "Appliquer les conditions initiales et finales à une commutation.",
+        "Identifier les principaux comportements d’un circuit RLC.",
+        "Vérifier une solution par les limites temporelles et les unités."
+      ],
+      "prerequisites": [
+        "Loi d’Ohm et lois de Kirchhoff.",
+        "Dérivation et exponentielle.",
+        "Capacité, inductance et unités électriques."
+      ],
+      "sections": [
+        {
+          "id": "context",
+          "type": "course",
+          "title": "1. Pourquoi étudier les régimes transitoires ?",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Lorsqu'on ferme ou ouvre un interrupteur, la tension et le courant d'un circuit ne prennent pas toujours instantanément leur nouvelle valeur. Les condensateurs et les bobines stockent de l'énergie : le condensateur dans son champ électrique, la bobine dans son champ magnétique. Cette énergie explique l'évolution progressive des grandeurs électriques après une commutation."
+            },
+            {
+              "kind": "professional_application",
+              "text": "Le comportement transitoire intervient dans les alimentations, les circuits de temporisation, les relais, les moteurs, les filtres et les systèmes de commande. Savoir estimer une constante de temps permet de prévoir le délai d'établissement d'un signal et de choisir les composants.",
+              "title": "Application en électrotechnique"
+            },
+            {
+              "kind": "callout",
+              "text": "Le régime transitoire décrit l'évolution après une modification du circuit. Le régime permanent décrit le comportement lorsque le transitoire s'est suffisamment atténué. Les modèles présentés ici supposent des composants idéaux ou linéaires et des conditions initiales précisées."
+            }
+          ]
+        },
+        {
+          "id": "models",
+          "type": "course",
+          "title": "2. Rappels sur les condensateurs et les bobines",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour un condensateur idéal de capacité C, la charge q et la tension u_C sont liées par q=C u_C. Le courant est i_C=dq/dt=C du_C/dt lorsque C est constant. La tension d'un condensateur idéal ne peut pas subir de saut instantané si le courant reste fini : une variation instantanée exigerait un courant impulsionnel."
+            },
+            {
+              "kind": "formula",
+              "text": "i_C(t)=C · du_C(t)/dt",
+              "explanation": "C en farads (F), u_C en volts (V), i_C en ampères (A)."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour une bobine idéale d'inductance L, la tension est u_L=L di_L/dt selon la convention récepteur. Le courant dans une bobine idéale ne peut pas changer instantanément si la tension reste finie. Une bobine s'oppose donc aux variations rapides du courant."
+            },
+            {
+              "kind": "formula",
+              "text": "u_L(t)=L · di_L(t)/dt",
+              "explanation": "L en henrys (H), u_L en volts et i_L en ampères."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Identifier la continuité",
+              "steps": [
+                "Un condensateur porte initialement 5 V. Juste après une commutation sans courant impulsionnel, sa tension reste 5 V à t=0⁺.",
+                "Une bobine parcourue par 0,4 A conserve ce courant à t=0⁺ si la tension appliquée reste finie.",
+                "Ces valeurs initiales servent de conditions initiales pour résoudre l’équation différentielle."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Ne pas confondre les règles : la tension est continue aux bornes d'un condensateur idéal ; le courant est continu dans une bobine idéale."
+            }
+          ]
+        },
+        {
+          "id": "first-order",
+          "type": "course",
+          "title": "3. Équation différentielle du circuit RC série",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Considérons une source continue E, un interrupteur, une résistance R et un condensateur C en série. Après la fermeture, la loi des mailles donne E=u_R+u_C. Avec u_R=Ri et i=C du_C/dt, on obtient une équation différentielle linéaire du premier ordre."
+            },
+            {
+              "kind": "formula",
+              "text": "RC · du_C/dt + u_C = E",
+              "explanation": "Cette équation vaut pendant la charge avec une source E constante et des composants idéaux."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La solution générale est la somme d'une solution permanente E et d'une solution libre exponentielle. Si le condensateur est initialement déchargé, u_C(0)=0, la tension monte progressivement vers E. Le courant est maximal à l'instant initial puis décroît vers zéro."
+            },
+            {
+              "kind": "formula",
+              "text": "u_C(t)=E(1−e^(−t/RC)) ; i(t)=(E/R)e^(−t/RC)",
+              "explanation": "Charge d'un condensateur initialement déchargé, pour t≥0."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Charge d’un condensateur",
+              "steps": [
+                "Données : E=12 V, R=10 kΩ, C=100 µF.",
+                "Constante de temps : τ=RC=10 000×100×10⁻⁶=1 s.",
+                "À t=τ : u_C=12(1−e⁻¹)≈7,59 V.",
+                "Le courant initial vaut E/R=1,2 mA ; à t=τ, i≈0,44 mA."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour la décharge d'un condensateur initialement à U₀ à travers R, la source est retirée et la tension suit u_C(t)=U₀e^(−t/RC). La tension tend vers zéro sans l'atteindre exactement dans le modèle mathématique idéal."
+            },
+            {
+              "kind": "formula",
+              "text": "Décharge : u_C(t)=U₀ e^(−t/RC)",
+              "explanation": "U₀ est la tension du condensateur à t=0⁺."
+            },
+            {
+              "kind": "callout",
+              "text": "La constante de temps τ=RC s'exprime en secondes. Après 1τ, la charge atteint environ 63,2 % de sa variation totale ; après 5τ, le régime est généralement considéré comme pratiquement établi (plus de 99 % pour une charge simple)."
+            }
+          ]
+        },
+        {
+          "id": "rl",
+          "type": "course",
+          "title": "4. Circuit RL série : établissement du courant",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Dans un circuit série comportant une source E, une résistance R et une bobine idéale L, la loi des mailles conduit à E=Ri+L di/dt. Le courant ne peut pas croître instantanément à cause de l'inductance. Il part de sa valeur initiale puis tend vers E/R si la source continue reste appliquée."
+            },
+            {
+              "kind": "formula",
+              "text": "L · di/dt + R i = E",
+              "explanation": "Équation différentielle du premier ordre du circuit RL série."
+            },
+            {
+              "kind": "formula",
+              "text": "τ=L/R ; i(t)=I∞+(I₀−I∞)e^(−t/τ), avec I∞=E/R",
+              "explanation": "Forme générale pour une source constante et un courant initial I₀."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Établissement du courant",
+              "steps": [
+                "Données : E=24 V, R=12 Ω, L=0,6 H et I₀=0 A.",
+                "τ=L/R=0,6/12=0,05 s, soit 50 ms.",
+                "I∞=E/R=2 A.",
+                "À t=τ : i=2(1−e⁻¹)≈1,26 A."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Lorsqu'on coupe la source, le courant de la bobine doit trouver un chemin de circulation. Si on ouvre brutalement un circuit inductif sans dispositif adapté, la tension peut devenir très élevée afin de maintenir le courant. C'est l'origine possible d'un arc aux contacts et de surtensions."
+            },
+            {
+              "kind": "professional_application",
+              "text": "Une diode de roue libre placée correctement en parallèle avec une bobine alimentée en courant continu fournit un chemin au courant lors de la coupure et limite la surtension. Sa polarité et son dimensionnement doivent être adaptés au montage.",
+              "title": "Protection des bobines"
+            }
+          ]
+        },
+        {
+          "id": "time-constant",
+          "type": "course",
+          "title": "5. Interpréter la constante de temps",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La constante de temps mesure la rapidité d'évolution d'un système du premier ordre. Elle ne représente pas exactement le temps nécessaire pour atteindre la valeur finale, car une exponentielle ne l'atteint théoriquement qu'au bout d'un temps infini."
+            },
+            {
+              "kind": "bullet",
+              "text": "À t=τ, la réponse a accompli environ 63,2 % de la variation entre sa valeur initiale et sa valeur finale."
+            },
+            {
+              "kind": "bullet",
+              "text": "À t=2τ, elle en a accompli environ 86,5 %."
+            },
+            {
+              "kind": "bullet",
+              "text": "À t=3τ, environ 95,0 %."
+            },
+            {
+              "kind": "bullet",
+              "text": "À t=5τ, environ 99,3 % : on assimile souvent le régime à son état permanent."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Comparer deux circuits RC",
+              "steps": [
+                "Circuit A : R=1 kΩ et C=100 µF, donc τA=0,1 s.",
+                "Circuit B : R=10 kΩ et C=100 µF, donc τB=1 s.",
+                "Le circuit B évolue dix fois plus lentement, toutes choses égales par ailleurs."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Pour dimensionner un temporisateur RC, on ne choisit pas R ou C au hasard : on calcule τ, puis on détermine le seuil de tension et le temps auquel ce seuil est atteint."
+            }
+          ]
+        },
+        {
+          "id": "rlc",
+          "type": "course",
+          "title": "6. Première approche du circuit RLC",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un circuit RLC contient une résistance, une bobine et un condensateur. L'énergie s'échange entre le champ électrique du condensateur et le champ magnétique de la bobine ; la résistance dissipe une partie de cette énergie sous forme de chaleur. L'équation différentielle est du second ordre."
+            },
+            {
+              "kind": "formula",
+              "text": "Pour un RLC série libre : L d²q/dt² + R dq/dt + q/C = 0",
+              "explanation": "q est la charge du condensateur et i=dq/dt. La forme exacte dépend de la grandeur choisie et de la configuration du circuit."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La pulsation propre non amortie vaut ω₀=1/√(LC). La résistance détermine l'amortissement. Selon les valeurs de R, L et C, la réponse peut être oscillatoire amortie, critique ou apériodique. L'étude détaillée demande de résoudre l'équation caractéristique."
+            },
+            {
+              "kind": "formula",
+              "text": "ω₀=1/√(LC) ; f₀=ω₀/(2π)",
+              "explanation": "ω₀ en rad/s et f₀ en hertz. Ces relations concernent le modèle idéal non amorti pour la fréquence propre."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Calculer la fréquence propre",
+              "steps": [
+                "L=0,1 H et C=100 µF=10⁻⁴ F.",
+                "LC=10⁻⁵ s².",
+                "ω₀=1/√10⁻⁵≈316,2 rad/s.",
+                "f₀≈316,2/(2π)≈50,3 Hz."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Ne pas utiliser directement f₀ comme fréquence de résonance d'un montage quelconque sans vérifier sa topologie, les pertes et la définition du phénomène étudié."
+            }
+          ]
+        },
+        {
+          "id": "method",
+          "type": "course",
+          "title": "7. Méthode de résolution et vérification",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour traiter un exercice de transitoire, commencer par dessiner le circuit avant et après la commutation. Identifier la grandeur inconnue, écrire les lois de Kirchhoff, remplacer les relations des composants, puis établir l'équation différentielle."
+            },
+            {
+              "kind": "bullet",
+              "text": "Étape 1 : déterminer les conditions initiales à t=0⁻ puis utiliser la continuité pour obtenir les valeurs à t=0⁺."
+            },
+            {
+              "kind": "bullet",
+              "text": "Étape 2 : calculer la valeur finale en régime permanent continu : condensateur idéal équivalent à un circuit ouvert, bobine idéale équivalente à un court-circuit, après établissement."
+            },
+            {
+              "kind": "bullet",
+              "text": "Étape 3 : calculer la constante de temps ou les paramètres du second ordre."
+            },
+            {
+              "kind": "bullet",
+              "text": "Étape 4 : écrire une réponse cohérente avec la valeur initiale et la valeur finale."
+            },
+            {
+              "kind": "bullet",
+              "text": "Étape 5 : vérifier les unités, les signes et les limites lorsque t=0 et lorsque t tend vers l'infini."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Contrôle rapide d’une réponse RC",
+              "steps": [
+                "À t=0, la formule de charge doit donner u_C(0)=0 si le condensateur est déchargé.",
+                "Quand t devient très grand, e^(−t/τ) tend vers zéro et u_C tend vers E.",
+                "Le courant doit commencer à E/R et tendre vers zéro."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Une formule peut être algébriquement correcte mais physiquement fausse si elle ne respecte pas les conditions initiales ou la valeur finale."
+            }
+          ]
+        },
+        {
+          "id": "summary",
+          "type": "course",
+          "title": "8. Synthèse et applications professionnelles",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Les circuits RC et RL sont des systèmes du premier ordre caractérisés par une réponse exponentielle et une constante de temps. Le circuit RLC est du second ordre et peut présenter des oscillations selon l'amortissement. Les lois des composants et les conditions initiales sont les éléments essentiels de la résolution."
+            },
+            {
+              "kind": "formula",
+              "text": "RC : τ=RC ; RL : τ=L/R",
+              "explanation": "Formules des constantes de temps pour les circuits série simples étudiés."
+            },
+            {
+              "kind": "professional_application",
+              "text": "Ces modèles aident à comprendre le filtrage, le retard de commande, la temporisation, la suppression des surtensions inductives, la charge des condensateurs et le comportement de circuits de démarrage ou de commande.",
+              "title": "À retenir pour le technicien"
+            },
+            {
+              "kind": "callout",
+              "text": "Sécurité : les condensateurs peuvent conserver une charge après la mise hors tension. Une bobine peut produire une surtension à l'ouverture. Toute intervention réelle doit suivre une procédure de consignation, de vérification d'absence de tension et de décharge adaptée, sous encadrement compétent."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Équations différentielles et régimes transitoires",
+              "text": "Ne confonds pas puissance crête (kWc), puissance instantanée (kW) et énergie (kWh). Dimensionne à partir du profil réel des charges, de l'irradiation du site et des pertes ; les températures élevées du Sahel peuvent réduire la puissance des modules. Vérifie les limites de tension/courant des équipements et les protections DC/AC selon leurs notices. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Équations différentielles et régimes transitoires",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Équations différentielles et régimes transitoires\"><title>Équations différentielles et régimes transitoires</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Équations différentielles et régimes transitoires</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Rayonnement</tspan><tspan x=\"94.0\" dy=\"20\">solaire</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Modules PV</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Régulateur / MPPT</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Batterie</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Onduleur</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Charges AC / DC</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "written",
+          "difficulty": 1,
+          "prompt": "Un condensateur de 220 µF est associé à une résistance de 4,7 kΩ. Calculer la constante de temps.",
+          "correction": {
+            "answer": "τ=RC=4 700×220×10⁻⁶=1,034 s, soit environ 1,03 s.",
+            "explanation": "Convertir les microfarads en farads avant le produit : 220 µF=220×10⁻⁶ F."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un circuit RC a τ=0,5 s et E=10 V. Le condensateur est initialement déchargé. Calculer uC à t=τ.",
+          "correction": {
+            "answer": "uC=E(1−e⁻¹)=10×0,6321≈6,32 V.",
+            "explanation": "À une constante de temps, le condensateur a effectué 63,2 % de la montée totale."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Dans un circuit RC en décharge, U₀=15 V et τ=2 s. Calculer uC après 4 s.",
+          "correction": {
+            "answer": "uC=15e^(−4/2)=15e⁻²≈2,03 V.",
+            "explanation": "Le temps vaut 2τ ; la tension est donc environ 13,5 % de sa valeur initiale."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Un circuit RL comporte L=0,8 H et R=20 Ω. Calculer τ.",
+          "correction": {
+            "answer": "τ=L/R=0,8/20=0,04 s=40 ms.",
+            "explanation": "Pour un circuit RL série simple, la constante de temps est L/R."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Un circuit RL est alimenté sous 30 V avec R=15 Ω et part de I₀=0. Calculer le courant à t=τ.",
+          "correction": {
+            "answer": "I∞=30/15=2 A ; i(τ)=2(1−e⁻¹)≈1,26 A.",
+            "explanation": "La réponse du courant suit la même loi de montée exponentielle que la charge RC."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "written",
+          "difficulty": 2,
+          "prompt": "Énoncer les grandeurs continues à la commutation pour un condensateur et une bobine idéaux.",
+          "correction": {
+            "answer": "La tension du condensateur est continue : uC(0⁺)=uC(0⁻). Le courant de la bobine est continu : iL(0⁺)=iL(0⁻).",
+            "explanation": "Ces continuités découlent des relations iC=C duC/dt et uL=L diL/dt si les courants et tensions restent finis."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "numeric",
+          "difficulty": 3,
+          "prompt": "Pour L=50 mH et C=200 µF, calculer la pulsation propre non amortie ω₀ et la fréquence f₀.",
+          "correction": {
+            "answer": "LC=0,05×0,0002=10⁻⁵ ; ω₀≈316,2 rad/s ; f₀≈50,3 Hz.",
+            "explanation": "Convertir les préfixes : 50 mH=0,05 H et 200 µF=2×10⁻⁴ F."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "written",
+          "difficulty": 3,
+          "prompt": "Pourquoi faut-il prévoir une protection lors de la coupure d’une bobine alimentée en continu ?",
+          "correction": {
+            "answer": "La bobine s’oppose à une variation brusque du courant et peut générer une forte surtension ; une diode de roue libre adaptée peut fournir un chemin au courant.",
+            "explanation": "La protection limite les contraintes sur l’interrupteur et l’électronique de commande. La diode doit être choisie et orientée selon le circuit."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Quelle est la relation courant-tension d’un condensateur idéal de capacité constante ?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "i=C du/dt",
+              "feedback": "Bonne réponse. Cette proposition correspond à la relation ou à la propriété étudiée."
+            },
+            {
+              "id": "b",
+              "text": "u=C di/dt",
+              "feedback": "Ce choix est incorrect. Reprends la définition et vérifie les unités ou la continuité des grandeurs."
+            },
+            {
+              "id": "c",
+              "text": "i=R u",
+              "feedback": "Ce choix est incorrect. Reprends la définition et vérifie les unités ou la continuité des grandeurs."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La charge q=Cu et i=dq/dt, donc i=C du/dt."
+        },
+        {
+          "id": "Q2",
+          "prompt": "Quelle grandeur est continue aux bornes d’un condensateur idéal lors d’une commutation sans impulsion ?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Le courant",
+              "feedback": "Ce choix est incorrect. Reprends la définition et vérifie les unités ou la continuité des grandeurs."
+            },
+            {
+              "id": "b",
+              "text": "La tension",
+              "feedback": "Bonne réponse. Cette proposition correspond à la relation ou à la propriété étudiée."
+            },
+            {
+              "id": "c",
+              "text": "La puissance",
+              "feedback": "Ce choix est incorrect. Reprends la définition et vérifie les unités ou la continuité des grandeurs."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Une variation instantanée de tension demanderait un courant impulsionnel."
+        },
+        {
+          "id": "Q3",
+          "prompt": "La constante de temps d’un circuit RC série vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "R/C",
+              "feedback": "Ce choix est incorrect. Reprends la définition et vérifie les unités ou la continuité des grandeurs."
+            },
+            {
+              "id": "b",
+              "text": "RC",
+              "feedback": "Bonne réponse. Cette proposition correspond à la relation ou à la propriété étudiée."
+            },
+            {
+              "id": "c",
+              "text": "C/R",
+              "feedback": "Ce choix est incorrect. Reprends la définition et vérifie les unités ou la continuité des grandeurs."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Le produit ohm×farad donne une durée en secondes."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Après une constante de temps, la charge d’un condensateur initialement déchargé atteint environ :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "36,8 % de E",
+              "feedback": "Ce choix est incorrect. Reprends la définition et vérifie les unités ou la continuité des grandeurs."
+            },
+            {
+              "id": "b",
+              "text": "50 % de E",
+              "feedback": "Ce choix est incorrect. Reprends la définition et vérifie les unités ou la continuité des grandeurs."
+            },
+            {
+              "id": "c",
+              "text": "63,2 % de E",
+              "feedback": "Bonne réponse. Cette proposition correspond à la relation ou à la propriété étudiée."
+            }
+          ],
+          "correctChoiceId": "c",
+          "explanation": "uC(τ)=E(1−e⁻¹)≈0,632E."
+        },
+        {
+          "id": "Q5",
+          "prompt": "Dans un circuit RL série, la constante de temps vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "L/R",
+              "feedback": "Bonne réponse. Cette proposition correspond à la relation ou à la propriété étudiée."
+            },
+            {
+              "id": "b",
+              "text": "R/L",
+              "feedback": "Ce choix est incorrect. Reprends la définition et vérifie les unités ou la continuité des grandeurs."
+            },
+            {
+              "id": "c",
+              "text": "RL",
+              "feedback": "Ce choix est incorrect. Reprends la définition et vérifie les unités ou la continuité des grandeurs."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "τ=L/R ; H/Ω donne des secondes."
+        },
+        {
+          "id": "Q6",
+          "prompt": "En régime permanent continu idéal, un condensateur se comporte comme :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Un court-circuit",
+              "feedback": "Ce choix est incorrect. Reprends la définition et vérifie les unités ou la continuité des grandeurs."
+            },
+            {
+              "id": "b",
+              "text": "Un circuit ouvert",
+              "feedback": "Bonne réponse. Cette proposition correspond à la relation ou à la propriété étudiée."
+            },
+            {
+              "id": "c",
+              "text": "Une résistance nulle",
+              "feedback": "Ce choix est incorrect. Reprends la définition et vérifie les unités ou la continuité des grandeurs."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Après le transitoire, le courant continu du condensateur est nul."
+        },
+        {
+          "id": "Q7",
+          "prompt": "La pulsation propre non amortie d’un circuit LC idéal est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "√(LC)",
+              "feedback": "Ce choix est incorrect. Reprends la définition et vérifie les unités ou la continuité des grandeurs."
+            },
+            {
+              "id": "b",
+              "text": "1/√(LC)",
+              "feedback": "Bonne réponse. Cette proposition correspond à la relation ou à la propriété étudiée."
+            },
+            {
+              "id": "c",
+              "text": "2π√(LC)",
+              "feedback": "Ce choix est incorrect. Reprends la définition et vérifie les unités ou la continuité des grandeurs."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "ω₀=1/√(LC), en rad/s."
+        },
+        {
+          "id": "Q8",
+          "prompt": "À l’ouverture d’un circuit inductif, une surtension peut apparaître parce que :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "La bobine tente de maintenir le courant",
+              "feedback": "Bonne réponse. Cette proposition correspond à la relation ou à la propriété étudiée."
+            },
+            {
+              "id": "b",
+              "text": "La résistance devient négative",
+              "feedback": "Ce choix est incorrect. Reprends la définition et vérifie les unités ou la continuité des grandeurs."
+            },
+            {
+              "id": "c",
+              "text": "La fréquence devient nulle",
+              "feedback": "Ce choix est incorrect. Reprends la définition et vérifie les unités ou la continuité des grandeurs."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La bobine s’oppose à la variation rapide de son courant et peut élever sa tension."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Relation courant-tension du condensateur ?",
+          "back": "i=C duC/dt pour C constant."
+        },
+        {
+          "id": "F2",
+          "front": "Quelle grandeur reste continue sur un condensateur idéal ?",
+          "back": "Sa tension uC."
+        },
+        {
+          "id": "F3",
+          "front": "Quelle grandeur reste continue dans une bobine idéale ?",
+          "back": "Son courant iL."
+        },
+        {
+          "id": "F4",
+          "front": "Constante de temps RC ?",
+          "back": "τ=RC."
+        },
+        {
+          "id": "F5",
+          "front": "Constante de temps RL série ?",
+          "back": "τ=L/R."
+        },
+        {
+          "id": "F6",
+          "front": "Que signifie environ 5τ pour un premier ordre ?",
+          "back": "Le régime est pratiquement établi, à environ 99,3 % de la variation totale."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Étude numérique d’une charge RC et d’un établissement RL",
+          "instructions": [
+            "Pour le RC : saisir E=12 V, R=10 kΩ et C=100 µF. Calculer τ.",
+            "Calculer uC et i aux instants 0, τ, 2τ, 3τ et 5τ.",
+            "Tracer les deux courbes et vérifier la valeur initiale et la valeur finale.",
+            "Pour le RL : saisir E=24 V, R=12 Ω et L=0,6 H. Calculer τ et I∞.",
+            "Calculer i aux mêmes multiples de τ et comparer les formes des réponses.",
+            "Rédiger une conclusion sur l’influence de R, C et L."
+          ],
+          "safety": [
+            "Activité de simulation/calcul sans branchement secteur.",
+            "Ne jamais ouvrir un circuit inductif réel sans dispositif de protection adapté.",
+            "Tout condensateur réel doit être déchargé et contrôlé selon une procédure sécurisée avant intervention."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Équations différentielles et régimes transitoires",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Un petit poste isolé du réseau doit alimenter une charge de 2,4 kWh/j. Le site reçoit 5 h solaires équivalentes par jour. On retient provisoirement un ratio de performance PR = 0,75. La charge fonctionne sous 230 V AC après conversion.",
+        "tasks": [
+          "Calculer la puissance crête PV minimale théorique.",
+          "Calculer l’énergie journalière à fournir par la batterie si l’autonomie demandée est de 1 jour, en négligeant provisoirement les pertes de stockage.",
+          "Citer les vérifications et protections indispensables avant validation du dimensionnement."
+        ],
+        "correction": [
+          {
+            "step": "1. Puissance PV",
+            "detail": "Ppv = E/(HSP × PR) = 2,4/(5 × 0,75) = 0,64 kWc. Il s’agit d’un pré-dimensionnement énergétique, pas d’un choix final de modules."
+          },
+          {
+            "step": "2. Énergie batterie",
+            "detail": "Énergie utile minimale = 2,4 kWh pour une journée. La capacité nominale doit être supérieure après prise en compte de la profondeur de décharge autorisée, du rendement, de la température et du vieillissement."
+          },
+          {
+            "step": "3. Validation",
+            "detail": "Vérifier Voc à la température minimale, Vmp, courant Isc, limites MPPT, sections, protections DC/AC, mise à la terre, ventilation/échauffement et notices. En climat chaud sahélien, appliquer les coefficients de température du fabricant."
+          }
+        ],
+        "finalAnswer": "Pré-dimensionnement PV : 0,64 kWc ; stockage utile : au moins 2,4 kWh avant marges et pertes. Les valeurs finales exigent le profil horaire, la tension batterie, la profondeur de décharge et les fiches fabricants."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "M01-L04",
+      "moduleId": "M01",
+      "title": "Électromagnétisme et lois fondamentales",
+      "level": "intermediate",
+      "estimatedMinutes": 100,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Décrire un champ magnétique et son unité.",
+        "Déterminer le sens du champ créé par un courant.",
+        "Calculer une force de Laplace.",
+        "Calculer le flux magnétique à travers une surface.",
+        "Appliquer les lois de Faraday et de Lenz.",
+        "Expliquer l’auto-induction et les premières relations du circuit magnétique.",
+        "Utiliser le rapport de transformation idéal."
+      ],
+      "prerequisites": [
+        "Grandeurs et unités électriques.",
+        "Trigonométrie élémentaire et vecteurs.",
+        "Loi d’Ohm et proportionnalité."
+      ],
+      "sections": [
+        {
+          "id": "magnetism",
+          "type": "course",
+          "title": "1. Champ magnétique et représentation",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un aimant, un conducteur parcouru par un courant et une bobine peuvent créer un champ magnétique. On représente le champ par le vecteur B, appelé induction magnétique. Dans le système international, B s'exprime en teslas (T). La direction du champ est celle indiquée par une petite aiguille aimantée ; son sens est celui du pôle nord de cette aiguille."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les lignes de champ sont des courbes orientées qui permettent de visualiser le champ. Elles sont plus rapprochées là où le champ est plus intense. À l'extérieur d'un aimant droit, elles sortent du pôle nord et entrent au pôle sud ; elles forment des lignes fermées lorsqu'on considère l'ensemble de l'espace."
+            },
+            {
+              "kind": "definition",
+              "text": "",
+              "term": "Induction magnétique B",
+              "explanation": "Grandeur vectorielle qui caractérise localement le champ magnétique ; unité : tesla (T)."
+            },
+            {
+              "kind": "professional_application",
+              "text": "Dans les machines électriques, le champ magnétique assure le couplage entre stator et rotor, et dans un transformateur il permet le transfert d'énergie entre enroulements.",
+              "title": "Application aux machines"
+            }
+          ]
+        },
+        {
+          "id": "current-field",
+          "type": "course",
+          "title": "2. Champ créé par un courant électrique",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un courant électrique crée un champ magnétique autour du conducteur. Pour un fil rectiligne long, le champ forme des cercles centrés sur le fil. Le sens se détermine avec la règle de la main droite : le pouce indique le sens conventionnel du courant et les doigts enroulés indiquent le sens du champ."
+            },
+            {
+              "kind": "formula",
+              "text": "B = μ₀ I /(2πr)",
+              "explanation": "Champ autour d'un conducteur rectiligne long dans le vide ou l'air, à distance r du fil ; μ₀ est la perméabilité du vide, I le courant."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dans une bobine longue (solénoïde) idéale, le champ intérieur est approximativement uniforme loin des extrémités. Il augmente avec le nombre de spires par unité de longueur et avec le courant. Un noyau ferromagnétique modifie fortement le champ, mais son comportement réel peut être non linéaire et présenter saturation et hystérésis."
+            },
+            {
+              "kind": "formula",
+              "text": "B ≈ μ₀ μr n I",
+              "explanation": "Modèle simplifié d'un solénoïde long, matériau linéaire, n=N/ℓ en spires par mètre."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Champ autour d’un fil",
+              "steps": [
+                "I=5 A et r=2 cm=0,02 m.",
+                "Dans l’air, μ₀≈4π×10⁻⁷ H/m.",
+                "B=μ₀I/(2πr)≈5,0×10⁻⁵ T, soit 50 µT."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "La formule du fil rectiligne long est une approximation : elle suppose une géométrie suffisamment longue et un milieu homogène. Elle ne décrit pas précisément les extrémités ni les conducteurs proches."
+            }
+          ]
+        },
+        {
+          "id": "force-laplace",
+          "type": "course",
+          "title": "3. Force de Laplace sur un conducteur",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un conducteur parcouru par un courant et placé dans un champ magnétique peut subir une force. Pour un segment rectiligne de longueur active ℓ dans un champ uniforme, la valeur de la force dépend du courant, de l'induction, de la longueur et de l'angle entre le conducteur et le champ."
+            },
+            {
+              "kind": "formula",
+              "text": "F = B I ℓ sin(α)",
+              "explanation": "B en T, I en A, ℓ en m et F en newtons (N). α est l'angle entre le sens du courant et le champ."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La force est maximale lorsque le conducteur est perpendiculaire au champ (α=90°) et nulle lorsqu'il est parallèle (α=0° ou 180°). Son sens se détermine avec une règle de la main gauche ou une convention vectorielle cohérente avec F=I ℓ⃗×B⃗."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Calcul de force",
+              "steps": [
+                "B=0,4 T, I=3 A, ℓ=0,20 m et α=90°.",
+                "F=0,4×3×0,20×1=0,24 N.",
+                "Si le conducteur est parallèle au champ, la force magnétique transversale est nulle dans ce modèle."
+              ]
+            },
+            {
+              "kind": "professional_application",
+              "text": "Le principe de la force de Laplace intervient dans le couple électromagnétique des moteurs, les haut-parleurs et certains appareils de mesure.",
+              "title": "Du champ au mouvement"
+            }
+          ]
+        },
+        {
+          "id": "flux",
+          "type": "course",
+          "title": "4. Flux magnétique",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le flux magnétique mesure la quantité de champ magnétique traversant une surface orientée. Pour un champ uniforme et une surface plane, il dépend de B, de l'aire S et de l'angle entre B et la normale à la surface. Il s'exprime en webers (Wb)."
+            },
+            {
+              "kind": "formula",
+              "text": "Φ = B S cos(θ)",
+              "explanation": "θ est l'angle entre le champ B et la normale à la surface, et non l'angle entre le champ et le plan de la surface."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le flux est maximal en valeur absolue lorsque le champ est perpendiculaire au plan de la surface (parallèle à la normale). Il est nul lorsque le champ est parallèle au plan de la surface."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Calcul de flux",
+              "steps": [
+                "B=0,2 T, S=50 cm²=0,005 m² et θ=0°.",
+                "Φ=0,2×0,005×cos0°=0,001 Wb.",
+                "Si θ=60°, le flux devient 0,0005 Wb."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Toujours préciser la convention d'orientation de la surface : inverser la normale change le signe du flux, même si sa valeur absolue reste la même."
+            }
+          ]
+        },
+        {
+          "id": "faraday",
+          "type": "course",
+          "title": "5. Induction électromagnétique : Faraday et Lenz",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une variation du flux magnétique à travers un circuit fermé peut induire une force électromotrice. La loi de Faraday relie la tension induite à la vitesse de variation du flux. Pour une bobine de N spires identiques, le flux total lié est NΦ."
+            },
+            {
+              "kind": "formula",
+              "text": "e = −N · dΦ/dt",
+              "explanation": "La tension induite est en volts. Le signe moins traduit la loi de Lenz."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La loi de Lenz indique que les effets du courant induit s'opposent à la variation du flux qui leur a donné naissance. Elle exprime une opposition à la cause de l'induction, et non nécessairement une opposition au champ initial lui-même. Le sens doit être déterminé en identifiant d'abord si le flux augmente ou diminue."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Tension induite moyenne",
+              "steps": [
+                "Une bobine de 200 spires voit son flux par spire passer de 0,8 mWb à 0,2 mWb en 0,1 s.",
+                "La variation est ΔΦ=−0,6×10⁻³ Wb.",
+                "La valeur absolue de la f.é.m. moyenne vaut N|ΔΦ|/Δt=200×0,0006/0,1=1,2 V.",
+                "Le signe dépend du sens de référence choisi pour la tension et le flux."
+              ]
+            },
+            {
+              "kind": "professional_application",
+              "text": "L'induction est le principe du transformateur, des alternateurs, des capteurs inductifs et de nombreux systèmes de freinage électromagnétique.",
+              "title": "Applications de l’induction"
+            }
+          ]
+        },
+        {
+          "id": "inductance",
+          "type": "course",
+          "title": "6. Auto-induction et inductance",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Lorsqu'un courant varie dans une bobine, le flux qu'il crée varie également. Cette variation induit une tension dans la bobine elle-même : c'est l'auto-induction. Pour une bobine linéaire d'inductance constante, le flux lié est proportionnel au courant."
+            },
+            {
+              "kind": "formula",
+              "text": "uL = L · di/dt",
+              "explanation": "Convention récepteur ; L en henrys, i en ampères et uL en volts."
+            },
+            {
+              "kind": "paragraph",
+              "text": "L'inductance traduit la capacité d'un circuit à lier un courant à un flux magnétique. Elle dépend de la géométrie, du nombre de spires et des propriétés magnétiques du circuit. Une inductance réelle peut varier avec le courant si le noyau approche de la saturation."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Tension aux bornes d’une bobine",
+              "steps": [
+                "L=0,25 H et le courant augmente de 0 à 2 A en 0,05 s, supposé linéaire.",
+                "di/dt=2/0,05=40 A/s.",
+                "uL=L di/dt=0,25×40=10 V selon la convention récepteur."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "La tension d'auto-induction s'oppose à la variation du courant. Elle ne signifie pas que la bobine fournit toujours une tension de signe fixe : le signe dépend du sens de variation et de la convention."
+            }
+          ]
+        },
+        {
+          "id": "magnetic-circuit",
+          "type": "course",
+          "title": "7. Circuit magnétique et transformateur : premières relations",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Dans un circuit magnétique simple, la force magnétomotrice est liée au nombre de spires N et au courant I. Elle établit un flux dans le circuit. Dans un modèle simplifié, la réluctance ℜ joue un rôle analogue à celui d'une résistance dans un circuit électrique."
+            },
+            {
+              "kind": "formula",
+              "text": "ℱ = N I ; Φ = ℱ/ℜ",
+              "explanation": "ℱ en ampères-tours, Φ en webers et ℜ en ampères-tours par weber."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour un transformateur idéal, le rapport des tensions est égal au rapport du nombre de spires. Les courants sont dans le rapport inverse si les puissances apparentes d'entrée et de sortie sont égales, en négligeant les pertes."
+            },
+            {
+              "kind": "formula",
+              "text": "U₁/U₂ = N₁/N₂ ; I₁/I₂ = N₂/N₁",
+              "explanation": "Relations idéales pour un transformateur parfait en régime sinusoïdal."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Rapport de transformation",
+              "steps": [
+                "N₁=1000 spires, N₂=200 spires et U₁=230 V.",
+                "U₂=U₁×N₂/N₁=230×0,2=46 V.",
+                "Le transformateur est abaisseur dans ce sens de fonctionnement."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Un transformateur classique fonctionne avec un flux variable. Une alimentation continue permanente ne crée pas le fonctionnement normal d'un transformateur et peut provoquer un courant excessif dans l'enroulement primaire."
+            }
+          ]
+        },
+        {
+          "id": "method-safety",
+          "type": "course",
+          "title": "8. Méthode, erreurs fréquentes et sécurité",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour résoudre un problème de magnétisme, commencer par représenter les directions : courant, champ, normale à la surface et force. Identifier ensuite la loi applicable : champ créé par un courant, force de Laplace, flux ou induction de Faraday. Convertir les unités avant le calcul."
+            },
+            {
+              "kind": "bullet",
+              "text": "Dans le flux, l'angle est mesuré entre B et la normale à la surface."
+            },
+            {
+              "kind": "bullet",
+              "text": "Dans la force de Laplace, l'angle est mesuré entre le conducteur orienté par le courant et le champ B."
+            },
+            {
+              "kind": "bullet",
+              "text": "Dans Faraday, le signe moins traduit la loi de Lenz ; ne pas le supprimer avant d'avoir défini les orientations."
+            },
+            {
+              "kind": "bullet",
+              "text": "Convertir cm² en m², mWb en Wb et mH en H."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les champs magnétiques puissants peuvent attirer violemment des objets ferromagnétiques et perturber certains dispositifs médicaux ou équipements sensibles. Les circuits électriques d'essai doivent être protégés et les bobines ne doivent pas être alimentées au-delà de leurs caractéristiques."
+            },
+            {
+              "kind": "professional_application",
+              "text": "Les lois étudiées permettent de comprendre les alternateurs, moteurs, transformateurs, électroaimants, relais, capteurs et systèmes de mesure.",
+              "title": "Compétence professionnelle"
+            },
+            {
+              "kind": "callout",
+              "text": "Toute expérience réelle doit être réalisée avec une alimentation adaptée, des protections et un encadrement compétent. Les activités de cette leçon sont d'abord des exercices de calcul et de simulation."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Électromagnétisme et lois fondamentales",
+              "text": "Écris les données, les unités et la relation avant de calculer. Conserve les valeurs exactes pendant les étapes intermédiaires, vérifie le domaine de validité et arrondis seulement à la fin. Contrôle le résultat par estimation ou opération inverse avant de l'utiliser dans un calcul électrique. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Électromagnétisme et lois fondamentales",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Électromagnétisme et lois fondamentales\"><title>Électromagnétisme et lois fondamentales</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Électromagnétisme et lois fondamentales</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Données</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Modèle / formule</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Calcul ordonné</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Contrôle unités</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Vérification</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Conclusion</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un fil rectiligne long est parcouru par I=10 A. Calculer B à r=5 cm dans l’air.",
+          "correction": {
+            "answer": "B=μ₀I/(2πr)=4π×10⁻⁷×10/(2π×0,05)=4×10⁻⁵ T, soit 40 µT.",
+            "explanation": "Convertir r=5 cm en 0,05 m et appliquer la formule du fil long."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un conducteur de 0,15 m porte 4 A dans un champ de 0,5 T, perpendiculairement au champ. Calculer F.",
+          "correction": {
+            "answer": "F=BIℓ=0,5×4×0,15=0,30 N.",
+            "explanation": "À 90°, sinα=1 ; la force est maximale."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un champ B=0,3 T traverse une surface de 0,02 m². La normale fait 60° avec B. Calculer le flux.",
+          "correction": {
+            "answer": "Φ=BS cos60°=0,3×0,02×0,5=0,003 Wb.",
+            "explanation": "L’angle donné est celui avec la normale, donc on utilise cos60°."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Une bobine de 500 spires subit une variation de flux par spire de 2 mWb en 0,05 s. Calculer la valeur absolue de la f.é.m. moyenne.",
+          "correction": {
+            "answer": "|e|=N|ΔΦ|/Δt=500×0,002/0,05=20 V.",
+            "explanation": "Convertir 2 mWb en 0,002 Wb."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Une bobine de 0,4 H voit son courant augmenter de 1 A à 3 A en 0,2 s. Calculer la valeur de uL selon la convention récepteur.",
+          "correction": {
+            "answer": "di/dt=(3−1)/0,2=10 A/s ; uL=0,4×10=4 V.",
+            "explanation": "La variation est positive, donc la tension calculée selon la convention récepteur est positive."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Un transformateur idéal a N1=1200 spires et N2=300 spires. Si U1=240 V, calculer U2.",
+          "correction": {
+            "answer": "U2=U1×N2/N1=240×300/1200=60 V.",
+            "explanation": "Le rapport secondaire/primaire est 1/4."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "written",
+          "difficulty": 3,
+          "prompt": "Énoncer la loi de Lenz avec tes propres mots.",
+          "correction": {
+            "answer": "Le courant induit prend un sens tel que le champ qu’il crée s’oppose à la variation du flux magnétique qui l’a provoqué.",
+            "explanation": "Il faut parler de l’opposition à la variation du flux, pas affirmer que le courant s’oppose toujours au champ initial."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "written",
+          "difficulty": 3,
+          "prompt": "Pourquoi un transformateur idéal ne fonctionne-t-il pas normalement avec une tension continue constante au primaire ?",
+          "correction": {
+            "answer": "Une tension continue constante ne crée pas de flux variable en régime établi ; l’induction secondaire cesse et le primaire peut être soumis à un courant excessif limité essentiellement par sa résistance et les phénomènes réels.",
+            "explanation": "Le fonctionnement normal repose sur un flux variable et une f.é.m. induite."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "L’unité SI de l’induction magnétique B est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Le weber",
+              "feedback": "Incorrect. Revois la loi concernée et la signification des grandeurs."
+            },
+            {
+              "id": "b",
+              "text": "Le tesla",
+              "feedback": "Exact. La définition ou la relation correspond à cette proposition."
+            },
+            {
+              "id": "c",
+              "text": "Le henry",
+              "feedback": "Incorrect. Revois la loi concernée et la signification des grandeurs."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "L’induction magnétique s’exprime en teslas (T)."
+        },
+        {
+          "id": "Q2",
+          "prompt": "Le champ magnétique autour d’un fil rectiligne long forme :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Des cercles centrés sur le fil",
+              "feedback": "Exact. La définition ou la relation correspond à cette proposition."
+            },
+            {
+              "id": "b",
+              "text": "Des droites parallèles au fil",
+              "feedback": "Incorrect. Revois la loi concernée et la signification des grandeurs."
+            },
+            {
+              "id": "c",
+              "text": "Des ellipses quelconques",
+              "feedback": "Incorrect. Revois la loi concernée et la signification des grandeurs."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les lignes de champ sont circulaires autour du conducteur."
+        },
+        {
+          "id": "Q3",
+          "prompt": "La force de Laplace est maximale lorsque le conducteur est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Parallèle au champ",
+              "feedback": "Incorrect. Revois la loi concernée et la signification des grandeurs."
+            },
+            {
+              "id": "b",
+              "text": "Perpendiculaire au champ",
+              "feedback": "Exact. La définition ou la relation correspond à cette proposition."
+            },
+            {
+              "id": "c",
+              "text": "Sans courant",
+              "feedback": "Incorrect. Revois la loi concernée et la signification des grandeurs."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "F=BIℓ sinα ; sin90°=1."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Dans Φ=BS cosθ, θ est l’angle entre :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "B et le plan de la surface",
+              "feedback": "Incorrect. Revois la loi concernée et la signification des grandeurs."
+            },
+            {
+              "id": "b",
+              "text": "B et la normale à la surface",
+              "feedback": "Exact. La définition ou la relation correspond à cette proposition."
+            },
+            {
+              "id": "c",
+              "text": "La force et le courant",
+              "feedback": "Incorrect. Revois la loi concernée et la signification des grandeurs."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "La formule utilise l’angle entre le champ et la normale."
+        },
+        {
+          "id": "Q5",
+          "prompt": "La loi de Faraday pour une bobine de N spires s’écrit :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "e=N dΦ/dt",
+              "feedback": "Incorrect. Revois la loi concernée et la signification des grandeurs."
+            },
+            {
+              "id": "b",
+              "text": "e=−N dΦ/dt",
+              "feedback": "Exact. La définition ou la relation correspond à cette proposition."
+            },
+            {
+              "id": "c",
+              "text": "e=−Φ/N",
+              "feedback": "Incorrect. Revois la loi concernée et la signification des grandeurs."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Le signe moins traduit la loi de Lenz."
+        },
+        {
+          "id": "Q6",
+          "prompt": "La loi de Lenz exprime que le phénomène induit s’oppose :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "À la variation du flux qui le produit",
+              "feedback": "Exact. La définition ou la relation correspond à cette proposition."
+            },
+            {
+              "id": "b",
+              "text": "Toujours au champ initial",
+              "feedback": "Incorrect. Revois la loi concernée et la signification des grandeurs."
+            },
+            {
+              "id": "c",
+              "text": "À la résistance du circuit",
+              "feedback": "Incorrect. Revois la loi concernée et la signification des grandeurs."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "L’opposition concerne la variation du flux magnétique."
+        },
+        {
+          "id": "Q7",
+          "prompt": "L’auto-induction d’une bobine est décrite par :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "u=L di/dt",
+              "feedback": "Exact. La définition ou la relation correspond à cette proposition."
+            },
+            {
+              "id": "b",
+              "text": "u=L i",
+              "feedback": "Incorrect. Revois la loi concernée et la signification des grandeurs."
+            },
+            {
+              "id": "c",
+              "text": "i=L du/dt",
+              "feedback": "Incorrect. Revois la loi concernée et la signification des grandeurs."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Pour une bobine idéale en convention récepteur, u=L di/dt."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Pour un transformateur idéal, le rapport U1/U2 vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "N2/N1",
+              "feedback": "Incorrect. Revois la loi concernée et la signification des grandeurs."
+            },
+            {
+              "id": "b",
+              "text": "N1/N2",
+              "feedback": "Exact. La définition ou la relation correspond à cette proposition."
+            },
+            {
+              "id": "c",
+              "text": "I1/I2",
+              "feedback": "Incorrect. Revois la loi concernée et la signification des grandeurs."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Les tensions sont proportionnelles aux nombres de spires."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Quelle est l’unité de B ?",
+          "back": "Le tesla (T)."
+        },
+        {
+          "id": "F2",
+          "front": "Quelle est la formule de la force de Laplace ?",
+          "back": "F=BIℓ sinα pour un segment rectiligne dans un champ uniforme."
+        },
+        {
+          "id": "F3",
+          "front": "Quelle est la formule du flux magnétique uniforme ?",
+          "back": "Φ=BS cosθ, θ étant l’angle entre B et la normale à la surface."
+        },
+        {
+          "id": "F4",
+          "front": "Que signifie le signe moins de Faraday ?",
+          "back": "La loi de Lenz : l’effet induit s’oppose à la variation du flux qui le produit."
+        },
+        {
+          "id": "F5",
+          "front": "Quelle relation décrit l’auto-induction ?",
+          "back": "uL=L di/dt selon la convention récepteur."
+        },
+        {
+          "id": "F6",
+          "front": "Quel est le rapport des tensions d’un transformateur idéal ?",
+          "back": "U1/U2=N1/N2."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Étude guidée d’un électroaimant et d’un transformateur idéal",
+          "instructions": [
+            "Calculer le champ autour d’un fil pour plusieurs distances en gardant le courant constant.",
+            "Comparer la force de Laplace pour α=0°, 30°, 60° et 90°.",
+            "Calculer le flux pour une surface de 20 cm² sous plusieurs orientations.",
+            "Calculer la f.é.m. moyenne d’une bobine de 100 spires lorsque le flux varie de 4 mWb à 1 mWb en 0,2 s.",
+            "Étudier un transformateur idéal de rapports de spires 5:1 puis 1:3.",
+            "Rédiger les limites des modèles idéaux utilisés."
+          ],
+          "safety": [
+            "Activité réalisable sur papier ou simulateur, sans branchement au secteur.",
+            "Ne pas construire d’électroaimant alimenté sans limitation de courant et surveillance thermique.",
+            "Ne jamais raccorder directement un transformateur à une source sans connaître ses caractéristiques nominales et les protections nécessaires."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Électromagnétisme et lois fondamentales",
+        "difficulty": 3,
+        "durationMinutes": 30,
+        "scenario": "Une petite installation industrielle du Niger doit être étudiée dans le cadre de la compétence « Électromagnétisme et lois fondamentales ». Le réseau de référence est 230/400 V, 50 Hz. Les données détaillées doivent être confirmées sur le dossier technique et les plaques signalétiques ; les montants éventuels sont exprimés en FCFA.",
+        "tasks": [
+          "Extraire les données utiles, les inconnues et les hypothèses avant de choisir une méthode.",
+          "Présenter un calcul ou une justification technique cohérente avec le sujet, en indiquant les unités et limites du modèle.",
+          "Proposer deux contrôles de cohérence et une mesure de sécurité ou de validation avant toute application réelle."
+        ],
+        "correction": [
+          {
+            "step": "1. Analyse",
+            "detail": "Classer les données, les unités, les conditions d’exploitation et les informations manquantes liées à « Électromagnétisme et lois fondamentales ». Ne pas inventer une valeur absente du dossier."
+          },
+          {
+            "step": "2. Résolution",
+            "detail": "Écrire la relation applicable, isoler l’inconnue, remplacer par les données disponibles, effectuer le calcul avec unités et conserver les chiffres intermédiaires avant arrondi."
+          },
+          {
+            "step": "3. Validation",
+            "detail": "Contrôler ordre de grandeur, cohérence dimensionnelle et compatibilité avec les plaques/notices. Faire confirmer les hypothèses, protections, conditions thermiques et procédure de sécurité par une personne habilitée."
+          }
+        ],
+        "finalAnswer": "Une copie complète explicite données, hypothèses, modèle, calcul, unités, interprétation et vérifications. Aucune mise en œuvre réelle ne doit être engagée sur la seule base d’un exercice pédagogique."
+      }
+    }
+  ]
+}

@@ -1,0 +1,2149 @@
+{
+  "catalog": {
+    "schemaVersion": 1,
+    "id": "M04",
+    "title": "Automatismes industriels et schémas électriques",
+    "description": "Logique, GRAFCET, API et appareillage de commande/démarrage moteur ; titres de chapitres repris de la structure v4 et contenus approfondis.",
+    "level": "intermediate",
+    "lessons": [
+      {
+        "id": "M04-L01",
+        "title": "Logique combinatoire et séquentielle",
+        "estimatedMinutes": 115,
+        "status": "developed"
+      },
+      {
+        "id": "M04-L02",
+        "title": "Le GRAFCET niveau 1 et niveau 2",
+        "estimatedMinutes": 110,
+        "status": "developed"
+      },
+      {
+        "id": "M04-L03",
+        "title": "Automates programmables industriels (API)",
+        "estimatedMinutes": 120,
+        "status": "developed"
+      },
+      {
+        "id": "M04-L04",
+        "title": "Appareillage et démarrage des moteurs",
+        "estimatedMinutes": 120,
+        "status": "developed"
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "schemaVersion": 1,
+      "id": "M04-L01",
+      "moduleId": "M04",
+      "title": "Logique combinatoire et séquentielle",
+      "level": "intermediate",
+      "estimatedMinutes": 115,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Distinguer logique combinatoire et séquentielle.",
+        "Construire une table de vérité et une expression booléenne.",
+        "Appliquer les opérateurs et lois de Boole.",
+        "Simplifier une fonction avec Karnaugh.",
+        "Décrire les bascules RS, D, JK et T.",
+        "Lire un chronogramme et expliquer la mémorisation."
+      ],
+      "prerequisites": [
+        "Numération binaire et variables logiques.",
+        "Notions de tension et de signaux TOR."
+      ],
+      "sections": [
+        {
+          "id": "1.-systèmes-combinatoires-et-séquentiels",
+          "type": "course",
+          "title": "1. Systèmes combinatoires et séquentiels",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un système logique reçoit des informations (entrées) et produit des ordres (sorties). En logique combinatoire, les sorties dépendent uniquement des valeurs présentes des entrées. En logique séquentielle, le comportement dépend aussi d’un état mémorisé : l’histoire du système intervient."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Exemple combinatoire : une lampe s’allume si deux conditions de sécurité sont simultanément vraies. Exemple séquentiel : un moteur démarre sur impulsion Marche et reste en marche après relâchement du bouton, jusqu’à l’ordre Arrêt."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Une variable logique prend deux états conventionnels, 0 et 1. Le sens physique dépend du câblage et de la convention : un contact normalement fermé peut représenter une information active à 0 dans un schéma donné."
+            },
+            {
+              "kind": "callout",
+              "text": "Toujours préciser la convention logique et l’état de repos des capteurs avant de construire une table de vérité."
+            }
+          ]
+        },
+        {
+          "id": "2.-opérateurs-logiques-fondamentaux",
+          "type": "course",
+          "title": "2. Opérateurs logiques fondamentaux",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "L’opérateur ET (AND) vaut 1 seulement si toutes ses entrées valent 1. L’opérateur OU (OR) vaut 1 si au moins une entrée vaut 1. L’opérateur NON (NOT) inverse l’état logique. Le OU exclusif (XOR) vaut 1 lorsque les deux entrées sont différentes."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour deux variables A et B, la table de vérité recense les quatre combinaisons possibles 00, 01, 10 et 11. Avec n entrées binaires, elle comporte 2^n lignes ; il faut donc organiser les colonnes et vérifier chaque combinaison."
+            },
+            {
+              "kind": "formula",
+              "text": "S=A·B (ET) ; S=A+B (OU) ; S=Ā (NON) ; S=A⊕B (XOR)",
+              "explanation": "Le point représente ET, le signe + représente OU logique et la barre représente la négation. Ces symboles ne sont pas des opérations arithmétiques ordinaires."
+            }
+          ]
+        },
+        {
+          "id": "3.-lois-de-l’algèbre-de-boole",
+          "type": "course",
+          "title": "3. Lois de l’algèbre de Boole",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "L’algèbre de Boole permet de simplifier les expressions logiques sans changer leur comportement. Les identités utiles comprennent l’élément neutre, l’élément absorbant, l’idempotence, la complémentarité, la commutativité, l’associativité et la distributivité."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les lois de De Morgan transforment la négation d’une expression : la négation d’un ET devient un OU de négations, et la négation d’un OU devient un ET de négations. Elles sont particulièrement utiles pour convertir une logique vers des portes NAND ou NOR."
+            },
+            {
+              "kind": "formula",
+              "text": "¬(A·B)=¬A+¬B ; ¬(A+B)=¬A·¬B",
+              "explanation": "Lois de De Morgan. Les parenthèses sont essentielles : la négation porte sur toute l’expression."
+            }
+          ]
+        },
+        {
+          "id": "4.-table-de-vérité-et-expression-logique",
+          "type": "course",
+          "title": "4. Table de vérité et expression logique",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour établir une fonction, identifier d’abord les entrées, puis énumérer toutes leurs combinaisons. Déterminer ensuite la sortie attendue à partir du cahier des charges. Les lignes pour lesquelles S=1 peuvent être traduites en somme de produits : chaque produit contient les variables directes ou complémentées correspondant à la ligne."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Il faut distinguer le cahier des charges, la table de vérité et l’expression simplifiée. Une erreur fréquente consiste à oublier une combinaison ou à confondre « au moins une condition » (OU) et « toutes les conditions » (ET)."
+            }
+          ]
+        },
+        {
+          "id": "5.-simplification-par-tableau-de-karnaugh",
+          "type": "course",
+          "title": "5. Simplification par tableau de Karnaugh",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le tableau de Karnaugh représente les sorties d’une fonction en plaçant les combinaisons dans un ordre Gray : deux cases voisines ne diffèrent que par une variable. On regroupe les 1 adjacents par blocs de 1, 2, 4, 8… cases, en choisissant des groupes aussi grands que possible sans inclure de 0."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les bords opposés du tableau sont adjacents. Les regroupements peuvent se chevaucher si cela simplifie l’expression. Une case isolée reste un groupe de 1. Les variables qui changent à l’intérieur d’un groupe disparaissent du terme correspondant."
+            },
+            {
+              "kind": "example",
+              "title": "Simplifier S(A,B)=Σm(1,3)",
+              "text": "",
+              "steps": [
+                "Les mintermes 1 et 3 correspondent à 01 et 11.",
+                "Dans les deux cases, B=1 tandis que A change.",
+                "La fonction simplifiée est S=B."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Un groupe de 2^k cases élimine k variables. Les groupes doivent respecter l’adjacence Gray, pas l’adjacence diagonale."
+            }
+          ]
+        },
+        {
+          "id": "6.-logique-séquentielle-et-bascules",
+          "type": "course",
+          "title": "6. Logique séquentielle et bascules",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une bascule est un circuit bistable qui mémorise un bit. La bascule RS possède des entrées Set et Reset ; selon la technologie, une combinaison peut être interdite. La bascule D mémorise la valeur de D au front actif de l’horloge. La bascule JK améliore le comportement RS et peut basculer lorsque J=K=1. La bascule T change d’état lorsque T=1 au front actif."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Une bascule synchrone ne change d’état qu’au moment défini par l’horloge. Les entrées asynchrones de mise à 1 ou de remise à zéro peuvent agir indépendamment de l’horloge et doivent être utilisées conformément à la fiche technique."
+            },
+            {
+              "kind": "formula",
+              "text": "Bascule D : Q⁺=D au front actif de l’horloge",
+              "explanation": "Q⁺ désigne l’état futur après le front actif. Entre deux fronts, Q conserve son état si aucune entrée asynchrone ne le modifie."
+            }
+          ]
+        },
+        {
+          "id": "7.-chronogrammes,-mémorisation-et-anti-rebond",
+          "type": "course",
+          "title": "7. Chronogrammes, mémorisation et anti-rebond",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un chronogramme montre l’évolution temporelle des entrées, de l’horloge et des sorties. Il permet de vérifier les instants de prise en compte d’une donnée et le respect des temps de setup et hold imposés par le composant."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Un bouton mécanique peut produire plusieurs transitions rapides lors d’un seul appui : c’est le rebond. Un filtrage matériel RC avec entrée à seuil adapté, ou un anti-rebond logiciel temporisé, évite de compter plusieurs appuis. Le filtrage doit être conçu sans compromettre la sécurité."
+            }
+          ]
+        },
+        {
+          "id": "8.-méthode-de-conception-et-vérification",
+          "type": "course",
+          "title": "8. Méthode de conception et vérification",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une conception rigoureuse part du cahier des charges : nommer les entrées et sorties, définir les états actifs, établir la table de vérité, écrire puis simplifier l’expression, choisir les composants et vérifier le résultat sur toutes les combinaisons."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour une fonction séquentielle, ajouter le graphe d’états ou la table de transition, définir l’état initial, les conditions de changement et le comportement en cas de perte d’alimentation. Vérifier les états interdits et prévoir une stratégie de retour à un état sûr."
+            },
+            {
+              "kind": "professional_application",
+              "title": "Application professionnelle",
+              "text": "La logique combinatoire intervient dans les interverrouillages et conditions d’autorisation. La logique séquentielle intervient dans les cycles de machines, les mémoires Marche/Arrêt et les séquences de commande."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Logique combinatoire et séquentielle",
+              "text": "Sépare clairement chaîne d'information et chaîne d'énergie. Dans un GRAFCET, distingue étapes, transitions, réceptivités et actions ; dans un API, vérifie les états sûrs au démarrage et en défaut. Ne neutralise jamais un arrêt d'urgence ou un interverrouillage pour faciliter un essai. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Logique combinatoire et séquentielle",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Logique combinatoire et séquentielle\"><title>Logique combinatoire et séquentielle</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Logique combinatoire et séquentielle</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Capteurs</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Entrées API</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Traitement /</tspan><tspan x=\"410.0\" dy=\"20\">GRAFCET</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Sorties API</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Préactionneurs</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Actionneurs</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Calculer S=A·B pour A=1 et B=0.",
+          "correction": {
+            "answer": "S=0.",
+            "explanation": "ET ne vaut 1 que si toutes les entrées valent 1."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Calculer S=A+B pour A=0 et B=1.",
+          "correction": {
+            "answer": "S=1.",
+            "explanation": "OU vaut 1 dès qu’au moins une entrée vaut 1."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Donner le nombre de lignes d’une table de vérité à quatre entrées binaires.",
+          "correction": {
+            "answer": "2⁴=16 lignes.",
+            "explanation": "Chaque entrée peut prendre deux valeurs indépendantes."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Simplifier S= A·B + A·¬B.",
+          "correction": {
+            "answer": "S=A.",
+            "explanation": "Mettre A en facteur : A(B+¬B)=A·1=A."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Appliquer De Morgan à ¬(A+B).",
+          "correction": {
+            "answer": "¬A·¬B.",
+            "explanation": "La négation d’un OU devient le ET des négations."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un tableau de Karnaugh regroupe les mintermes 0, 2, 4 et 6 pour A,B,C. Identifier la variable conservée.",
+          "correction": {
+            "answer": "S=¬C.",
+            "explanation": "Les indices binaires 000,010,100,110 ont C=0 ; A et B changent."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une bascule D reçoit D=1 juste avant un front actif d’horloge. Quelle valeur prend Q après ce front ?",
+          "correction": {
+            "answer": "Q⁺=1.",
+            "explanation": "La bascule D mémorise la valeur de D au front actif, sous réserve du respect des temps de setup et hold."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Expliquer pourquoi une logique séquentielle est nécessaire pour une commande Marche/Arrêt avec auto-maintien.",
+          "correction": {
+            "answer": "Parce que la sortie doit rester active après relâchement du bouton Marche ; il faut mémoriser l’état jusqu’à l’ordre Arrêt.",
+            "explanation": "La sortie dépend de l’état précédent, pas uniquement des entrées instantanées."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "A ET 1 vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "A",
+              "feedback": "Bonne réponse. 1 est l’élément neutre de ET."
+            },
+            {
+              "id": "b",
+              "text": "0",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "¬A",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "1 est l’élément neutre de ET."
+        },
+        {
+          "id": "Q2",
+          "prompt": "A OU 0 vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "0",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "b",
+              "text": "A",
+              "feedback": "Bonne réponse. 0 est l’élément neutre de OU."
+            },
+            {
+              "id": "c",
+              "text": "1",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "0 est l’élément neutre de OU."
+        },
+        {
+          "id": "Q3",
+          "prompt": "Le XOR de deux variables vaut 1 lorsque :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Les deux sont identiques",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "b",
+              "text": "Les deux sont différentes",
+              "feedback": "Bonne réponse. XOR détecte la différence entre les deux entrées."
+            },
+            {
+              "id": "c",
+              "text": "Les deux valent 0 uniquement",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "XOR détecte la différence entre les deux entrées."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Une table de vérité à trois entrées contient :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "6 lignes",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "b",
+              "text": "8 lignes",
+              "feedback": "Bonne réponse. Le nombre de combinaisons est 2³=8."
+            },
+            {
+              "id": "c",
+              "text": "9 lignes",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Le nombre de combinaisons est 2³=8."
+        },
+        {
+          "id": "Q5",
+          "prompt": "Un groupe de Karnaugh valide contient un nombre de cases égal à :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une puissance de 2",
+              "feedback": "Bonne réponse. Les groupes sont de 1, 2, 4, 8… cases."
+            },
+            {
+              "id": "b",
+              "text": "Un nombre premier uniquement",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "N’importe quel nombre",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les groupes sont de 1, 2, 4, 8… cases."
+        },
+        {
+          "id": "Q6",
+          "prompt": "La bascule D mémorise généralement D :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "En permanence",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "b",
+              "text": "Au front actif de l’horloge",
+              "feedback": "Bonne réponse. Une bascule D synchrone prend l’échantillon au front actif."
+            },
+            {
+              "id": "c",
+              "text": "Uniquement quand l’alimentation est coupée",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Une bascule D synchrone prend l’échantillon au front actif."
+        },
+        {
+          "id": "Q7",
+          "prompt": "La logique séquentielle se distingue par :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une mémoire d’état",
+              "feedback": "Bonne réponse. L’état mémorisé influence le comportement futur."
+            },
+            {
+              "id": "b",
+              "text": "L’absence de sortie",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "L’utilisation obligatoire d’un transformateur",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "L’état mémorisé influence le comportement futur."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Les rebonds d’un bouton peuvent provoquer :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Des impulsions multiples non désirées",
+              "feedback": "Bonne réponse. Le contact mécanique peut s’ouvrir et se fermer plusieurs fois lors d’un seul appui."
+            },
+            {
+              "id": "b",
+              "text": "Une tension triphasée",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Une suppression de l’horloge",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le contact mécanique peut s’ouvrir et se fermer plusieurs fois lors d’un seul appui."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Que caractérise la logique combinatoire ?",
+          "back": "Les sorties dépendent uniquement des entrées présentes."
+        },
+        {
+          "id": "F2",
+          "front": "Combien de lignes pour n entrées binaires ?",
+          "back": "2ⁿ combinaisons."
+        },
+        {
+          "id": "F3",
+          "front": "Quand ET vaut-il 1 ?",
+          "back": "Lorsque toutes ses entrées valent 1."
+        },
+        {
+          "id": "F4",
+          "front": "Quand XOR vaut-il 1 ?",
+          "back": "Lorsque les deux entrées sont différentes."
+        },
+        {
+          "id": "F5",
+          "front": "Quelle règle pour les groupes de Karnaugh ?",
+          "back": "Regrouper 1, 2, 4, 8… cases adjacentes selon l’ordre Gray."
+        },
+        {
+          "id": "F6",
+          "front": "Que mémorise une bascule D ?",
+          "back": "La valeur de D au front actif de l’horloge."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Concevoir une commande logique et une mémoire Marche/Arrêt",
+          "instructions": [
+            "Établir la table de vérité d’une alarme qui s’active si la porte est ouverte ET si le système est armé.",
+            "Écrire l’expression booléenne de l’alarme et vérifier les quatre combinaisons.",
+            "Simplifier une fonction à trois variables donnée par les mintermes Σm(1,3,5,7) à l’aide d’un Karnaugh.",
+            "Tracer un chronogramme d’une bascule D pour une suite de valeurs D échantillonnées sur les fronts montants.",
+            "Décrire une commande Marche/Arrêt avec auto-maintien et priorité à l’arrêt.",
+            "Lister les tests à effectuer : état initial, perte d’alimentation, bouton bloqué et rebond."
+          ],
+          "safety": [
+            "Activité sur simulateur logique ou maquette didactique basse tension uniquement.",
+            "Ne jamais utiliser une sortie logique comme commande directe d’un moteur ou d’un circuit de puissance ; prévoir une interface adaptée.",
+            "Les arrêts d’urgence et fonctions de sécurité doivent être conçus selon les règles applicables et ne doivent pas dépendre d’une simple fonction logicielle non certifiée."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Logique combinatoire et séquentielle",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Une petite installation automatise le remplissage d’une cuve. Un capteur bas autorise le cycle, un capteur haut arrête le remplissage, un arrêt d’urgence impose l’état sûr et une électrovanne commande l’arrivée d’eau.",
+        "tasks": [
+          "Décrire la séquence fonctionnelle en étapes et transitions.",
+          "Proposer les entrées/sorties de l’API.",
+          "Expliquer le comportement attendu en cas d’arrêt d’urgence ou de perte d’alimentation."
+        ],
+        "correction": [
+          {
+            "step": "1. Séquence",
+            "detail": "Étape initiale : attente cuve basse. Transition niveau bas détecté et conditions sûres valides : ouverture électrovanne. Étape remplissage. Transition niveau haut détecté : fermeture électrovanne et retour à l’attente."
+          },
+          {
+            "step": "2. E/S",
+            "detail": "Entrées : capteur bas, capteur haut, retour arrêt d’urgence/chaîne de sécurité (selon architecture). Sortie de commande : électrovanne. Les organes de sécurité ne doivent pas dépendre uniquement d’un programme standard si l’analyse de risque impose une fonction de sécurité dédiée."
+          },
+          {
+            "step": "3. Défaut",
+            "detail": "En arrêt d’urgence ou perte d’énergie, la sortie doit retomber et l’électrovanne prendre l’état sûr défini par l’analyse de risque. Le redémarrage ne doit pas être automatique sans réarmement et conditions vérifiées."
+          }
+        ],
+        "finalAnswer": "Cycle : attente niveau bas → remplissage → niveau haut → arrêt. L’arrêt d’urgence et la perte d’énergie conduisent à l’état sûr défini ; architecture et catégorie de sécurité à valider par analyse de risque."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "M04-L02",
+      "moduleId": "M04",
+      "title": "Le GRAFCET niveau 1 et niveau 2",
+      "level": "intermediate",
+      "estimatedMinutes": 110,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Lire les symboles et règles d’évolution du GRAFCET.",
+        "Construire un GRAFCET à partir d’un cahier des charges.",
+        "Écrire des réceptivités et actions sans ambiguïté.",
+        "Distinguer divergence/convergence ET et OU.",
+        "Intégrer temporisations, compteurs et modes de marche.",
+        "Prévoir les défauts et valider un cycle."
+      ],
+      "prerequisites": [
+        "Logique combinatoire et séquentielle.",
+        "Capteurs TOR, actionneurs et variables logiques."
+      ],
+      "sections": [
+        {
+          "id": "1.-rôle-du-grafcet",
+          "type": "course",
+          "title": "1. Rôle du GRAFCET",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le GRAFCET est un langage graphique de description du comportement séquentiel d’un automatisme. Il représente les étapes, les transitions, les réceptivités et les actions associées. Il décrit ce que le système doit faire, indépendamment du choix final de l’API ou du câblage."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Une étape correspond à une situation stable ou à une phase du cycle. Une transition représente une condition de passage entre étapes. Une réceptivité est une expression logique évaluée pour autoriser le franchissement."
+            }
+          ]
+        },
+        {
+          "id": "2.-symboles-et-règles-de-base",
+          "type": "course",
+          "title": "2. Symboles et règles de base",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une étape est représentée par un carré contenant son numéro. L’étape initiale est marquée par un double carré. Une transition est représentée par un trait perpendiculaire à la liaison entre étapes, accompagné de sa réceptivité. Les actions sont reliées à l’étape qu’elles commandent."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Une transition est franchissable si toutes les étapes immédiatement précédentes sont actives et si sa réceptivité est vraie. Son franchissement désactive les étapes précédentes et active les étapes suivantes, selon les règles du GRAFCET."
+            }
+          ]
+        },
+        {
+          "id": "3.-réceptivités-et-conditions",
+          "type": "course",
+          "title": "3. Réceptivités et conditions",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une réceptivité peut être un capteur TOR, une comparaison analogique, une temporisation, un compteur ou une combinaison booléenne. Elle doit être écrite sans ambiguïté et correspondre à une information réellement disponible."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Une condition de sécurité ne doit pas être confondue avec une simple condition de cycle. Les fonctions de sécurité nécessitent une architecture adaptée, des composants appropriés et une analyse de risque."
+            }
+          ]
+        },
+        {
+          "id": "4.-actions-associées-aux-étapes",
+          "type": "course",
+          "title": "4. Actions associées aux étapes",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une action est exécutée lorsque l’étape associée est active, selon son type. Une action continue reste présente tant que l’étape est active. Une action conditionnelle dépend d’une condition supplémentaire. Les actions mémorisées et impulsionnelles obéissent à des règles spécifiques qu’il faut identifier dans la notation retenue."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les sorties physiques peuvent nécessiter des préactionneurs : relais, contacteurs, distributeurs pneumatiques ou variateurs. Le GRAFCET décrit la commande fonctionnelle, pas le dimensionnement de puissance."
+            }
+          ]
+        },
+        {
+          "id": "5.-séquences-simultanées-et-divergences-en-et",
+          "type": "course",
+          "title": "5. Séquences simultanées et divergences en ET",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une divergence en ET active plusieurs branches simultanément lorsque la transition commune est franchie. Les branches évoluent en parallèle. Une convergence en ET attend que les étapes de toutes les branches concernées soient actives avant de poursuivre."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Il faut vérifier que chaque branche possède un chemin cohérent vers la convergence. Une branche bloquée peut immobiliser le cycle complet ; les conditions de défaut et de reprise doivent être prévues."
+            }
+          ]
+        },
+        {
+          "id": "6.-aiguillages-et-divergences-en-ou",
+          "type": "course",
+          "title": "6. Aiguillages et divergences en OU",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une divergence en OU permet de choisir une seule branche parmi plusieurs en fonction des réceptivités. Les conditions de choix doivent être mutuellement exclusives ou une priorité explicite doit être définie si plusieurs peuvent être vraies simultanément."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Une convergence en OU rassemble plusieurs chemins alternatifs. Elle ne doit pas être confondue avec une synchronisation en ET. Les branches alternatives ne sont pas nécessairement exécutées ensemble."
+            }
+          ]
+        },
+        {
+          "id": "7.-temporisations,-compteurs-et-modes",
+          "type": "course",
+          "title": "7. Temporisations, compteurs et modes",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une temporisation peut être associée à une étape ou intégrée à une réceptivité. Il faut préciser son déclenchement, sa remise à zéro et son unité. Un compteur permet de répéter ou de limiter une séquence ; préciser l’événement de comptage et la condition de fin."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Un automatisme industriel possède souvent des modes manuel, automatique, réglage et défaut. Le changement de mode doit être défini, notamment le comportement des sorties et les conditions de redémarrage après arrêt ou perte d’énergie."
+            }
+          ]
+        },
+        {
+          "id": "8.-méthode-de-conception-et-validation",
+          "type": "course",
+          "title": "8. Méthode de conception et validation",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Partir du cahier des charges et décrire le cycle en phrases courtes. Identifier les états, les événements, les actions, les capteurs et les défauts. Construire ensuite le GRAFCET, vérifier les règles de franchissement, les divergences/convergences et les conditions de retour à l’état initial."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La validation se fait par simulation et tests de scénarios : fonctionnement normal, capteur absent, arrêt d’urgence, perte d’alimentation, temporisation dépassée et reprise. Chaque transition doit être testée dans les conditions prévues."
+            },
+            {
+              "kind": "professional_application",
+              "title": "Application professionnelle",
+              "text": "Le GRAFCET est utilisé pour formaliser les cycles de convoyeurs, postes de perçage, remplissage, tri et manutention avant programmation de l’automate."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Le GRAFCET niveau 1 et niveau 2",
+              "text": "Sépare clairement chaîne d'information et chaîne d'énergie. Dans un GRAFCET, distingue étapes, transitions, réceptivités et actions ; dans un API, vérifie les états sûrs au démarrage et en défaut. Ne neutralise jamais un arrêt d'urgence ou un interverrouillage pour faciliter un essai. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Le GRAFCET niveau 1 et niveau 2",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Le GRAFCET niveau 1 et niveau 2\"><title>Le GRAFCET niveau 1 et niveau 2</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Le GRAFCET niveau 1 et niveau 2</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Capteurs</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Entrées API</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Traitement /</tspan><tspan x=\"410.0\" dy=\"20\">GRAFCET</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Sorties API</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Préactionneurs</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Actionneurs</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une transition a une étape précédente active mais sa réceptivité vaut 0. Peut-elle être franchie ?",
+          "correction": {
+            "answer": "Non.",
+            "explanation": "La validation des étapes précédentes et la réceptivité vraie sont nécessaires."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une transition possède deux étapes précédentes dans une convergence ET. Une seule est active. La transition est-elle validée ?",
+          "correction": {
+            "answer": "Non, les deux étapes précédentes doivent être actives.",
+            "explanation": "La convergence ET impose la synchronisation des branches."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Deux réceptivités d’un aiguillage OU peuvent être vraies simultanément. Quel risque apparaît ?",
+          "correction": {
+            "answer": "Le choix de branche devient ambigu si aucune priorité ou exclusivité n’est définie.",
+            "explanation": "Une divergence OU doit conduire à un choix non ambigu."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une temporisation T1 est lancée à l’activation d’une étape et vaut 4 s. Quand la réceptivité T1 est-elle vraie ?",
+          "correction": {
+            "answer": "Après écoulement des 4 s selon la règle de temporisation définie.",
+            "explanation": "Le déclenchement et la remise à zéro doivent être précisés."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Expliquer la différence entre une divergence ET et une divergence OU.",
+          "correction": {
+            "answer": "ET active plusieurs branches simultanément ; OU sélectionne une branche alternative.",
+            "explanation": "ET exprime le parallélisme, OU exprime le choix."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pourquoi prévoir une étape initiale ?",
+          "correction": {
+            "answer": "Pour définir clairement l’état du système au démarrage ou à l’initialisation.",
+            "explanation": "Le système doit avoir un état de départ défini."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un capteur de fin de course ne devient jamais vrai. Citer deux dispositions de conception.",
+          "correction": {
+            "answer": "Prévoir une temporisation de surveillance et une procédure de défaut/arrêt sûr ; vérifier aussi le capteur et son câblage.",
+            "explanation": "Un défaut de capteur ne doit pas laisser le cycle bloqué sans diagnostic."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "conceptual",
+          "difficulty": 3,
+          "prompt": "Pourquoi un GRAFCET ne suffit-il pas à dimensionner un moteur ?",
+          "correction": {
+            "answer": "Il décrit la séquence fonctionnelle, pas les puissances, courants, protections ni le choix du préactionneur.",
+            "explanation": "La commande fonctionnelle et l’étude électrique de puissance sont complémentaires."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Une étape GRAFCET représente :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une situation du système",
+              "feedback": "Bonne réponse. Une étape caractérise une situation ou phase du procédé."
+            },
+            {
+              "id": "b",
+              "text": "Une tension de phase",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Un calibre de fusible",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Une étape caractérise une situation ou phase du procédé."
+        },
+        {
+          "id": "Q2",
+          "prompt": "Une transition est franchissable lorsque :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "La réceptivité est vraie et les étapes précédentes sont actives",
+              "feedback": "Bonne réponse. La validation et la réceptivité vraie sont nécessaires."
+            },
+            {
+              "id": "b",
+              "text": "Une action est écrite",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Le moteur tourne obligatoirement",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La validation et la réceptivité vraie sont nécessaires."
+        },
+        {
+          "id": "Q3",
+          "prompt": "Une divergence en ET :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Active plusieurs branches simultanément",
+              "feedback": "Bonne réponse. Le parallélisme est représenté par une divergence en ET."
+            },
+            {
+              "id": "b",
+              "text": "Choisit toujours une seule branche",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Supprime les étapes initiales",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le parallélisme est représenté par une divergence en ET."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Une divergence en OU sert à :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Choisir une branche selon les réceptivités",
+              "feedback": "Bonne réponse. OU représente des chemins alternatifs."
+            },
+            {
+              "id": "b",
+              "text": "Synchroniser toutes les branches",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Mesurer une tension",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "OU représente des chemins alternatifs."
+        },
+        {
+          "id": "Q5",
+          "prompt": "Une convergence en ET attend :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Toutes les branches concernées",
+              "feedback": "Bonne réponse. La synchronisation attend l’activation des étapes de toutes les branches."
+            },
+            {
+              "id": "b",
+              "text": "Une branche quelconque",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Aucune étape active",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La synchronisation attend l’activation des étapes de toutes les branches."
+        },
+        {
+          "id": "Q6",
+          "prompt": "Une réceptivité peut être :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une condition logique issue d’un capteur ou d’une temporisation",
+              "feedback": "Bonne réponse. La réceptivité est une condition de franchissement."
+            },
+            {
+              "id": "b",
+              "text": "Uniquement un dessin",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Une valeur de résistance obligatoire",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La réceptivité est une condition de franchissement."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Le GRAFCET décrit principalement :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Le comportement séquentiel du système",
+              "feedback": "Bonne réponse. Il formalise la séquence fonctionnelle et ses conditions."
+            },
+            {
+              "id": "b",
+              "text": "Le dimensionnement du câble moteur",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Le rendement du transformateur",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Il formalise la séquence fonctionnelle et ses conditions."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Après une perte d’alimentation, il faut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Définir l’état de reprise et les conditions de redémarrage",
+              "feedback": "Bonne réponse. Le comportement de reprise doit être défini et sûr."
+            },
+            {
+              "id": "b",
+              "text": "Redémarrer sans vérification",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Forcer toutes les sorties à 1",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le comportement de reprise doit être défini et sûr."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Qu’est-ce qu’une étape ?",
+          "back": "Une situation du système correspondant à une phase du cycle."
+        },
+        {
+          "id": "F2",
+          "front": "Condition de franchissement ?",
+          "back": "Étapes précédentes actives et réceptivité vraie."
+        },
+        {
+          "id": "F3",
+          "front": "Divergence ET ?",
+          "back": "Activation simultanée de plusieurs branches."
+        },
+        {
+          "id": "F4",
+          "front": "Divergence OU ?",
+          "back": "Choix d’une branche selon les réceptivités."
+        },
+        {
+          "id": "F5",
+          "front": "À quoi sert une réceptivité ?",
+          "back": "À exprimer la condition logique de franchissement d’une transition."
+        },
+        {
+          "id": "F6",
+          "front": "Que doit préciser une temporisation ?",
+          "back": "Son déclenchement, sa durée, son unité et sa remise à zéro."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Élaborer le GRAFCET d’un poste de transfert",
+          "instructions": [
+            "Décrire le cycle : attente, départ convoyeur, détection pièce, arrêt, serrage, opération temporisée, desserrage et retour en attente.",
+            "Identifier les capteurs et actionneurs nécessaires et donner un nom à chaque variable.",
+            "Dessiner les étapes et transitions, puis écrire les réceptivités.",
+            "Ajouter une branche OU pour sélectionner un mode de traitement A ou B.",
+            "Ajouter une temporisation de surveillance et un état de défaut si la pièce n’est pas détectée dans le délai.",
+            "Simuler le cycle normal puis trois défauts : capteur absent, arrêt demandé et perte d’alimentation."
+          ],
+          "safety": [
+            "Simulation ou maquette didactique basse tension uniquement.",
+            "Les fonctions d’arrêt d’urgence et de protection des personnes doivent être câblées et validées indépendamment du GRAFCET standard.",
+            "Ne jamais neutraliser un capteur de sécurité pour faire avancer une étape."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Le GRAFCET niveau 1 et niveau 2",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Une petite installation automatise le remplissage d’une cuve. Un capteur bas autorise le cycle, un capteur haut arrête le remplissage, un arrêt d’urgence impose l’état sûr et une électrovanne commande l’arrivée d’eau.",
+        "tasks": [
+          "Décrire la séquence fonctionnelle en étapes et transitions.",
+          "Proposer les entrées/sorties de l’API.",
+          "Expliquer le comportement attendu en cas d’arrêt d’urgence ou de perte d’alimentation."
+        ],
+        "correction": [
+          {
+            "step": "1. Séquence",
+            "detail": "Étape initiale : attente cuve basse. Transition niveau bas détecté et conditions sûres valides : ouverture électrovanne. Étape remplissage. Transition niveau haut détecté : fermeture électrovanne et retour à l’attente."
+          },
+          {
+            "step": "2. E/S",
+            "detail": "Entrées : capteur bas, capteur haut, retour arrêt d’urgence/chaîne de sécurité (selon architecture). Sortie de commande : électrovanne. Les organes de sécurité ne doivent pas dépendre uniquement d’un programme standard si l’analyse de risque impose une fonction de sécurité dédiée."
+          },
+          {
+            "step": "3. Défaut",
+            "detail": "En arrêt d’urgence ou perte d’énergie, la sortie doit retomber et l’électrovanne prendre l’état sûr défini par l’analyse de risque. Le redémarrage ne doit pas être automatique sans réarmement et conditions vérifiées."
+          }
+        ],
+        "finalAnswer": "Cycle : attente niveau bas → remplissage → niveau haut → arrêt. L’arrêt d’urgence et la perte d’énergie conduisent à l’état sûr défini ; architecture et catégorie de sécurité à valider par analyse de risque."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "M04-L03",
+      "moduleId": "M04",
+      "title": "Automates programmables industriels (API)",
+      "level": "intermediate",
+      "estimatedMinutes": 120,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Décrire l’architecture et les fonctions d’un API.",
+        "Distinguer les entrées/sorties TOR et analogiques.",
+        "Expliquer le cycle de scrutation.",
+        "Lire une logique Ladder simple.",
+        "Utiliser les temporisateurs et compteurs de base.",
+        "Appliquer une méthode de diagnostic et de mise en service."
+      ],
+      "prerequisites": [
+        "Logique combinatoire et séquentielle.",
+        "GRAFCET et notions de capteurs/actionneurs.",
+        "Grandeurs électriques et signaux analogiques."
+      ],
+      "sections": [
+        {
+          "id": "1.-rôle-et-architecture-d’un-api",
+          "type": "course",
+          "title": "1. Rôle et architecture d’un API",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un automate programmable industriel (API ou PLC) exécute un programme logique pour piloter un procédé. Il comprend généralement une alimentation, une unité centrale (CPU), une mémoire, des modules d’entrées/sorties et des interfaces de communication."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les entrées acquièrent les états des capteurs. La CPU traite le programme. Les sorties commandent des préactionneurs ou interfaces. Les sorties d’un API ne doivent pas être supposées capables d’alimenter directement une charge de puissance."
+            }
+          ]
+        },
+        {
+          "id": "2.-entrées-et-sorties-tor",
+          "type": "course",
+          "title": "2. Entrées et sorties TOR",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une entrée TOR représente deux états logiques. Les capteurs peuvent fournir un contact sec ou un signal électrique selon le module. Vérifier tension nominale, type de câblage, commun, polarité et logique PNP/NPN."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Une sortie TOR peut être à relais, transistor ou triac. Une sortie relais commute des charges variées dans ses limites ; une sortie transistor est adaptée aux commutations DC rapides ; une sortie triac concerne généralement l’AC. Respecter les calibres et la durée de vie électrique."
+            }
+          ]
+        },
+        {
+          "id": "3.-entrées-et-sorties-analogiques",
+          "type": "course",
+          "title": "3. Entrées et sorties analogiques",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Les entrées analogiques mesurent une grandeur continue convertie en valeur numérique par le module. Les signaux industriels fréquents sont 0–10 V et 4–20 mA. Le courant 4–20 mA permet une bonne immunité aux perturbations et la détection d’une rupture de boucle lorsque le courant devient inférieur à la plage normale, selon le dispositif."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La mise à l’échelle transforme la valeur numérique brute en unité physique : température, pression, niveau ou vitesse. Il faut connaître la plage du capteur, la résolution du convertisseur et les limites du module."
+            }
+          ]
+        },
+        {
+          "id": "4.-cycle-de-scrutation",
+          "type": "course",
+          "title": "4. Cycle de scrutation",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Dans un cycle classique, l’API lit les entrées, exécute le programme, met à jour les sorties puis réalise des tâches système et communication. Le temps de cycle dépend du programme, des communications et du matériel."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Un événement bref peut être manqué si sa durée est inférieure au temps de scrutation ; utiliser une entrée rapide, un compteur matériel ou une interruption prévue à cet effet lorsque c’est nécessaire. Les fonctions de sécurité requièrent des matériels et architectures adaptés."
+            }
+          ]
+        },
+        {
+          "id": "5.-programmation-ladder",
+          "type": "course",
+          "title": "5. Programmation Ladder",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le Ladder (LD) représente une logique sous forme de barreaux. Les contacts traduisent des conditions logiques et les bobines représentent des sorties ou variables internes. Les contacts NO/NC du programme représentent l’état logique testé, qui n’est pas nécessairement identique à la forme mécanique du contact de terrain."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les fonctions courantes comprennent contacts en série (ET), contacts en parallèle (OU), inversion, bobine, mémorisation, temporisateurs et compteurs. Documenter les variables et éviter les écritures multiples non maîtrisées sur une même sortie."
+            }
+          ]
+        },
+        {
+          "id": "6.-temporisateurs,-compteurs-et-blocs-fonctionnels",
+          "type": "course",
+          "title": "6. Temporisateurs, compteurs et blocs fonctionnels",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un temporisateur TON retarde l’activation de sa sortie après une entrée vraie pendant une durée réglée. Un TOF retarde la désactivation après disparition de l’entrée. Un TP produit une impulsion de durée déterminée selon le comportement du bloc utilisé. Vérifier la documentation de l’API choisi."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Un compteur incrémente ou décrémente sur des événements. Définir le front de comptage, la valeur de présélection, la remise à zéro et le comportement en cas de redémarrage."
+            }
+          ]
+        },
+        {
+          "id": "7.-diagnostic,-communication-et-maintenance",
+          "type": "course",
+          "title": "7. Diagnostic, communication et maintenance",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Les voyants CPU, alimentation, E/S et communication aident au diagnostic. Le diagnostic suit une méthode : vérifier alimentation et état matériel, lire les défauts, comparer les entrées physiques aux états logiciels, contrôler les sorties puis examiner les actionneurs et préactionneurs."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les réseaux industriels transportent des données entre API, variateurs, IHM et supervision. La configuration doit préciser l’adressage, le débit, le protocole, la topologie et les règles de cybersécurité. Ne jamais connecter un réseau industriel à un réseau public sans protection et autorisation."
+            }
+          ]
+        },
+        {
+          "id": "8.-mise-en-service-et-bonnes-pratiques",
+          "type": "course",
+          "title": "8. Mise en service et bonnes pratiques",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Avant la mise sous tension, vérifier le schéma, les tensions, les communs, les protections, le repérage et l’absence de court-circuit. Tester les entrées une à une, puis les sorties à vide ou avec une charge d’essai adaptée. Tester ensuite le programme en mode contrôlé."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Sauvegarder le programme, documenter les versions et conserver les paramètres. Prévoir un état sûr en cas de perte de communication, défaut capteur ou arrêt d’urgence. L’API standard ne remplace pas un automate de sécurité certifié lorsque l’analyse de risque l’exige."
+            },
+            {
+              "kind": "professional_application",
+              "title": "Application professionnelle",
+              "text": "Les API pilotent les convoyeurs, pompes, compresseurs, stations de pompage, lignes de production et systèmes de traitement de l’eau."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Automates programmables industriels (API)",
+              "text": "Sépare clairement chaîne d'information et chaîne d'énergie. Dans un GRAFCET, distingue étapes, transitions, réceptivités et actions ; dans un API, vérifie les états sûrs au démarrage et en défaut. Ne neutralise jamais un arrêt d'urgence ou un interverrouillage pour faciliter un essai. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Automates programmables industriels (API)",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Automates programmables industriels (API)\"><title>Automates programmables industriels (API)</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Automates programmables industriels (API)</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Capteurs</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Entrées API</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Traitement /</tspan><tspan x=\"410.0\" dy=\"20\">GRAFCET</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Sorties API</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Préactionneurs</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Actionneurs</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un API possède 12 entrées TOR. Combien d’états binaires d’entrée distincts sont théoriquement possibles ?",
+          "correction": {
+            "answer": "2¹²=4096 combinaisons.",
+            "explanation": "Chaque entrée peut prendre 0 ou 1."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un transmetteur 4–20 mA mesure 0 à 100 °C. Quelle température correspond à 12 mA, en supposant une échelle linéaire ?",
+          "correction": {
+            "answer": "(12−4)/(20−4)×100=50 °C.",
+            "explanation": "La fraction de l’étendue vaut 8/16=0,5."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un capteur fournit 0–10 V pour 0–5 m. Quelle hauteur correspond à 6 V ?",
+          "correction": {
+            "answer": "h=6/10×5=3 m.",
+            "explanation": "La mise à l’échelle linéaire conserve la proportion."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Citer les trois phases essentielles d’un cycle API classique.",
+          "correction": {
+            "answer": "Lecture des entrées, exécution du programme, mise à jour des sorties.",
+            "explanation": "C’est le principe de la scrutation cyclique."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pourquoi une impulsion de 2 ms peut-elle être manquée par un API dont le cycle est de 10 ms ?",
+          "correction": {
+            "answer": "Parce que l’impulsion peut apparaître et disparaître entre deux acquisitions des entrées.",
+            "explanation": "Utiliser une entrée rapide, une interruption ou un compteur matériel adapté."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Quelle sortie choisir pour commuter une charge continue à fréquence élevée : relais ou transistor ?",
+          "correction": {
+            "answer": "Une sortie transistor adaptée au courant et à la tension DC.",
+            "explanation": "Le transistor supporte mieux les commutations répétées rapides qu’un relais mécanique."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un TON est alimenté par une entrée qui reste vraie 5 s, avec une temporisation réglée à 3 s. Quand sa sortie devient-elle vraie ?",
+          "correction": {
+            "answer": "Après 3 s de maintien de l’entrée vraie, selon le bloc TON utilisé.",
+            "explanation": "TON retarde l’activation de la sortie."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pourquoi faut-il tester une sortie API avant de raccorder le moteur ?",
+          "correction": {
+            "answer": "Pour vérifier la logique, la tension, le câblage et l’interface de puissance sans exposer directement le moteur ou les personnes.",
+            "explanation": "Les sorties API pilotent généralement des préactionneurs et nécessitent protections et vérifications."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Quel élément exécute le programme de l’API ?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "La CPU",
+              "feedback": "Bonne réponse. La CPU traite le programme et gère le cycle."
+            },
+            {
+              "id": "b",
+              "text": "Le fusible",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Le capteur",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La CPU traite le programme et gère le cycle."
+        },
+        {
+          "id": "Q2",
+          "prompt": "Un module d’entrée analogique sert à :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Mesurer une grandeur variable",
+              "feedback": "Bonne réponse. Il convertit un signal analogique en donnée numérique."
+            },
+            {
+              "id": "b",
+              "text": "Commander directement un moteur de puissance",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Remplacer une protection",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Il convertit un signal analogique en donnée numérique."
+        },
+        {
+          "id": "Q3",
+          "prompt": "Le signal 4–20 mA possède une valeur basse de 4 mA notamment pour :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Permettre de distinguer le zéro de mesure d’une rupture de boucle dans certaines architectures",
+              "feedback": "Bonne réponse. Le zéro vivant facilite le diagnostic d’une boucle ouverte, selon le transmetteur et le module."
+            },
+            {
+              "id": "b",
+              "text": "Supprimer le besoin d’alimentation",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Augmenter la fréquence réseau",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le zéro vivant facilite le diagnostic d’une boucle ouverte, selon le transmetteur et le module."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Le cycle API classique comprend :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Lire, traiter, écrire",
+              "feedback": "Bonne réponse. Les entrées sont acquises, le programme exécuté puis les sorties mises à jour."
+            },
+            {
+              "id": "b",
+              "text": "Écrire, arrêter, effacer",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Mesurer uniquement les sorties",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les entrées sont acquises, le programme exécuté puis les sorties mises à jour."
+        },
+        {
+          "id": "Q5",
+          "prompt": "En Ladder, des contacts en série réalisent généralement :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "ET logique",
+              "feedback": "Bonne réponse. Toutes les conditions en série doivent être vraies."
+            },
+            {
+              "id": "b",
+              "text": "OU logique",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Une conversion analogique",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Toutes les conditions en série doivent être vraies."
+        },
+        {
+          "id": "Q6",
+          "prompt": "Un temporisateur TON :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Retarde l’activation de sa sortie",
+              "feedback": "Bonne réponse. TON est un retard à l’enclenchement."
+            },
+            {
+              "id": "b",
+              "text": "Retarde toujours l’arrêt",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Mesure une résistance",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "TON est un retard à l’enclenchement."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Une sortie transistor est généralement adaptée :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Aux commutations DC rapides dans ses limites",
+              "feedback": "Bonne réponse. Le type transistor convient à la commutation électronique DC selon le calibre."
+            },
+            {
+              "id": "b",
+              "text": "À toute charge AC sans vérification",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "À remplacer le disjoncteur",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le type transistor convient à la commutation électronique DC selon le calibre."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Une fonction d’arrêt d’urgence doit :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Être conçue selon l’analyse de risque et une architecture appropriée",
+              "feedback": "Bonne réponse. Les fonctions de sécurité nécessitent une conception et une validation spécifiques."
+            },
+            {
+              "id": "b",
+              "text": "Dépendre uniquement d’une variable standard non vérifiée",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Être désactivée pendant la production",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les fonctions de sécurité nécessitent une conception et une validation spécifiques."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Que signifie API ?",
+          "back": "Automate programmable industriel."
+        },
+        {
+          "id": "F2",
+          "front": "Quelles sont les phases d’un cycle API ?",
+          "back": "Lecture des entrées, traitement du programme, mise à jour des sorties."
+        },
+        {
+          "id": "F3",
+          "front": "Que représente 4–20 mA ?",
+          "back": "Un signal analogique industriel avec zéro vivant."
+        },
+        {
+          "id": "F4",
+          "front": "Que réalise un contact Ladder en série ?",
+          "back": "Une fonction ET logique."
+        },
+        {
+          "id": "F5",
+          "front": "Que fait un TON ?",
+          "back": "Il retarde l’activation de sa sortie."
+        },
+        {
+          "id": "F6",
+          "front": "Pourquoi une sortie API ne commande-t-elle pas directement un gros moteur ?",
+          "back": "Elle nécessite une interface de puissance et des protections adaptées."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Programmer et tester un convoyeur didactique",
+          "instructions": [
+            "Lister deux capteurs TOR, un arrêt, une commande Marche et une sortie de commande contacteur (simulation uniquement).",
+            "Dessiner le cycle de scrutation fonctionnel et la logique Ladder Marche/Arrêt avec auto-maintien.",
+            "Ajouter une temporisation TON de 5 s avant l’autorisation de sortie.",
+            "Ajouter un compteur de pièces et une condition d’arrêt à dix pièces.",
+            "Simuler un capteur bloqué et proposer un diagnostic à partir des états d’entrées/sorties.",
+            "Établir une fiche de mise en service : sauvegarde, repérage, tests E/S, vérification des défauts et validation des arrêts."
+          ],
+          "safety": [
+            "Utiliser un simulateur ou une maquette pédagogique TBTS.",
+            "Ne pas raccorder une sortie API à une bobine ou charge sans vérifier sa compatibilité, son courant et la protection de l’interface.",
+            "Les fonctions de sécurité doivent être assurées par des dispositifs et architectures adaptés, distincts de la logique standard lorsque requis."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Automates programmables industriels (API)",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Une petite installation automatise le remplissage d’une cuve. Un capteur bas autorise le cycle, un capteur haut arrête le remplissage, un arrêt d’urgence impose l’état sûr et une électrovanne commande l’arrivée d’eau.",
+        "tasks": [
+          "Décrire la séquence fonctionnelle en étapes et transitions.",
+          "Proposer les entrées/sorties de l’API.",
+          "Expliquer le comportement attendu en cas d’arrêt d’urgence ou de perte d’alimentation."
+        ],
+        "correction": [
+          {
+            "step": "1. Séquence",
+            "detail": "Étape initiale : attente cuve basse. Transition niveau bas détecté et conditions sûres valides : ouverture électrovanne. Étape remplissage. Transition niveau haut détecté : fermeture électrovanne et retour à l’attente."
+          },
+          {
+            "step": "2. E/S",
+            "detail": "Entrées : capteur bas, capteur haut, retour arrêt d’urgence/chaîne de sécurité (selon architecture). Sortie de commande : électrovanne. Les organes de sécurité ne doivent pas dépendre uniquement d’un programme standard si l’analyse de risque impose une fonction de sécurité dédiée."
+          },
+          {
+            "step": "3. Défaut",
+            "detail": "En arrêt d’urgence ou perte d’énergie, la sortie doit retomber et l’électrovanne prendre l’état sûr défini par l’analyse de risque. Le redémarrage ne doit pas être automatique sans réarmement et conditions vérifiées."
+          }
+        ],
+        "finalAnswer": "Cycle : attente niveau bas → remplissage → niveau haut → arrêt. L’arrêt d’urgence et la perte d’énergie conduisent à l’état sûr défini ; architecture et catégorie de sécurité à valider par analyse de risque."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "M04-L04",
+      "moduleId": "M04",
+      "title": "Appareillage et démarrage des moteurs",
+      "level": "intermediate",
+      "estimatedMinutes": 120,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Identifier les composants d’un départ moteur.",
+        "Distinguer chaîne de puissance et chaîne de commande.",
+        "Différencier protections contre surcharge et court-circuit.",
+        "Expliquer le démarrage direct et étoile-triangle.",
+        "Décrire les interverrouillages et temporisations.",
+        "Lire un schéma de commande et préparer les essais."
+      ],
+      "prerequisites": [
+        "Triphasé et couplage étoile/triangle.",
+        "Machines asynchrones et courant nominal.",
+        "Schémas électriques et logique de commande."
+      ],
+      "sections": [
+        {
+          "id": "1.-chaîne-de-commande-et-chaîne-de-puissance",
+          "type": "course",
+          "title": "1. Chaîne de commande et chaîne de puissance",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Dans un départ moteur, la chaîne de puissance transporte l’énergie vers le moteur : source, protection contre les courts-circuits, contacteur, relais de surcharge et moteur. La chaîne de commande pilote la bobine du contacteur à travers les boutons, capteurs, relais et dispositifs de sécurité."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La séparation fonctionnelle facilite le diagnostic. Les conducteurs de puissance et de commande doivent être repérés et dimensionnés selon leurs fonctions, tensions et règles applicables."
+            }
+          ]
+        },
+        {
+          "id": "2.-appareillage-de-commande",
+          "type": "course",
+          "title": "2. Appareillage de commande",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un bouton-poussoir est un organe de commande momentané. Un sélecteur maintient une position. Un contact auxiliaire reflète l’état d’un appareil. Un contacteur est un appareil électromécanique commandé à distance, conçu pour établir ou interrompre un circuit de puissance dans ses conditions assignées."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La bobine du contacteur possède une tension et une nature (AC ou DC) déterminées. Les contacts principaux et auxiliaires ont des calibres et catégories d’emploi ; il faut choisir selon le type de charge et la fréquence de manœuvre."
+            }
+          ]
+        },
+        {
+          "id": "3.-protections-contre-les-surintensités",
+          "type": "course",
+          "title": "3. Protections contre les surintensités",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le court-circuit produit un courant très élevé et doit être interrompu rapidement par un fusible ou disjoncteur approprié. La surcharge est une surintensité prolongée qui échauffe le moteur ; elle est généralement détectée par un relais thermique ou une protection électronique adaptée."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La protection contre les défauts d’isolement et les contacts indirects dépend du schéma de liaison à la terre, des dispositifs différentiels ou de surintensité et de la coordination. Un relais thermique ne remplace pas la protection contre les courts-circuits."
+            }
+          ]
+        },
+        {
+          "id": "4.-démarrage-direct",
+          "type": "course",
+          "title": "4. Démarrage direct",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le démarrage direct connecte le moteur à sa tension nominale par l’intermédiaire d’un contacteur. Il est simple et économique, mais le courant de démarrage peut être plusieurs fois supérieur au courant nominal, selon le moteur et la charge."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Vérifier la capacité du réseau, la chute de tension, le couple demandé, la fréquence des démarrages et la coordination des protections. Le démarrage direct n’est pas adapté à toutes les puissances ni à toutes les installations."
+            }
+          ]
+        },
+        {
+          "id": "5.-démarrage-étoile-triangle",
+          "type": "course",
+          "title": "5. Démarrage étoile-triangle",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le démarrage étoile-triangle est possible pour un moteur triphasé à six bornes dont le couplage en régime permanent est triangle à la tension du réseau. Au démarrage, les enroulements sont couplés en étoile : chacun reçoit la tension composée divisée par √3. Le moteur est ensuite commuté en triangle à la vitesse suffisante."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dans les conditions idéales de comparaison au démarrage, le courant de ligne et le couple de démarrage en étoile sont environ le tiers de leurs valeurs en démarrage direct triangle. Le couple réduit peut être insuffisant pour une charge à fort couple résistant."
+            }
+          ]
+        },
+        {
+          "id": "6.-interverrouillages-et-temporisation",
+          "type": "course",
+          "title": "6. Interverrouillages et temporisation",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le circuit étoile-triangle utilise un contacteur de ligne, un contacteur étoile et un contacteur triangle. Les contacteurs étoile et triangle ne doivent jamais être fermés simultanément. Un interverrouillage électrique par contacts auxiliaires et un interverrouillage mécanique sont couramment prévus."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Une temporisation règle la durée de la phase étoile. Le temps doit être adapté au moteur et à la charge ; une transition trop précoce provoque un appel de courant, trop tardive peut entraîner un échauffement ou un fonctionnement inadéquat."
+            }
+          ]
+        },
+        {
+          "id": "7.-lecture-des-schémas-et-repérage",
+          "type": "course",
+          "title": "7. Lecture des schémas et repérage",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Les schémas de puissance et de commande sont complémentaires. Identifier les pôles, bobines, contacts auxiliaires, protections, bornes moteur et liaisons de terre. Les repères normalisés et les références de bornes doivent être respectés selon la documentation de l’appareillage."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Avant toute intervention, identifier la source, isoler, condamner, vérifier l’absence de tension et appliquer les procédures de sécurité. Le repérage exact dépend des normes et documents du constructeur."
+            }
+          ]
+        },
+        {
+          "id": "8.-choix,-essais-et-maintenance",
+          "type": "course",
+          "title": "8. Choix, essais et maintenance",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le choix d’un départ moteur exige le courant nominal de la plaque, la puissance, la tension, le mode de démarrage, le régime de service, les conditions ambiantes et le courant de court-circuit présumé. La coordination entre protection, contacteur et relais de surcharge doit être vérifiée dans les tableaux du constructeur."
+            },
+            {
+              "kind": "paragraph",
+              "text": "En maintenance, contrôler serrage, échauffement, état des contacts, réglage du relais de surcharge, isolement selon procédure, ventilation et bruit/vibrations. Les essais sous tension sont réservés aux personnes habilitées avec moyens adaptés."
+            },
+            {
+              "kind": "professional_application",
+              "title": "Application professionnelle",
+              "text": "Les départs moteurs sont utilisés pour pompes, ventilateurs, compresseurs, convoyeurs et machines d’atelier. Le choix du démarrage dépend du couple de charge et des contraintes du réseau."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Appareillage et démarrage des moteurs",
+              "text": "Ne confonds pas puissance électrique absorbée et puissance mécanique utile. Vérifie plaque signalétique, couplage, tension 230/400 V disponible, fréquence 50 Hz, courant nominal, facteur de service et conditions de refroidissement. Tout réglage ou essai réel exige habilitation, consignation et procédure du site. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Appareillage et démarrage des moteurs",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Appareillage et démarrage des moteurs\"><title>Appareillage et démarrage des moteurs</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Appareillage et démarrage des moteurs</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Réseau 3~ 400 V /</tspan><tspan x=\"94.0\" dy=\"20\">50 Hz</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Protection</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Commande /</tspan><tspan x=\"410.0\" dy=\"20\">variateur</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Moteur</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Charge mécanique</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un moteur absorbe 12 A en régime nominal. Quel appareil protège principalement contre une surcharge prolongée : fusible seul ou relais thermique réglé selon la plaque ?",
+          "correction": {
+            "answer": "Le relais thermique ou une protection électronique de surcharge adaptée.",
+            "explanation": "Le relais thermique détecte l’échauffement lié à une surcharge ; la protection court-circuit reste distincte."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un moteur 230/400 V est alimenté par un réseau 400 V entre phases. Quel couplage convient en régime permanent ?",
+          "correction": {
+            "answer": "Étoile, car chaque enroulement reçoit 400/√3≈230 V.",
+            "explanation": "La plaque 230/400 V indique généralement Δ/Y : triangle à 230 V et étoile à 400 V."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "En démarrage étoile, la tension aux bornes de chaque enroulement d’un réseau 400 V est-elle 400 V ou environ 230 V ?",
+          "correction": {
+            "answer": "400/√3≈231 V.",
+            "explanation": "En étoile, la tension simple aux bornes d’un enroulement vaut la tension composée divisée par √3."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Dans les conditions idéales de comparaison, le couple de démarrage étoile vaut environ quelle fraction du couple direct en triangle ?",
+          "correction": {
+            "answer": "Environ un tiers.",
+            "explanation": "La tension d’enroulement est divisée par √3 et le couple est approximativement proportionnel au carré de la tension."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pourquoi les contacteurs étoile et triangle doivent-ils être interverrouillés ?",
+          "correction": {
+            "answer": "Pour empêcher leur fermeture simultanée, qui provoquerait un court-circuit entre phases.",
+            "explanation": "L’interverrouillage électrique et mécanique réduit le risque d’une commande incompatible."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Citer deux conséquences possibles d’un démarrage direct sur un réseau faible.",
+          "correction": {
+            "answer": "Chute de tension et perturbation des autres récepteurs, voire déclenchement des protections.",
+            "explanation": "Le courant d’appel élevé sollicite le réseau."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Le relais thermique protège-t-il seul contre un court-circuit franc ?",
+          "correction": {
+            "answer": "Non. Une protection contre les courts-circuits (fusible ou disjoncteur adapté) est nécessaire.",
+            "explanation": "Le relais thermique protège principalement contre les surcharges prolongées."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Quelles données de plaque sont indispensables pour choisir un départ moteur ?",
+          "correction": {
+            "answer": "Au minimum tension, courant nominal, puissance, fréquence, couplage et conditions de service.",
+            "explanation": "Le dimensionnement s’appuie sur les caractéristiques du moteur et les contraintes de l’installation."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Un contacteur sert principalement à :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Établir ou interrompre à distance un circuit de puissance",
+              "feedback": "Bonne réponse. Le contacteur est un appareil de commande de puissance."
+            },
+            {
+              "id": "b",
+              "text": "Mesurer la température",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Remplacer la mise à la terre",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le contacteur est un appareil de commande de puissance."
+        },
+        {
+          "id": "Q2",
+          "prompt": "Le relais thermique protège principalement contre :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Les surcharges prolongées",
+              "feedback": "Bonne réponse. Il détecte l’échauffement dû à une surcharge."
+            },
+            {
+              "id": "b",
+              "text": "Tous les courts-circuits sans autre protection",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Les surtensions atmosphériques",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Il détecte l’échauffement dû à une surcharge."
+        },
+        {
+          "id": "Q3",
+          "prompt": "Le démarrage direct applique au moteur :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Sa tension nominale",
+              "feedback": "Bonne réponse. Le moteur est raccordé directement à sa tension d’alimentation nominale."
+            },
+            {
+              "id": "b",
+              "text": "Une tension toujours divisée par trois",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Une tension continue",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le moteur est raccordé directement à sa tension d’alimentation nominale."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Pour un moteur 230/400 V sur réseau 400 V, le couplage normal est généralement :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Étoile",
+              "feedback": "Bonne réponse. En étoile, chaque enroulement reçoit environ 230 V."
+            },
+            {
+              "id": "b",
+              "text": "Triangle",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Série monophasée",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "En étoile, chaque enroulement reçoit environ 230 V."
+        },
+        {
+          "id": "Q5",
+          "prompt": "En démarrage étoile, le courant de ligne est idéalement environ :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Le tiers du courant de démarrage direct en triangle",
+              "feedback": "Bonne réponse. Dans les hypothèses usuelles, la tension par enroulement est divisée par √3 et le courant de ligne de démarrage est environ un tiers."
+            },
+            {
+              "id": "b",
+              "text": "Le double",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Identique en toutes circonstances",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Dans les hypothèses usuelles, la tension par enroulement est divisée par √3 et le courant de ligne de démarrage est environ un tiers."
+        },
+        {
+          "id": "Q6",
+          "prompt": "Les contacteurs étoile et triangle doivent :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Être interverrouillés",
+              "feedback": "Bonne réponse. Leur fermeture simultanée créerait un court-circuit."
+            },
+            {
+              "id": "b",
+              "text": "Être fermés simultanément",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Ne jamais être protégés",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Leur fermeture simultanée créerait un court-circuit."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Un fusible ou disjoncteur moteur adapté protège principalement contre :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Les courts-circuits et surintensités selon son type",
+              "feedback": "Bonne réponse. La protection court-circuit est distincte de la protection thermique de surcharge."
+            },
+            {
+              "id": "b",
+              "text": "La perte de lubrification uniquement",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Les vibrations mécaniques",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La protection court-circuit est distincte de la protection thermique de surcharge."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Avant une intervention sur un départ moteur, il faut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Consigner et vérifier l’absence de tension",
+              "feedback": "Bonne réponse. La consignation et la vérification d’absence de tension sont indispensables."
+            },
+            {
+              "id": "b",
+              "text": "Se fier à la position du bouton arrêt",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Débrancher uniquement le fil de commande",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La consignation et la vérification d’absence de tension sont indispensables."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Rôle du contacteur ?",
+          "back": "Commuter à distance un circuit de puissance."
+        },
+        {
+          "id": "F2",
+          "front": "Rôle du relais thermique ?",
+          "back": "Protéger contre les surcharges prolongées."
+        },
+        {
+          "id": "F3",
+          "front": "Protection contre court-circuit ?",
+          "back": "Fusible ou disjoncteur adapté et coordonné."
+        },
+        {
+          "id": "F4",
+          "front": "Moteur 230/400 V sur réseau 400 V ?",
+          "back": "Couplage étoile en régime permanent, sous réserve de la plaque et du réseau."
+        },
+        {
+          "id": "F5",
+          "front": "Pourquoi le couple étoile est-il réduit ?",
+          "back": "La tension d’enroulement est divisée par √3 ; le couple est approximativement proportionnel au carré de la tension."
+        },
+        {
+          "id": "F6",
+          "front": "Pourquoi interverrouiller étoile et triangle ?",
+          "back": "Pour éviter leur fermeture simultanée et un court-circuit entre phases."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Étudier un départ moteur étoile-triangle sur maquette",
+          "instructions": [
+            "À partir d’une plaque moteur didactique 230/400 V, déterminer le couplage en régime permanent pour un réseau 400 V.",
+            "Identifier sur le schéma le contacteur de ligne, le contacteur étoile, le contacteur triangle, le relais thermique et la protection court-circuit.",
+            "Tracer séparément le circuit de puissance et le circuit de commande.",
+            "Décrire la séquence : Marche, maintien, phase étoile, temporisation, transition ouverte puis triangle.",
+            "Vérifier l’interverrouillage électrique et mécanique et définir les essais à réaliser hors puissance.",
+            "Rédiger une fiche de contrôle de consignation, repérage, serrage, réglages et validation."
+          ],
+          "safety": [
+            "Ne pas effectuer de raccordement réel au réseau sans habilitation, supervision et procédures réglementaires.",
+            "Vérifier la plaque signalétique : un moteur non prévu pour le couplage étoile-triangle sur le réseau concerné ne doit pas être raccordé ainsi.",
+            "Ne jamais fermer simultanément les contacteurs étoile et triangle.",
+            "Les réglages de protection doivent être effectués à partir des données constructeur et de l’étude de coordination."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Appareillage et démarrage des moteurs",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Un récepteur triphasé équilibré est alimenté sous 400 V entre phases, 50 Hz. Il absorbe une puissance active de 18 kW avec cosφ = 0,80. On néglige les harmoniques pour ce premier calcul.",
+        "tasks": [
+          "Calculer le courant de ligne.",
+          "Calculer la puissance apparente et la puissance réactive.",
+          "Indiquer les informations de plaque et les protections à vérifier avant mise en service."
+        ],
+        "correction": [
+          {
+            "step": "1. Courant",
+            "detail": "P = √3 U I cosφ, donc I = 18 000/(√3 × 400 × 0,80) ≈ 32,5 A."
+          },
+          {
+            "step": "2. Puissances",
+            "detail": "S = P/cosφ = 18/0,8 = 22,5 kVA. φ = arccos(0,8) ≈ 36,87°. Q = P tanφ = 18 × 0,75 = 13,5 kvar."
+          },
+          {
+            "step": "3. Vérifications",
+            "detail": "Vérifier plaque, tension/couplage, courant nominal, régime de service, cosφ, démarrage, section des conducteurs, protection contre surcharge et court-circuit, continuité PE et coordination. Les réglages dépendent du matériel et des règles applicables."
+          }
+        ],
+        "finalAnswer": "I ≈ 32,5 A ; S = 22,5 kVA ; Q ≈ 13,5 kvar. Le calcul suppose une charge équilibrée et sinusoïdale."
+      }
+    }
+  ]
+}

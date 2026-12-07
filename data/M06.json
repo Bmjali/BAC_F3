@@ -1,0 +1,2131 @@
+{
+  "catalog": {
+    "schemaVersion": 1,
+    "id": "M06",
+    "title": "Mathématiques complètes, annales et sujets types BAC F3",
+    "description": "Approfondissements mathématiques et sujets blancs contextualisés ; les sujets construits dans l’application sont identifiés comme pédagogiques et non comme annales officielles.",
+    "level": "intermediate",
+    "lessons": [
+      {
+        "id": "M06-L01",
+        "title": "Fonctions logarithmes, exponentielles et primitives",
+        "estimatedMinutes": 115,
+        "status": "developed"
+      },
+      {
+        "id": "M06-L02",
+        "title": "Probabilités et variables aléatoires",
+        "estimatedMinutes": 105,
+        "status": "developed"
+      },
+      {
+        "id": "M06-L03",
+        "title": "Sujet type 1 : station de pompage solaire (PV, MAS, GRAFCET)",
+        "estimatedMinutes": 130,
+        "status": "developed"
+      },
+      {
+        "id": "M06-L04",
+        "title": "Sujet type 2 : poste de transformation et usine (transformateur, Boucherot, TT)",
+        "estimatedMinutes": 130,
+        "status": "developed"
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "id": "M06-L01",
+      "title": "Fonctions logarithmes, exponentielles et primitives",
+      "estimatedMinutes": 115,
+      "objectives": [
+        "Déterminer le domaine des fonctions logarithme et exponentielle.",
+        "Dériver les fonctions composées.",
+        "Étudier limites et variations.",
+        "Calculer des primitives et intégrales simples.",
+        "Résoudre des équations logarithmiques et exponentielles.",
+        "Relier les exponentielles aux régimes transitoires."
+      ],
+      "prerequisites": [
+        "Calcul algébrique et fonctions usuelles.",
+        "Dérivées et limites élémentaires."
+      ],
+      "sections": [
+        {
+          "id": "s1",
+          "type": "course",
+          "title": "1. Fonction exponentielle",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La fonction exponentielle x↦eˣ est définie sur ℝ, strictement positive, continue et strictement croissante. Elle vérifie e⁰=1 et eᵃeᵇ=eᵃ⁺ᵇ. Sa dérivée est elle-même : (eˣ)′=eˣ."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour une fonction composée eᵘ, la dérivée est u′eᵘ. Cette règle de chaîne est essentielle dans les équations différentielles et les régimes transitoires électriques."
+            },
+            {
+              "kind": "formula",
+              "text": "(eᵘ)′=u′eᵘ",
+              "explanation": "u est une fonction dérivable. La dérivée de l’exposant multiplie l’exponentielle."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "course",
+          "title": "2. Logarithme népérien",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le logarithme népérien ln(x) est défini uniquement pour x>0. Il est la fonction réciproque de l’exponentielle : ln(eˣ)=x et e^(ln x)=x pour x>0. Il est strictement croissant et ln(1)=0."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les propriétés de produit et quotient permettent de transformer les expressions, mais chaque argument de logarithme doit rester strictement positif. Une erreur fréquente est d’écrire ln(a+b)=ln a+ln b, ce qui est faux."
+            },
+            {
+              "kind": "formula",
+              "text": "ln(ab)=ln a+ln b ; ln(a/b)=ln a−ln b",
+              "explanation": "Les arguments a et b doivent être strictement positifs."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "course",
+          "title": "3. Dérivées et variations",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La dérivée de ln(x) vaut 1/x. Pour ln(u), la dérivée est u′/u, avec u>0. Le signe de la dérivée permet d’établir les variations sur chaque intervalle du domaine."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour une étude complète, déterminer domaine, limites aux bornes, dérivée, signe de la dérivée, tableau de variations et éventuelles asymptotes. Toujours vérifier le domaine avant de dériver."
+            },
+            {
+              "kind": "formula",
+              "text": "(ln u)′=u′/u",
+              "explanation": "La fonction u doit être dérivable et strictement positive sur l’intervalle étudié."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "course",
+          "title": "4. Limites usuelles et comparaison",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Lorsque x tend vers +∞, eˣ tend vers +∞ et ln x tend vers +∞, mais l’exponentielle croît plus rapidement que toute puissance positive de x. Lorsque x tend vers 0⁺, ln x tend vers −∞."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les formes indéterminées doivent être traitées par transformations algébriques, factorisation ou théorèmes adaptés au niveau étudié. Ne pas remplacer une limite indéterminée par une valeur intuitive."
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "type": "course",
+          "title": "5. Primitives et intégrales",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une primitive F d’une fonction f sur un intervalle est une fonction dérivable telle que F′=f. Si F est une primitive, alors F+C est aussi une primitive. L’intégrale définie entre a et b vaut F(b)−F(a)."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les primitives usuelles comprennent xⁿ pour n≠−1, 1/x sur un intervalle ne contenant pas zéro, eˣ et les fonctions composées simples. L’intégration par changement de variable ou par parties peut être nécessaire selon l’expression."
+            },
+            {
+              "kind": "formula",
+              "text": "∫eˣdx=eˣ+C ; ∫(1/x)dx=ln|x|+C (sur un intervalle ne contenant pas 0)",
+              "explanation": "La constante C est arbitraire. La primitive de 1/x s’écrit ln|x| sur tout intervalle ne traversant pas zéro."
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "type": "course",
+          "title": "6. Applications aux fonctions composées",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour intégrer u′eᵘ, on reconnaît directement la dérivée de eᵘ. Pour intégrer u′/u, on reconnaît la dérivée de ln|u|, sur un intervalle où u ne s’annule pas."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Ces formes apparaissent dans les réponses exponentielles de circuits RC et RL. Les constantes sont déterminées par les conditions initiales, et non par une simple comparaison de coefficients."
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "type": "course",
+          "title": "7. Équations et interprétation physique",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une équation eᵘ=k nécessite k>0 ; on applique le logarithme pour isoler u. Une équation ln(u)=k conduit à u=eᵏ, avec la condition u>0. Toujours vérifier la solution dans l’équation initiale et dans le domaine."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dans un régime transitoire, une grandeur peut suivre x(t)=x∞+(x0−x∞)e^(−t/τ). La constante de temps τ est positive ; le terme exponentiel tend vers zéro lorsque t augmente."
+            }
+          ]
+        },
+        {
+          "id": "s8",
+          "type": "course",
+          "title": "8. Méthode d’étude et erreurs fréquentes",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Écrire d’abord le domaine, puis simplifier, dériver, étudier le signe et les limites. Pour une primitive, dériver le résultat proposé afin de vérifier qu’il redonne la fonction de départ. Pour une intégrale définie, respecter l’ordre des bornes."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les erreurs fréquentes sont l’oubli de la condition x>0 pour ln(x), la confusion entre ln(a+b) et ln a+ln b, l’oubli de la dérivée de u dans les fonctions composées et l’absence de constante dans une primitive."
+            },
+            {
+              "kind": "professional_application",
+              "title": "Application en électrotechnique",
+              "text": "Les fonctions exponentielles et logarithmiques décrivent les transitoires de charge/décharge des condensateurs, les réponses RL et certains calculs de temps de montée ou de seuil."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Fonctions logarithmes, exponentielles et primitives",
+              "text": "Écris les données, les unités et la relation avant de calculer. Conserve les valeurs exactes pendant les étapes intermédiaires, vérifie le domaine de validité et arrondis seulement à la fin. Contrôle le résultat par estimation ou opération inverse avant de l'utiliser dans un calcul électrique. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Fonctions logarithmes, exponentielles et primitives",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Fonctions logarithmes, exponentielles et primitives\"><title>Fonctions logarithmes, exponentielles et primitives</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Fonctions logarithmes, exponentielles et primitives</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Données</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Modèle / formule</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Calcul ordonné</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Contrôle unités</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Vérification</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Conclusion</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Calculer e⁰ et ln(1).",
+          "correction": {
+            "answer": "e⁰=1 et ln(1)=0.",
+            "explanation": "L’exponentielle et le logarithme sont réciproques."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Résoudre e^(2x)=7.",
+          "correction": {
+            "answer": "2x=ln 7 donc x=(ln 7)/2≈0,973.",
+            "explanation": "Prendre le logarithme des deux membres, possible car 7>0."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Résoudre ln(3x−2)=0.",
+          "correction": {
+            "answer": "3x−2=1 donc x=1 ; domaine x>2/3, solution admissible.",
+            "explanation": "ln(y)=0 équivaut à y=1 avec y>0."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Dériver f(x)=e^(3x−1).",
+          "correction": {
+            "answer": "f′(x)=3e^(3x−1).",
+            "explanation": "Appliquer la règle de chaîne."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Dériver g(x)=ln(2x+5).",
+          "correction": {
+            "answer": "g′(x)=2/(2x+5), pour x>−5/2.",
+            "explanation": "La dérivée de ln(u) est u′/u."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Donner une primitive de f(x)=4e^(4x).",
+          "correction": {
+            "answer": "F(x)=e^(4x)+C.",
+            "explanation": "La dérivée de e^(4x) est 4e^(4x)."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Calculer ∫₁ᵉ (1/x) dx.",
+          "correction": {
+            "answer": "ln(e)−ln(1)=1.",
+            "explanation": "Une primitive de 1/x est ln x sur x>0."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un circuit suit u(t)=12e^(−t/0,5). Calculer u(0,5).",
+          "correction": {
+            "answer": "u(0,5)=12e^(−1)≈4,41 V.",
+            "explanation": "Remplacer t par 0,5 s ; l’exposant vaut −1."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Le domaine de ln(x) est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "ℝ",
+              "feedback": "Cette proposition (« ℝ ») ne répond pas correctement à la question « Le domaine de ln(x) est : ». Elle doit être écartée au profit de « ]0,+∞[ ». À retenir : Le logarithme n’est défini que pour un argument strictement positif."
+            },
+            {
+              "id": "b",
+              "text": "]0,+∞[",
+              "feedback": "Bonne réponse. Le logarithme n’est défini que pour un argument strictement positif."
+            },
+            {
+              "id": "c",
+              "text": "[0,+∞[",
+              "feedback": "Cette proposition (« [0,+∞[ ») ne répond pas correctement à la question « Le domaine de ln(x) est : ». Elle doit être écartée au profit de « ]0,+∞[ ». À retenir : Le logarithme n’est défini que pour un argument strictement positif."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Le logarithme n’est défini que pour un argument strictement positif."
+        },
+        {
+          "id": "Q2",
+          "prompt": "La dérivée de eˣ est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "eˣ",
+              "feedback": "Bonne réponse. L’exponentielle est sa propre dérivée."
+            },
+            {
+              "id": "b",
+              "text": "xeˣ",
+              "feedback": "Cette proposition (« xeˣ ») ne répond pas correctement à la question « La dérivée de eˣ est : ». Elle doit être écartée au profit de « eˣ ». À retenir : L’exponentielle est sa propre dérivée."
+            },
+            {
+              "id": "c",
+              "text": "1/x",
+              "feedback": "Cette proposition (« 1/x ») ne répond pas correctement à la question « La dérivée de eˣ est : ». Elle doit être écartée au profit de « eˣ ». À retenir : L’exponentielle est sa propre dérivée."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "L’exponentielle est sa propre dérivée."
+        },
+        {
+          "id": "Q3",
+          "prompt": "La dérivée de ln(u) est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "u′/u",
+              "feedback": "Bonne réponse. Règle de dérivation d’une fonction composée."
+            },
+            {
+              "id": "b",
+              "text": "u/u′",
+              "feedback": "Cette proposition (« u/u′ ») ne répond pas correctement à la question « La dérivée de ln(u) est : ». Elle doit être écartée au profit de « u′/u ». À retenir : Règle de dérivation d’une fonction composée."
+            },
+            {
+              "id": "c",
+              "text": "ln(u′)",
+              "feedback": "Cette proposition (« ln(u′) ») ne répond pas correctement à la question « La dérivée de ln(u) est : ». Elle doit être écartée au profit de « u′/u ». À retenir : Règle de dérivation d’une fonction composée."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Règle de dérivation d’une fonction composée."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Une primitive de 2x est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "x²+C",
+              "feedback": "Bonne réponse. La dérivée de x² est 2x."
+            },
+            {
+              "id": "b",
+              "text": "2x²",
+              "feedback": "Cette proposition (« 2x² ») ne répond pas correctement à la question « Une primitive de 2x est : ». Elle doit être écartée au profit de « x²+C ». À retenir : La dérivée de x² est 2x."
+            },
+            {
+              "id": "c",
+              "text": "ln x",
+              "feedback": "Cette proposition (« ln x ») ne répond pas correctement à la question « Une primitive de 2x est : ». Elle doit être écartée au profit de « x²+C ». À retenir : La dérivée de x² est 2x."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La dérivée de x² est 2x."
+        },
+        {
+          "id": "Q5",
+          "prompt": "ln(ab) vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "ln a+ln b",
+              "feedback": "Bonne réponse. Propriété du logarithme d’un produit pour a,b>0."
+            },
+            {
+              "id": "b",
+              "text": "ln(a+b)",
+              "feedback": "Cette proposition (« ln(a+b) ») ne répond pas correctement à la question « ln(ab) vaut : ». Elle doit être écartée au profit de « ln a+ln b ». À retenir : Propriété du logarithme d’un produit pour a,b>0."
+            },
+            {
+              "id": "c",
+              "text": "ln a×ln b",
+              "feedback": "Cette proposition (« ln a×ln b ») ne répond pas correctement à la question « ln(ab) vaut : ». Elle doit être écartée au profit de « ln a+ln b ». À retenir : Propriété du logarithme d’un produit pour a,b>0."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Propriété du logarithme d’un produit pour a,b>0."
+        },
+        {
+          "id": "Q6",
+          "prompt": "Une primitive de e^(3x) est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "(1/3)e^(3x)+C",
+              "feedback": "Bonne réponse. La dérivée de e^(3x)/3 est e^(3x)."
+            },
+            {
+              "id": "b",
+              "text": "3e^(3x)+C",
+              "feedback": "Cette proposition (« 3e^(3x)+C ») ne répond pas correctement à la question « Une primitive de e^(3x) est : ». Elle doit être écartée au profit de « (1/3)e^(3x)+C ». À retenir : La dérivée de e^(3x)/3 est e^(3x)."
+            },
+            {
+              "id": "c",
+              "text": "e^(x/3)+C",
+              "feedback": "Cette proposition (« e^(x/3)+C ») ne répond pas correctement à la question « Une primitive de e^(3x) est : ». Elle doit être écartée au profit de « (1/3)e^(3x)+C ». À retenir : La dérivée de e^(3x)/3 est e^(3x)."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La dérivée de e^(3x)/3 est e^(3x)."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Lorsque x tend vers 0 par valeurs positives, ln(x) tend vers :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "−∞",
+              "feedback": "Bonne réponse. Le logarithme diverge vers −∞ au voisinage de 0⁺."
+            },
+            {
+              "id": "b",
+              "text": "0",
+              "feedback": "Cette proposition (« 0 ») ne répond pas correctement à la question « Lorsque x tend vers 0 par valeurs positives, ln(x) tend vers : ». Elle doit être écartée au profit de « −∞ ». À retenir : Le logarithme diverge vers −∞ au voisinage de 0⁺."
+            },
+            {
+              "id": "c",
+              "text": "+∞",
+              "feedback": "Cette proposition (« +∞ ») ne répond pas correctement à la question « Lorsque x tend vers 0 par valeurs positives, ln(x) tend vers : ». Elle doit être écartée au profit de « −∞ ». À retenir : Le logarithme diverge vers −∞ au voisinage de 0⁺."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le logarithme diverge vers −∞ au voisinage de 0⁺."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Dans u(t)=U₀e^(−t/τ), τ représente :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une constante de temps positive",
+              "feedback": "Bonne réponse. τ caractérise la rapidité du régime transitoire."
+            },
+            {
+              "id": "b",
+              "text": "Une fréquence négative",
+              "feedback": "Cette proposition (« Une fréquence négative ») ne répond pas correctement à la question « Dans u(t)=U₀e^(−t/τ), τ représente : ». Elle doit être écartée au profit de « Une constante de temps positive ». À retenir : τ caractérise la rapidité du régime transitoire."
+            },
+            {
+              "id": "c",
+              "text": "Une résistance seule",
+              "feedback": "Cette proposition (« Une résistance seule ») ne répond pas correctement à la question « Dans u(t)=U₀e^(−t/τ), τ représente : ». Elle doit être écartée au profit de « Une constante de temps positive ». À retenir : τ caractérise la rapidité du régime transitoire."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "τ caractérise la rapidité du régime transitoire."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Domaine de ln(x) ?",
+          "back": "x>0."
+        },
+        {
+          "id": "F2",
+          "front": "Dérivée de eˣ ?",
+          "back": "eˣ."
+        },
+        {
+          "id": "F3",
+          "front": "Dérivée de ln(u) ?",
+          "back": "u′/u, avec u>0."
+        },
+        {
+          "id": "F4",
+          "front": "Primitive de e^(ax) ?",
+          "back": "e^(ax)/a+C, pour a≠0."
+        },
+        {
+          "id": "F5",
+          "front": "Primitive de 1/x ?",
+          "back": "ln|x|+C sur un intervalle ne contenant pas 0."
+        },
+        {
+          "id": "F6",
+          "front": "Limite de ln(x) en 0⁺ ?",
+          "back": "−∞."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Étudier une réponse exponentielle de circuit RC",
+          "instructions": [
+            "Étudier f(t)=12e^(−t/0,5) pour t≥0 : calculer f(0), f(0,5), f(1) et la limite à l’infini.",
+            "Dériver f(t) et vérifier que f′(t)=−2,4e^(−2t).",
+            "Résoudre f(t)=12/e et interpréter le temps obtenu.",
+            "Calculer une primitive de f(t) et vérifier par dérivation.",
+            "Expliquer le rôle de la constante de temps dans l’évolution physique."
+          ],
+          "safety": [
+            "Activité de calcul uniquement ; toute expérimentation sur circuit réel doit respecter les consignes de sécurité et les tensions TBTS."
+          ]
+        }
+      ],
+      "schemaVersion": 1,
+      "moduleId": "M06",
+      "version": 1,
+      "status": "developed",
+      "level": "intermediate",
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      }
+    },
+    {
+      "id": "M06-L02",
+      "title": "Probabilités et variables aléatoires",
+      "estimatedMinutes": 105,
+      "objectives": [
+        "Définir univers et événements.",
+        "Calculer probabilités conditionnelles et événements contraires.",
+        "Reconnaître une épreuve de Bernoulli.",
+        "Utiliser la loi binomiale et ses paramètres.",
+        "Calculer espérance, variance et probabilités cumulées.",
+        "Justifier les hypothèses d’un modèle de contrôle qualité."
+      ],
+      "prerequisites": [
+        "Fractions et calcul algébrique.",
+        "Ensembles et dénombrement élémentaire."
+      ],
+      "sections": [
+        {
+          "id": "s1",
+          "type": "course",
+          "title": "1. Expérience aléatoire et événements",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une expérience aléatoire possède plusieurs issues possibles dont le résultat ne peut pas être prévu avec certitude. L’univers Ω regroupe toutes les issues. Un événement est une partie de Ω."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La probabilité P(A) est comprise entre 0 et 1. L’événement certain a une probabilité 1 et l’événement impossible une probabilité 0. Pour un événement contraire, P(A barre)=1−P(A)."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "course",
+          "title": "2. Probabilité conditionnelle et indépendance",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La probabilité conditionnelle P(A|B) mesure la probabilité de A sachant que B est réalisé, avec P(B)>0. Elle se calcule par P(A∩B)/P(B)."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Deux événements sont indépendants si P(A∩B)=P(A)P(B). L’indépendance ne signifie pas que les événements sont incompatibles. Deux événements incompatibles de probabilités non nulles ne sont pas indépendants."
+            },
+            {
+              "kind": "formula",
+              "text": "P(A|B)=P(A∩B)/P(B)",
+              "explanation": "La condition P(B)>0 est nécessaire."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "course",
+          "title": "3. Épreuve de Bernoulli",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une épreuve de Bernoulli est une expérience à deux issues : succès de probabilité p et échec de probabilité 1−p. Il faut définir précisément ce que signifie le succès dans le problème."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Une répétition d’épreuves n’est indépendante que si le résultat d’une épreuve ne modifie pas les probabilités des suivantes. Le prélèvement sans remise ne correspond généralement pas à des essais indépendants."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "course",
+          "title": "4. Loi binomiale",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La variable aléatoire X compte le nombre de succès dans n épreuves de Bernoulli indépendantes et de même probabilité p. On note X~B(n,p). La probabilité d’obtenir exactement k succès est donnée par la formule binomiale."
+            },
+            {
+              "kind": "formula",
+              "text": "P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ",
+              "explanation": "Pour k=0,1,…,n. C(n,k)=n!/[k!(n−k)!]."
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "type": "course",
+          "title": "5. Espérance, variance et écart-type",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour X~B(n,p), l’espérance vaut np, la variance np(1−p) et l’écart-type √[np(1−p)]. L’espérance représente la moyenne théorique à long terme, pas nécessairement une valeur possible dans une réalisation."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Ces indicateurs permettent d’évaluer le nombre moyen de défauts ou de succès et la dispersion autour de cette moyenne."
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "type": "course",
+          "title": "6. Calculs de probabilités cumulées",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La probabilité d’au moins un succès vaut 1−P(X=0)=1−(1−p)ⁿ. La probabilité d’au plus k succès s’obtient en additionnant P(X=i) pour i de 0 à k."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour éviter les erreurs, écrire l’événement en mots, traduire « exactement », « au moins », « au plus » et « strictement plus de » avant de calculer."
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "type": "course",
+          "title": "7. Application au contrôle qualité",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Dans un lot, une pièce est considérée conforme ou défectueuse selon un critère défini. Si le taux de défaut p est supposé constant et les prélèvements indépendants, le nombre de défauts dans un échantillon de taille n peut être modélisé par une loi binomiale."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le modèle doit être justifié : lot suffisamment grand ou prélèvement assimilable à des essais indépendants. Pour un petit lot et un prélèvement sans remise, une loi hypergéométrique peut être plus adaptée."
+            }
+          ]
+        },
+        {
+          "id": "s8",
+          "type": "course",
+          "title": "8. Méthode de résolution",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Définir le succès, identifier n et p, vérifier indépendance et stabilité de p, puis écrire la loi. Calculer la probabilité demandée avec la formule exacte ou le complément. Contrôler que le résultat est compris entre 0 et 1."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Ne pas confondre probabilité d’un événement et nombre moyen d’occurrences. L’espérance np peut être décimale alors que le nombre réel de succès est entier."
+            },
+            {
+              "kind": "professional_application",
+              "title": "Application professionnelle",
+              "text": "La loi binomiale peut modéliser le nombre de composants défectueux dans un échantillon, sous hypothèses d’indépendance et de taux de défaut constant."
+            }
+          ]
+        },
+        {
+          "id": "complement-pedagogique-m06-l02",
+          "type": "course",
+          "title": "Complément pédagogique — Lire et exploiter une situation probabiliste",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Avant de calculer, définis l’expérience aléatoire, l’univers des résultats et l’événement étudié. Vérifie si les issues sont équiprobables ; dans le cas contraire, une simple division du nombre de cas favorables par le nombre de cas possibles n’est pas valable. Distingue probabilité, fréquence observée et estimation expérimentale."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour une variable aléatoire discrète, construis un tableau des valeurs possibles et de leurs probabilités. Vérifie que chaque probabilité appartient à [0 ; 1] et que leur somme vaut 1. L’espérance représente une moyenne théorique pondérée ; elle ne prédit pas nécessairement le résultat d’une seule expérience."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dans un contexte de contrôle qualité ou de fiabilité, explicite les hypothèses d’indépendance et les événements conditionnels. Un arbre pondéré aide à organiser les étapes, mais chaque branche doit porter une probabilité cohérente avec les informations de l’énoncé."
+            },
+            {
+              "kind": "callout",
+              "title": "À retenir",
+              "text": "Une bonne réponse technique relie toujours les données de l’énoncé, le modèle choisi, le calcul, les unités et l’interprétation physique. Les hypothèses et les règles de sécurité doivent être explicites."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Probabilités et variables aléatoires",
+              "text": "Écris les données, les unités et la relation avant de calculer. Conserve les valeurs exactes pendant les étapes intermédiaires, vérifie le domaine de validité et arrondis seulement à la fin. Contrôle le résultat par estimation ou opération inverse avant de l'utiliser dans un calcul électrique. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Probabilités et variables aléatoires",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Probabilités et variables aléatoires\"><title>Probabilités et variables aléatoires</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Probabilités et variables aléatoires</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Données</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Modèle / formule</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Calcul ordonné</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Contrôle unités</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Vérification</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Conclusion</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une pièce a une probabilité de défaut p=0,02. Quelle est la probabilité qu’elle soit conforme ?",
+          "correction": {
+            "answer": "1−0,02=0,98.",
+            "explanation": "L’événement conforme est le contraire de défectueux."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pour X~B(10;0,2), calculer l’espérance et la variance.",
+          "correction": {
+            "answer": "E(X)=2 ; V(X)=10×0,2×0,8=1,6.",
+            "explanation": "Appliquer np et np(1−p)."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pour n=5 et p=0,1, calculer P(X=0).",
+          "correction": {
+            "answer": "P(X=0)=0,9⁵≈0,59049.",
+            "explanation": "Aucun succès signifie cinq échecs indépendants."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pour n=5 et p=0,1, calculer P(X≥1).",
+          "correction": {
+            "answer": "1−0,9⁵≈0,40951.",
+            "explanation": "Utiliser l’événement contraire pour simplifier."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une épreuve a p=0,3 et n=4. Calculer P(X=2).",
+          "correction": {
+            "answer": "C(4,2)×0,3²×0,7²=6×0,09×0,49=0,2646.",
+            "explanation": "Appliquer la formule binomiale."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une variable suit B(20;0,05). Quel est le nombre moyen de succès ?",
+          "correction": {
+            "answer": "E(X)=20×0,05=1.",
+            "explanation": "L’espérance d’une loi binomiale vaut np."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Dans une boîte, chaque composant a un taux de défaut de 2 %. Sous hypothèses binomiales, calculer la probabilité d’au moins un défaut dans 8 composants.",
+          "correction": {
+            "answer": "1−0,98⁸≈0,1492, soit 14,92 %.",
+            "explanation": "Complément de l’événement aucun défaut."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pourquoi un prélèvement sans remise dans un petit lot n’est-il pas strictement binomial ?",
+          "correction": {
+            "answer": "Les tirages ne sont pas indépendants : la composition restante du lot change après chaque prélèvement.",
+            "explanation": "La loi binomiale suppose des épreuves indépendantes et de même probabilité."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Une épreuve de Bernoulli possède :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Deux issues",
+              "feedback": "Bonne réponse : Deux issues. Succès ou échec."
+            },
+            {
+              "id": "b",
+              "text": "Trois issues obligatoires",
+              "feedback": "Cette proposition (« Trois issues obligatoires ») ne répond pas correctement à la question « Une épreuve de Bernoulli possède : ». Elle doit être écartée au profit de « Deux issues ». À retenir : Succès ou échec."
+            },
+            {
+              "id": "c",
+              "text": "Une infinité d’issues",
+              "feedback": "Cette proposition (« Une infinité d’issues ») ne répond pas correctement à la question « Une épreuve de Bernoulli possède : ». Elle doit être écartée au profit de « Deux issues ». À retenir : Succès ou échec."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Succès ou échec."
+        },
+        {
+          "id": "Q2",
+          "prompt": "Pour X~B(n,p), l’espérance vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "np",
+              "feedback": "Bonne réponse : np. E(X)=np."
+            },
+            {
+              "id": "b",
+              "text": "p/n",
+              "feedback": "Cette proposition (« p/n ») ne répond pas correctement à la question « Pour X~B(n,p), l’espérance vaut : ». Elle doit être écartée au profit de « np ». À retenir : E(X)=np."
+            },
+            {
+              "id": "c",
+              "text": "n+p",
+              "feedback": "Cette proposition (« n+p ») ne répond pas correctement à la question « Pour X~B(n,p), l’espérance vaut : ». Elle doit être écartée au profit de « np ». À retenir : E(X)=np."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "E(X)=np."
+        },
+        {
+          "id": "Q3",
+          "prompt": "La variance d’une loi binomiale vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "np(1−p)",
+              "feedback": "Bonne réponse : np(1−p). V(X)=np(1−p)."
+            },
+            {
+              "id": "b",
+              "text": "np²",
+              "feedback": "Cette proposition (« np² ») ne répond pas correctement à la question « La variance d’une loi binomiale vaut : ». Elle doit être écartée au profit de « np(1−p) ». À retenir : V(X)=np(1−p)."
+            },
+            {
+              "id": "c",
+              "text": "n/p",
+              "feedback": "Cette proposition (« n/p ») ne répond pas correctement à la question « La variance d’une loi binomiale vaut : ». Elle doit être écartée au profit de « np(1−p) ». À retenir : V(X)=np(1−p)."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "V(X)=np(1−p)."
+        },
+        {
+          "id": "Q4",
+          "prompt": "P(A contraire) vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "1−P(A)",
+              "feedback": "Bonne réponse. La somme des probabilités d’un événement et de son contraire vaut 1."
+            },
+            {
+              "id": "b",
+              "text": "P(A)",
+              "feedback": "Cette proposition (« P(A) ») ne répond pas correctement à la question « P(A contraire) vaut : ». Elle doit être écartée au profit de « 1−P(A) ». À retenir : La somme des probabilités d’un événement et de son contraire vaut 1."
+            },
+            {
+              "id": "c",
+              "text": "P(A)²",
+              "feedback": "Cette proposition (« P(A)² ») ne répond pas correctement à la question « P(A contraire) vaut : ». Elle doit être écartée au profit de « 1−P(A) ». À retenir : La somme des probabilités d’un événement et de son contraire vaut 1."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La somme des probabilités d’un événement et de son contraire vaut 1."
+        },
+        {
+          "id": "Q5",
+          "prompt": "La loi binomiale suppose :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Des épreuves indépendantes de même probabilité de succès",
+              "feedback": "Bonne réponse. C’est le modèle de n Bernoulli indépendantes et identiques."
+            },
+            {
+              "id": "b",
+              "text": "Des tirages dépendants sans correction",
+              "feedback": "Cette proposition (« Des tirages dépendants sans correction ») ne répond pas correctement à la question « La loi binomiale suppose : ». Elle doit être écartée au profit de « Des épreuves indépendantes de même probabilité de succès ». À retenir : C’est le modèle de n Bernoulli indépendantes et identiques."
+            },
+            {
+              "id": "c",
+              "text": "Une probabilité qui change à chaque essai",
+              "feedback": "Cette proposition (« Une probabilité qui change à chaque essai ») ne répond pas correctement à la question « La loi binomiale suppose : ». Elle doit être écartée au profit de « Des épreuves indépendantes de même probabilité de succès ». À retenir : C’est le modèle de n Bernoulli indépendantes et identiques."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "C’est le modèle de n Bernoulli indépendantes et identiques."
+        },
+        {
+          "id": "Q6",
+          "prompt": "Pour calculer P(X≥1), une méthode simple est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "1−P(X=0)",
+              "feedback": "Bonne réponse. On utilise l’événement contraire."
+            },
+            {
+              "id": "b",
+              "text": "P(X=0)",
+              "feedback": "Cette proposition (« P(X=0) ») ne répond pas correctement à la question « Pour calculer P(X≥1), une méthode simple est : ». Elle doit être écartée au profit de « 1−P(X=0) ». À retenir : On utilise l’événement contraire."
+            },
+            {
+              "id": "c",
+              "text": "P(X=n) uniquement",
+              "feedback": "Cette proposition (« P(X=n) uniquement ») ne répond pas correctement à la question « Pour calculer P(X≥1), une méthode simple est : ». Elle doit être écartée au profit de « 1−P(X=0) ». À retenir : On utilise l’événement contraire."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "On utilise l’événement contraire."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Pour p=0,2 et n=10, E(X) vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "2",
+              "feedback": "Bonne réponse : 2. 10×0,2=2."
+            },
+            {
+              "id": "b",
+              "text": "5",
+              "feedback": "Cette proposition (« 5 ») ne répond pas correctement à la question « Pour p=0,2 et n=10, E(X) vaut : ». Elle doit être écartée au profit de « 2 ». À retenir : 10×0,2=2."
+            },
+            {
+              "id": "c",
+              "text": "0,2",
+              "feedback": "Cette proposition (« 0,2 ») ne répond pas correctement à la question « Pour p=0,2 et n=10, E(X) vaut : ». Elle doit être écartée au profit de « 2 ». À retenir : 10×0,2=2."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "10×0,2=2."
+        },
+        {
+          "id": "Q8",
+          "prompt": "L’espérance d’une variable binomiale peut être :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Non entière",
+              "feedback": "Bonne réponse. C’est une moyenne théorique qui peut être décimale."
+            },
+            {
+              "id": "b",
+              "text": "Toujours un entier",
+              "feedback": "Cette proposition (« Toujours un entier ») ne répond pas correctement à la question « L’espérance d’une variable binomiale peut être : ». Elle doit être écartée au profit de « Non entière ». À retenir : C’est une moyenne théorique qui peut être décimale."
+            },
+            {
+              "id": "c",
+              "text": "Toujours égale à 1",
+              "feedback": "Cette proposition (« Toujours égale à 1 ») ne répond pas correctement à la question « L’espérance d’une variable binomiale peut être : ». Elle doit être écartée au profit de « Non entière ». À retenir : C’est une moyenne théorique qui peut être décimale."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "C’est une moyenne théorique qui peut être décimale."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Qu’est-ce qu’une épreuve de Bernoulli ?",
+          "back": "Une expérience à deux issues : succès de probabilité p et échec 1−p."
+        },
+        {
+          "id": "F2",
+          "front": "Notation d’une loi binomiale ?",
+          "back": "X~B(n,p)."
+        },
+        {
+          "id": "F3",
+          "front": "Probabilité de k succès ?",
+          "back": "C(n,k)pᵏ(1−p)ⁿ⁻ᵏ."
+        },
+        {
+          "id": "F4",
+          "front": "Espérance binomiale ?",
+          "back": "np."
+        },
+        {
+          "id": "F5",
+          "front": "Variance binomiale ?",
+          "back": "np(1−p)."
+        },
+        {
+          "id": "F6",
+          "front": "Probabilité d’au moins un succès ?",
+          "back": "1−P(X=0)=1−(1−p)ⁿ."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Étudier un contrôle qualité simplifié",
+          "instructions": [
+            "Définir « succès » comme une pièce défectueuse et fixer p=0,03.",
+            "Pour un échantillon de n=12 pièces, calculer P(X=0), P(X=1) et P(X≥1).",
+            "Calculer espérance et variance du nombre de pièces défectueuses.",
+            "Comparer le modèle binomial à un prélèvement sans remise dans un petit lot et expliquer la limite d’indépendance.",
+            "Rédiger une conclusion destinée à un responsable qualité en distinguant probabilité et résultat réel."
+          ],
+          "safety": [
+            "Activité statistique uniquement ; ne pas utiliser les résultats comme certification réelle d’un lot."
+          ]
+        }
+      ],
+      "schemaVersion": 1,
+      "moduleId": "M06",
+      "version": 1,
+      "status": "developed",
+      "level": "intermediate",
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      }
+    },
+    {
+      "id": "M06-L03",
+      "title": "Sujet type 1 : station de pompage solaire (PV, MAS, GRAFCET)",
+      "estimatedMinutes": 130,
+      "objectives": [
+        "Analyser un sujet technique en identifiant les données utiles.",
+        "Mobiliser les méthodes de calcul et de justification du BAC F3.",
+        "Présenter une démarche structurée avec unités et hypothèses.",
+        "Vérifier la cohérence des résultats et les aspects de sécurité."
+      ],
+      "prerequisites": [
+        "Modules d’électrotechnique, machines, automatismes et installations.",
+        "Lecture attentive d’un énoncé et maîtrise des unités."
+      ],
+      "sections": [
+        {
+          "id": "s1",
+          "type": "course",
+          "title": "1. Statut du sujet et méthode",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Cette leçon est un sujet type pédagogique construit pour l’entraînement ; ce n’est pas une annale officielle. Les données numériques ci-dessous sont des données d’exercice, pas des caractéristiques d’une station réelle."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Lire les trois parties, relever les données et leurs unités, puis établir un plan de résolution. Ne jamais compléter une donnée absente par une valeur inventée."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "course",
+          "title": "2. Données de l’étude",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "On étudie une station fictive alimentée par un générateur photovoltaïque. Besoin énergétique journalier de l’ensemble : 4,0 kWh/j. Ressource solaire équivalente retenue pour l’exercice : 5 HSP/j. Ratio de performance global : 0,75."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le moteur asynchrone triphasé entraîne une pompe. Les données simplifiées de la plaque sont : puissance utile nominale 2,2 kW, tension 400 V, cosφ=0,82, rendement 0,80, fréquence 50 Hz. Vitesse synchrone : 1500 tr/min et vitesse mesurée : 1440 tr/min."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "course",
+          "title": "3. Partie A – Pré-dimensionnement PV",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La puissance crête minimale théorique s’estime par Ppv=Ejour/(HSP×PR). Avec 4,0 kWh/j, 5 HSP/j et PR=0,75, le calcul donne environ 1,067 kWc. Cette valeur ne constitue pas un dimensionnement final : saison défavorable, stockage, autonomie, pertes détaillées et appels de puissance restent à étudier."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le bilan énergétique doit être établi à partir des charges et durées d’utilisation. Pour un moteur, tenir compte du rendement entre puissance électrique absorbée et puissance mécanique utile."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "course",
+          "title": "4. Partie B – Courant, glissement et puissances",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le courant nominal simplifié du moteur se calcule à partir de Pabs=Pu/η puis Pabs=√3UIcosφ. Le glissement relatif vaut g=(ns−n)/ns. La vitesse synchrone est déterminée par fréquence et nombre de pôles ; ici elle est fournie pour éviter toute ambiguïté."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le rendement est le rapport puissance utile sur puissance absorbée. Le facteur de puissance n’est pas un rendement : il décrit le déphasage et la forme de courant dans le modèle sinusoïdal."
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "type": "course",
+          "title": "5. Partie C – GRAFCET de la station",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un GRAFCET simple peut comprendre attente, vérification niveau d’eau, autorisation énergétique, démarrage pompe, pompage, arrêt sur niveau haut et retour en attente. Une condition manque d’eau doit empêcher le démarrage ou provoquer un arrêt selon le cahier des charges."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les sécurités de puissance et de personne ne doivent pas reposer uniquement sur une variable d’un automate standard. Les protections électriques et dispositifs de sécurité doivent être étudiés séparément."
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "type": "course",
+          "title": "6. Organisation de la réponse",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour chaque calcul, écrire formule littérale, valeurs, unités et résultat. Expliquer les hypothèses : régime triphasé équilibré, données nominales, rendement supposé constant et modèle PV simplifié."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dans les questions de schéma, nommer les étapes, transitions, réceptivités et actions. Les conditions doivent être explicites et non contradictoires."
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "type": "course",
+          "title": "7. Contrôles de cohérence",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une puissance PV en kWc doit être comparée à une énergie en kWh/j en tenant compte des heures équivalentes et du PR. Un courant calculé doit être cohérent avec la puissance, la tension et le facteur de puissance."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Un glissement doit être compris entre 0 et 1 en fonctionnement moteur asynchrone usuel, et souvent exprimé en pourcentage. Un résultat négatif ou supérieur à 100 % signale probablement une erreur de données ou de calcul."
+            }
+          ]
+        },
+        {
+          "id": "s8",
+          "type": "course",
+          "title": "8. Barème et autoévaluation",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour s’entraîner, proposer un barème indicatif sur 20 : bilan et PV 6 points, moteur 7 points, GRAFCET et sécurité 5 points, présentation/justification 2 points. Ce barème est pédagogique et ne prétend pas reproduire un barème officiel."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Après correction, classer chaque erreur : compréhension, formule, unité, calcul, schéma ou sécurité. Refaire les questions ratées sans consulter la correction."
+            }
+          ]
+        },
+        {
+          "id": "complement-pedagogique-m06-l03",
+          "type": "course",
+          "title": "Complément pédagogique — Démarche d’analyse d’une station de pompage solaire",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Décompose le système en chaîne d’énergie et chaîne d’information : générateur photovoltaïque, conversion et éventuel stockage, alimentation du moteur, pompe, circuit hydraulique, capteurs et commande. Associe à chaque bloc les grandeurs d’entrée et de sortie pertinentes."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Établis le besoin hydraulique à partir du débit et de la hauteur manométrique lorsque ces données sont disponibles. La puissance hydraulique dépend du produit de la masse volumique, de l’accélération de la pesanteur, du débit et de la hauteur ; la puissance électrique appelée doit ensuite tenir compte du rendement global de la chaîne."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Vérifie la compatibilité entre générateur, convertisseur et moteur, puis analyse la séquence de commande : autorisation, démarrage, fonctionnement, arrêt sur manque d’eau ou défaut. Les protections contre le fonctionnement à sec, les surintensités et les surtensions doivent être traitées comme des exigences de conception, pas comme des options."
+            },
+            {
+              "kind": "callout",
+              "title": "À retenir",
+              "text": "Une bonne réponse technique relie toujours les données de l’énoncé, le modèle choisi, le calcul, les unités et l’interprétation physique. Les hypothèses et les règles de sécurité doivent être explicites."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Sujet type 1 : station de pompage solaire (PV, MAS, GRAFCET)",
+              "text": "Ne confonds pas puissance crête (kWc), puissance instantanée (kW) et énergie (kWh). Dimensionne à partir du profil réel des charges, de l'irradiation du site et des pertes ; les températures élevées du Sahel peuvent réduire la puissance des modules. Vérifie les limites de tension/courant des équipements et les protections DC/AC selon leurs notices. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Sujet type 1 : station de pompage solaire (PV, MAS, GRAFCET)",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Sujet type 1 : station de pompage solaire (PV, MAS, GRAFCET)\"><title>Sujet type 1 : station de pompage solaire (PV, MAS, GRAFCET)</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Sujet type 1 : station de pompage solaire (PV, MAS, GRAFCET)</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Rayonnement</tspan><tspan x=\"94.0\" dy=\"20\">solaire</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Modules PV</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Régulateur / MPPT</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Batterie</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Onduleur</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Charges AC / DC</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Calculer la puissance PV théorique pour Ejour=4 kWh/j, HSP=5 h/j et PR=0,75.",
+          "correction": {
+            "answer": "Ppv=4/(5×0,75)=1,067 kWc environ.",
+            "explanation": "Ppv=E/(HSP×PR)."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pour Pu=2,2 kW et η=0,80, calculer la puissance active absorbée.",
+          "correction": {
+            "answer": "Pabs=2,2/0,8=2,75 kW.",
+            "explanation": "η=Pu/Pabs."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Avec Pabs=2,75 kW, U=400 V et cosφ=0,82, calculer le courant de ligne triphasé.",
+          "correction": {
+            "answer": "I=2750/(√3×400×0,82)≈4,84 A.",
+            "explanation": "Utiliser la relation triphasée équilibrée."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Calculer le glissement pour ns=1500 tr/min et n=1440 tr/min.",
+          "correction": {
+            "answer": "g=(1500−1440)/1500=0,04=4 %.",
+            "explanation": "Le glissement est l’écart relatif entre vitesse synchrone et vitesse rotorique."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Quelle énergie quotidienne est produite par 1,2 kWc avec HSP=5 et PR=0,75 ?",
+          "correction": {
+            "answer": "E≈1,2×5×0,75=4,5 kWh/j.",
+            "explanation": "Productible simplifié."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Citer trois conditions logiques possibles avant d’autoriser le démarrage de la pompe.",
+          "correction": {
+            "answer": "Niveau d’eau suffisant, défaut absent, disponibilité énergie/bus, mode automatique autorisé.",
+            "explanation": "Les conditions proviennent du cahier des charges et doivent être validées."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Si le niveau bas manque d’eau est détecté pendant le pompage, quelle réaction fonctionnelle prévoir ?",
+          "correction": {
+            "answer": "Arrêter la pompe et signaler le défaut ou l’état manque d’eau selon le cahier des charges.",
+            "explanation": "La protection contre marche à sec évite d’endommager la pompe."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "conceptual",
+          "difficulty": 3,
+          "prompt": "Pourquoi le dimensionnement PV calculé n’est-il pas un dimensionnement final ?",
+          "correction": {
+            "answer": "Il ne prend pas encore en compte saison défavorable, stockage, autonomie, tensions, courants, protections et démarrages.",
+            "explanation": "La formule simplifiée sert uniquement de première estimation."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Ce sujet type est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Un sujet pédagogique d’entraînement",
+              "feedback": "Bonne réponse. Les données sont fictives et servent à l’apprentissage."
+            },
+            {
+              "id": "b",
+              "text": "Une annale officielle certifiée",
+              "feedback": "Cette proposition (« Une annale officielle certifiée ») ne répond pas correctement à la question « Ce sujet type est : ». Elle doit être écartée au profit de « Un sujet pédagogique d’entraînement ». À retenir : Les données sont fictives et servent à l’apprentissage."
+            },
+            {
+              "id": "c",
+              "text": "Un document de l’exploitant",
+              "feedback": "Cette proposition (« Un document de l’exploitant ») ne répond pas correctement à la question « Ce sujet type est : ». Elle doit être écartée au profit de « Un sujet pédagogique d’entraînement ». À retenir : Les données sont fictives et servent à l’apprentissage."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les données sont fictives et servent à l’apprentissage."
+        },
+        {
+          "id": "Q2",
+          "prompt": "La puissance PV théorique est estimée par :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Ejour/(HSP×PR)",
+              "feedback": "Bonne réponse. On divise le besoin énergétique par l’énergie produite par kWc."
+            },
+            {
+              "id": "b",
+              "text": "Ejour×PR/HSP",
+              "feedback": "Cette proposition (« Ejour×PR/HSP ») ne répond pas correctement à la question « La puissance PV théorique est estimée par : ». Elle doit être écartée au profit de « Ejour/(HSP×PR) ». À retenir : On divise le besoin énergétique par l’énergie produite par kWc."
+            },
+            {
+              "id": "c",
+              "text": "HSP/Ejour",
+              "feedback": "Cette proposition (« HSP/Ejour ») ne répond pas correctement à la question « La puissance PV théorique est estimée par : ». Elle doit être écartée au profit de « Ejour/(HSP×PR) ». À retenir : On divise le besoin énergétique par l’énergie produite par kWc."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "On divise le besoin énergétique par l’énergie produite par kWc."
+        },
+        {
+          "id": "Q3",
+          "prompt": "Le rendement moteur vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Pu/Pabs",
+              "feedback": "Bonne réponse. Le rendement est la puissance utile divisée par la puissance absorbée."
+            },
+            {
+              "id": "b",
+              "text": "Pabs/Pu",
+              "feedback": "Cette proposition (« Pabs/Pu ») ne répond pas correctement à la question « Le rendement moteur vaut : ». Elle doit être écartée au profit de « Pu/Pabs ». À retenir : Le rendement est la puissance utile divisée par la puissance absorbée."
+            },
+            {
+              "id": "c",
+              "text": "U/I",
+              "feedback": "Cette proposition (« U/I ») ne répond pas correctement à la question « Le rendement moteur vaut : ». Elle doit être écartée au profit de « Pu/Pabs ». À retenir : Le rendement est la puissance utile divisée par la puissance absorbée."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le rendement est la puissance utile divisée par la puissance absorbée."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Le glissement d’un moteur asynchrone vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "(ns−n)/ns",
+              "feedback": "Bonne réponse. Le glissement compare les vitesses synchrone et rotorique."
+            },
+            {
+              "id": "b",
+              "text": "n/ns",
+              "feedback": "Cette proposition (« n/ns ») ne répond pas correctement à la question « Le glissement d’un moteur asynchrone vaut : ». Elle doit être écartée au profit de « (ns−n)/ns ». À retenir : Le glissement compare les vitesses synchrone et rotorique."
+            },
+            {
+              "id": "c",
+              "text": "ns+n",
+              "feedback": "Cette proposition (« ns+n ») ne répond pas correctement à la question « Le glissement d’un moteur asynchrone vaut : ». Elle doit être écartée au profit de « (ns−n)/ns ». À retenir : Le glissement compare les vitesses synchrone et rotorique."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le glissement compare les vitesses synchrone et rotorique."
+        },
+        {
+          "id": "Q5",
+          "prompt": "La formule de courant triphasé utilisée suppose :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Un système équilibré et sinusoïdal dans le modèle",
+              "feedback": "Bonne réponse. P=√3UIcosφ pour le triphasé équilibré."
+            },
+            {
+              "id": "b",
+              "text": "Un réseau monophasé",
+              "feedback": "Cette proposition (« Un réseau monophasé ») ne répond pas correctement à la question « La formule de courant triphasé utilisée suppose : ». Elle doit être écartée au profit de « Un système équilibré et sinusoïdal dans le modèle ». À retenir : P=√3UIcosφ pour le triphasé équilibré."
+            },
+            {
+              "id": "c",
+              "text": "Un moteur à courant continu",
+              "feedback": "Cette proposition (« Un moteur à courant continu ») ne répond pas correctement à la question « La formule de courant triphasé utilisée suppose : ». Elle doit être écartée au profit de « Un système équilibré et sinusoïdal dans le modèle ». À retenir : P=√3UIcosφ pour le triphasé équilibré."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "P=√3UIcosφ pour le triphasé équilibré."
+        },
+        {
+          "id": "Q6",
+          "prompt": "Une condition manque d’eau doit :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Empêcher ou arrêter le pompage selon le cahier des charges",
+              "feedback": "Bonne réponse. La marche à sec peut endommager la pompe."
+            },
+            {
+              "id": "b",
+              "text": "Être ignorée",
+              "feedback": "Cette proposition (« Être ignorée ») ne répond pas correctement à la question « Une condition manque d’eau doit : ». Elle doit être écartée au profit de « Empêcher ou arrêter le pompage selon le cahier des charges ». À retenir : La marche à sec peut endommager la pompe."
+            },
+            {
+              "id": "c",
+              "text": "Forcer le moteur en marche",
+              "feedback": "Cette proposition (« Forcer le moteur en marche ») ne répond pas correctement à la question « Une condition manque d’eau doit : ». Elle doit être écartée au profit de « Empêcher ou arrêter le pompage selon le cahier des charges ». À retenir : La marche à sec peut endommager la pompe."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La marche à sec peut endommager la pompe."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Un calcul doit présenter :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Formule, application, unité et résultat",
+              "feedback": "Bonne réponse. La démarche doit être vérifiable."
+            },
+            {
+              "id": "b",
+              "text": "Uniquement un nombre",
+              "feedback": "Cette proposition (« Uniquement un nombre ») ne répond pas correctement à la question « Un calcul doit présenter : ». Elle doit être écartée au profit de « Formule, application, unité et résultat ». À retenir : La démarche doit être vérifiable."
+            },
+            {
+              "id": "c",
+              "text": "Une valeur supposée",
+              "feedback": "Cette proposition (« Une valeur supposée ») ne répond pas correctement à la question « Un calcul doit présenter : ». Elle doit être écartée au profit de « Formule, application, unité et résultat ». À retenir : La démarche doit être vérifiable."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La démarche doit être vérifiable."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Le dimensionnement PV complet doit aussi étudier :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Stockage, saison, protections et appels de puissance",
+              "feedback": "Bonne réponse. Le calcul simplifié ne couvre pas toutes les contraintes."
+            },
+            {
+              "id": "b",
+              "text": "La couleur des panneaux",
+              "feedback": "Cette proposition (« La couleur des panneaux ») ne répond pas correctement à la question « Le dimensionnement PV complet doit aussi étudier : ». Elle doit être écartée au profit de « Stockage, saison, protections et appels de puissance ». À retenir : Le calcul simplifié ne couvre pas toutes les contraintes."
+            },
+            {
+              "id": "c",
+              "text": "Uniquement le nombre de modules",
+              "feedback": "Cette proposition (« Uniquement le nombre de modules ») ne répond pas correctement à la question « Le dimensionnement PV complet doit aussi étudier : ». Elle doit être écartée au profit de « Stockage, saison, protections et appels de puissance ». À retenir : Le calcul simplifié ne couvre pas toutes les contraintes."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le calcul simplifié ne couvre pas toutes les contraintes."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Formule de pré-dimensionnement PV ?",
+          "back": "Ppv≈Ejour/(HSP×PR)."
+        },
+        {
+          "id": "F2",
+          "front": "Puissance absorbée moteur ?",
+          "back": "Pabs=Pu/η."
+        },
+        {
+          "id": "F3",
+          "front": "Courant triphasé ?",
+          "back": "I=P/(√3Ucosφ)."
+        },
+        {
+          "id": "F4",
+          "front": "Glissement MAS ?",
+          "back": "g=(ns−n)/ns."
+        },
+        {
+          "id": "F5",
+          "front": "Donnée manque d’eau ?",
+          "back": "Condition d’interdiction ou d’arrêt de la pompe."
+        },
+        {
+          "id": "F6",
+          "front": "Pourquoi les sujets sont étiquetés pédagogiques ?",
+          "back": "Pour ne pas les confondre avec des annales officielles vérifiées."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Composer le sujet type de station de pompage",
+          "instructions": [
+            "Traiter les huit exercices en temps limité, sans consulter les corrections.",
+            "Rédiger un bilan PV et justifier les limites du pré-dimensionnement.",
+            "Présenter les calculs moteur avec unités et hypothèses.",
+            "Dessiner un GRAFCET avec attente, autorisation, pompage, arrêt niveau haut et défaut manque d’eau.",
+            "Corriger en attribuant le barème indicatif et classer les erreurs."
+          ],
+          "safety": [
+            "Sujet d’entraînement uniquement. Aucun câblage ni essai sur pompe réelle."
+          ]
+        }
+      ],
+      "schemaVersion": 1,
+      "moduleId": "M06",
+      "version": 1,
+      "status": "developed",
+      "level": "intermediate",
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Sujet type 1 : station de pompage solaire (PV, MAS, GRAFCET)",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Un petit poste isolé du réseau doit alimenter une charge de 2,4 kWh/j. Le site reçoit 5 h solaires équivalentes par jour. On retient provisoirement un ratio de performance PR = 0,75. La charge fonctionne sous 230 V AC après conversion.",
+        "tasks": [
+          "Calculer la puissance crête PV minimale théorique.",
+          "Calculer l’énergie journalière à fournir par la batterie si l’autonomie demandée est de 1 jour, en négligeant provisoirement les pertes de stockage.",
+          "Citer les vérifications et protections indispensables avant validation du dimensionnement."
+        ],
+        "correction": [
+          {
+            "step": "1. Puissance PV",
+            "detail": "Ppv = E/(HSP × PR) = 2,4/(5 × 0,75) = 0,64 kWc. Il s’agit d’un pré-dimensionnement énergétique, pas d’un choix final de modules."
+          },
+          {
+            "step": "2. Énergie batterie",
+            "detail": "Énergie utile minimale = 2,4 kWh pour une journée. La capacité nominale doit être supérieure après prise en compte de la profondeur de décharge autorisée, du rendement, de la température et du vieillissement."
+          },
+          {
+            "step": "3. Validation",
+            "detail": "Vérifier Voc à la température minimale, Vmp, courant Isc, limites MPPT, sections, protections DC/AC, mise à la terre, ventilation/échauffement et notices. En climat chaud sahélien, appliquer les coefficients de température du fabricant."
+          }
+        ],
+        "finalAnswer": "Pré-dimensionnement PV : 0,64 kWc ; stockage utile : au moins 2,4 kWh avant marges et pertes. Les valeurs finales exigent le profil horaire, la tension batterie, la profondeur de décharge et les fiches fabricants."
+      }
+    },
+    {
+      "id": "M06-L04",
+      "title": "Sujet type 2 : poste de transformation et usine (transformateur, Boucherot, TT)",
+      "estimatedMinutes": 130,
+      "objectives": [
+        "Analyser un sujet technique en identifiant les données utiles.",
+        "Mobiliser les méthodes de calcul et de justification du BAC F3.",
+        "Présenter une démarche structurée avec unités et hypothèses.",
+        "Vérifier la cohérence des résultats et les aspects de sécurité."
+      ],
+      "prerequisites": [
+        "Modules d’électrotechnique, machines, automatismes et installations.",
+        "Lecture attentive d’un énoncé et maîtrise des unités."
+      ],
+      "sections": [
+        {
+          "id": "s1",
+          "type": "course",
+          "title": "1. Statut du sujet et données fournies",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Ce sujet type est une épreuve blanche pédagogique, non une annale officielle. Les données numériques sont créées pour l’entraînement et ne décrivent pas un poste réel."
+            },
+            {
+              "kind": "paragraph",
+              "text": "L’exercice porte sur transformateur, bilan de puissances et protection en régime TT. Les données manquantes doivent être signalées ; aucune valeur réglementaire ne doit être supposée."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "course",
+          "title": "2. Données du transformateur",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Transformateur monophasé d’exercice : puissance apparente nominale 10 kVA, tension primaire 230 V, tension secondaire 115 V. À l’essai à vide : U1=230 V, U20=116 V, P0=120 W. À l’essai en court-circuit ramené au courant nominal : Pcc=250 W et Ucc=18 V."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour simplifier, les pertes fer sont assimilées à P0 et les pertes cuivre à Pcc au courant nominal. Les pertes supplémentaires sont négligées dans cet exercice."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "course",
+          "title": "3. Partie A – Rapport et essais",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le rapport de transformation en tension s’obtient en comparant les tensions primaire et secondaire à vide. L’essai à vide donne une estimation des pertes fer et des caractéristiques de la branche magnétisante. L’essai en court-circuit, réalisé à courant nominal avec tension réduite, renseigne sur les pertes cuivre et l’impédance série."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les résultats doivent être interprétés avec les conventions de mesure et les grandeurs ramenées au même côté. Ne pas confondre tension de court-circuit et tension nominale."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "course",
+          "title": "4. Partie B – Bilan de puissances et Boucherot",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Dans un bilan de charges, les puissances actives P s’additionnent algébriquement, de même que les puissances réactives Q. La puissance apparente totale se déduit ensuite par S=√(P²+Q²)."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour un récepteur monophasé sinusoïdal, Q=P tanφ et cosφ=P/S. Une compensation capacitive fournit une puissance réactive capacitive qui réduit la demande inductive vue par la source."
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "type": "course",
+          "title": "5. Calcul de compensation",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour passer d’un facteur de puissance initial cosφ1 à un facteur cible cosφ2, la puissance réactive capacitive nécessaire dans le modèle sinusoïdal est Qc=P(tanφ1−tanφ2). Le choix final du condensateur dépend de la tension, fréquence, couplage, harmoniques et règles du réseau."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Une compensation excessive peut créer un facteur de puissance capacitif et des surtensions ou résonances. Il faut étudier l’installation et les harmoniques avant de choisir une batterie de condensateurs."
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "type": "course",
+          "title": "6. Partie C – Régime TT et DDR",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "En régime TT, les masses de l’installation sont reliées à une prise de terre locale et la protection différentielle joue un rôle essentiel. La relation de principe RA×IΔn≤UL doit être vérifiée avec les valeurs et conditions prescrites par le référentiel local applicable."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La valeur UL, les temps de coupure et le type de DDR ne doivent pas être inventés : ils doivent être extraits des règles applicables et du dossier technique. Le schéma de terre et la continuité PE doivent être vérifiés."
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "type": "course",
+          "title": "7. Méthode de résolution de l’épreuve",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Commencer par le rapport du transformateur et l’interprétation des essais. Enchaîner sur le bilan P/Q, calculer S et cosφ, puis dimensionner théoriquement Qc. Terminer par l’analyse du schéma TT et des documents de protection."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Chaque partie doit préciser les hypothèses et les unités. Une réponse de sécurité doit expliquer le principe sans prétendre remplacer une étude réglementaire réelle."
+            }
+          ]
+        },
+        {
+          "id": "s8",
+          "type": "course",
+          "title": "8. Barème indicatif et contrôle",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Barème d’entraînement sur 20 : transformateur 6 points, bilan de puissances/compensation 8 points, régime TT et sécurité 4 points, présentation 2 points. Il s’agit d’un barème de travail, non officiel."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Vérifier les ordres de grandeur : le rendement d’un transformateur doit être inférieur ou égal à 100 %, Qc doit être positif si l’on compense une charge inductive pour augmenter cosφ, et la protection TT dépend des paramètres de terre et du DDR."
+            }
+          ]
+        },
+        {
+          "id": "complement-pedagogique-m06-l04",
+          "type": "course",
+          "title": "Complément pédagogique — Démarche d’analyse d’un poste et d’une installation industrielle",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Commence par lire le schéma unifilaire et identifier les niveaux de tension, le transformateur, les départs, les récepteurs et les protections. Pour chaque équipement, relève les caractéristiques nominales et les conditions d’exploitation avant de calculer les courants ou les puissances."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour le bilan de puissance, distingue puissance active, réactive et apparente. La méthode de Boucherot consiste à sommer séparément les puissances actives et réactives des récepteurs avant de déterminer la puissance apparente résultante. Ne somme pas directement les puissances apparentes comme s’il s’agissait de scalaires dans tous les cas."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour le régime de neutre TT, identifie la prise de terre des masses, le dispositif différentiel et les conditions de coupure. Vérifie la continuité des conducteurs de protection et les règles de sécurité. Un calcul de sujet ne remplace pas les mesures réglementaires et la vérification sur site."
+            },
+            {
+              "kind": "callout",
+              "title": "À retenir",
+              "text": "Une bonne réponse technique relie toujours les données de l’énoncé, le modèle choisi, le calcul, les unités et l’interprétation physique. Les hypothèses et les règles de sécurité doivent être explicites."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Sujet type 2 : poste de transformation et usine (transformateur, Boucherot, TT)",
+              "text": "Sépare les grandeurs primaire et secondaire et précise toujours les tensions composées ou simples. Vérifie rapport de transformation, couplage, puissance apparente, courant nominal et conditions de court-circuit. Les essais et changements de prises se font hors tension selon procédure et par personnel habilité. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Sujet type 2 : poste de transformation et usine (transformateur, Boucherot, TT)",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Sujet type 2 : poste de transformation et usine (transformateur, Boucherot, TT)\"><title>Sujet type 2 : poste de transformation et usine (transformateur, Boucherot, TT)</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Sujet type 2 : poste de transformation et usine (transformateur, Boucherot, TT)</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Réseau primaire</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Enroulement</tspan><tspan x=\"252.0\" dy=\"20\">primaire</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Circuit magnétique</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Enroulement</tspan><tspan x=\"568.0\" dy=\"20\">secondaire</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Charge</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Calculer le rapport U1/U20 avec 230 V et 116 V.",
+          "correction": {
+            "answer": "m=230/116≈1,983.",
+            "explanation": "Le rapport de tension est calculé à vide pour ce modèle."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Estimer le rendement du transformateur à charge nominale avec P0=120 W et Pcc=250 W, si la puissance utile est 10 kW.",
+          "correction": {
+            "answer": "η=10000/(10000+120+250)≈96,43 %.",
+            "explanation": "Les pertes totales simplifiées sont P0+Pcc au courant nominal."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une installation absorbe P=12 kW et Q=9 kvar. Calculer S et cosφ.",
+          "correction": {
+            "answer": "S=√(12²+9²)=15 kVA ; cosφ=12/15=0,8.",
+            "explanation": "Le triangle des puissances donne S²=P²+Q²."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Calculer Qc pour P=12 kW, cosφ1=0,8 et cosφ2=0,95.",
+          "correction": {
+            "answer": "tanφ1=0,75 ; tanφ2≈0,329 ; Qc≈12×(0,75−0,329)=5,05 kvar.",
+            "explanation": "Utiliser Qc=P(tanφ1−tanφ2)."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pourquoi P0 est-il mesuré à vide ?",
+          "correction": {
+            "answer": "Pour estimer principalement les pertes fer et la branche magnétisante lorsque le courant secondaire est nul.",
+            "explanation": "L’essai à vide sépare les pertes liées au flux de celles liées au courant de charge."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pourquoi l’essai en court-circuit se fait-il à tension réduite ?",
+          "correction": {
+            "answer": "Pour faire circuler le courant d’essai requis sans appliquer la tension nominale au court-circuit.",
+            "explanation": "La tension nécessaire est faible du fait de l’impédance série."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Dans le modèle TT, calculer RA×IΔn pour RA=80 Ω et IΔn=0,03 A.",
+          "correction": {
+            "answer": "2,4 V.",
+            "explanation": "Le produit s’exprime en volts ; la comparaison à UL dépend du référentiel applicable."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "conceptual",
+          "difficulty": 3,
+          "prompt": "Pourquoi ne peut-on pas conclure à la conformité TT avec le seul produit calculé ?",
+          "correction": {
+            "answer": "Il faut connaître UL applicable, le temps de coupure, le DDR choisi, la continuité PE et les conditions de mesure/règles locales.",
+            "explanation": "La conformité nécessite l’ensemble des vérifications normatives et techniques."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "L’essai à vide d’un transformateur permet principalement d’estimer :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Les pertes fer et la branche magnétisante",
+              "feedback": "Bonne réponse. Le secondaire est ouvert et le courant est faible."
+            },
+            {
+              "id": "b",
+              "text": "Les pertes mécaniques du moteur",
+              "feedback": "Cette proposition (« Les pertes mécaniques du moteur ») ne répond pas correctement à la question « L’essai à vide d’un transformateur permet principalement d’estimer : ». Elle doit être écartée au profit de « Les pertes fer et la branche magnétisante ». À retenir : Le secondaire est ouvert et le courant est faible."
+            },
+            {
+              "id": "c",
+              "text": "La fréquence du réseau",
+              "feedback": "Cette proposition (« La fréquence du réseau ») ne répond pas correctement à la question « L’essai à vide d’un transformateur permet principalement d’estimer : ». Elle doit être écartée au profit de « Les pertes fer et la branche magnétisante ». À retenir : Le secondaire est ouvert et le courant est faible."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le secondaire est ouvert et le courant est faible."
+        },
+        {
+          "id": "Q2",
+          "prompt": "L’essai en court-circuit à courant nominal permet notamment d’estimer :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Pertes cuivre et impédance série",
+              "feedback": "Bonne réponse. La tension est réduite et le courant réglé à sa valeur d’essai."
+            },
+            {
+              "id": "b",
+              "text": "Pertes fer uniquement",
+              "feedback": "Cette proposition (« Pertes fer uniquement ») ne répond pas correctement à la question « L’essai en court-circuit à courant nominal permet notamment d’estimer : ». Elle doit être écartée au profit de « Pertes cuivre et impédance série ». À retenir : La tension est réduite et le courant réglé à sa valeur d’essai."
+            },
+            {
+              "id": "c",
+              "text": "La vitesse synchrone",
+              "feedback": "Cette proposition (« La vitesse synchrone ») ne répond pas correctement à la question « L’essai en court-circuit à courant nominal permet notamment d’estimer : ». Elle doit être écartée au profit de « Pertes cuivre et impédance série ». À retenir : La tension est réduite et le courant réglé à sa valeur d’essai."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La tension est réduite et le courant réglé à sa valeur d’essai."
+        },
+        {
+          "id": "Q3",
+          "prompt": "Le théorème de Boucherot additionne séparément :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "P et Q",
+              "feedback": "Bonne réponse. Les puissances actives et réactives se somment algébriquement."
+            },
+            {
+              "id": "b",
+              "text": "Les tensions et les masses",
+              "feedback": "Cette proposition (« Les tensions et les masses ») ne répond pas correctement à la question « Le théorème de Boucherot additionne séparément : ». Elle doit être écartée au profit de « P et Q ». À retenir : Les puissances actives et réactives se somment algébriquement."
+            },
+            {
+              "id": "c",
+              "text": "Les fréquences et les résistances",
+              "feedback": "Cette proposition (« Les fréquences et les résistances ») ne répond pas correctement à la question « Le théorème de Boucherot additionne séparément : ». Elle doit être écartée au profit de « P et Q ». À retenir : Les puissances actives et réactives se somment algébriquement."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les puissances actives et réactives se somment algébriquement."
+        },
+        {
+          "id": "Q4",
+          "prompt": "La puissance apparente vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "√(P²+Q²)",
+              "feedback": "Bonne réponse. Triangle des puissances en régime sinusoïdal."
+            },
+            {
+              "id": "b",
+              "text": "P+Q toujours",
+              "feedback": "Cette proposition (« P+Q toujours ») ne répond pas correctement à la question « La puissance apparente vaut : ». Elle doit être écartée au profit de « √(P²+Q²) ». À retenir : Triangle des puissances en régime sinusoïdal."
+            },
+            {
+              "id": "c",
+              "text": "P/Q",
+              "feedback": "Cette proposition (« P/Q ») ne répond pas correctement à la question « La puissance apparente vaut : ». Elle doit être écartée au profit de « √(P²+Q²) ». À retenir : Triangle des puissances en régime sinusoïdal."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Triangle des puissances en régime sinusoïdal."
+        },
+        {
+          "id": "Q5",
+          "prompt": "La compensation capacitive d’une charge inductive vise à :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Réduire la puissance réactive appelée au réseau",
+              "feedback": "Bonne réponse. Le condensateur fournit une puissance réactive de signe opposé."
+            },
+            {
+              "id": "b",
+              "text": "Augmenter systématiquement le courant",
+              "feedback": "Cette proposition (« Augmenter systématiquement le courant ») ne répond pas correctement à la question « La compensation capacitive d’une charge inductive vise à : ». Elle doit être écartée au profit de « Réduire la puissance réactive appelée au réseau ». À retenir : Le condensateur fournit une puissance réactive de signe opposé."
+            },
+            {
+              "id": "c",
+              "text": "Supprimer les pertes fer",
+              "feedback": "Cette proposition (« Supprimer les pertes fer ») ne répond pas correctement à la question « La compensation capacitive d’une charge inductive vise à : ». Elle doit être écartée au profit de « Réduire la puissance réactive appelée au réseau ». À retenir : Le condensateur fournit une puissance réactive de signe opposé."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le condensateur fournit une puissance réactive de signe opposé."
+        },
+        {
+          "id": "Q6",
+          "prompt": "En TT, les masses sont reliées :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "À une prise de terre locale",
+              "feedback": "Bonne réponse. Le schéma TT prévoit une prise de terre des masses."
+            },
+            {
+              "id": "b",
+              "text": "Directement au conducteur de phase",
+              "feedback": "Cette proposition (« Directement au conducteur de phase ») ne répond pas correctement à la question « En TT, les masses sont reliées : ». Elle doit être écartée au profit de « À une prise de terre locale ». À retenir : Le schéma TT prévoit une prise de terre des masses."
+            },
+            {
+              "id": "c",
+              "text": "Sans conducteur de protection",
+              "feedback": "Cette proposition (« Sans conducteur de protection ») ne répond pas correctement à la question « En TT, les masses sont reliées : ». Elle doit être écartée au profit de « À une prise de terre locale ». À retenir : Le schéma TT prévoit une prise de terre des masses."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le schéma TT prévoit une prise de terre des masses."
+        },
+        {
+          "id": "Q7",
+          "prompt": "La relation RA×IΔn≤UL est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une relation de principe à vérifier selon le référentiel applicable",
+              "feedback": "Bonne réponse. Elle relie prise de terre, DDR et tension limite conventionnelle."
+            },
+            {
+              "id": "b",
+              "text": "Une formule de puissance mécanique",
+              "feedback": "Cette proposition (« Une formule de puissance mécanique ») ne répond pas correctement à la question « La relation RA×IΔn≤UL est : ». Elle doit être écartée au profit de « Une relation de principe à vérifier selon le référentiel applicable ». À retenir : Elle relie prise de terre, DDR et tension limite conventionnelle."
+            },
+            {
+              "id": "c",
+              "text": "Un calcul de rendement",
+              "feedback": "Cette proposition (« Un calcul de rendement ») ne répond pas correctement à la question « La relation RA×IΔn≤UL est : ». Elle doit être écartée au profit de « Une relation de principe à vérifier selon le référentiel applicable ». À retenir : Elle relie prise de terre, DDR et tension limite conventionnelle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Elle relie prise de terre, DDR et tension limite conventionnelle."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Ce sujet type est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une épreuve blanche pédagogique",
+              "feedback": "Bonne réponse. Les données ont été construites pour l’entraînement."
+            },
+            {
+              "id": "b",
+              "text": "Une annale officielle publiée",
+              "feedback": "Cette proposition (« Une annale officielle publiée ») ne répond pas correctement à la question « Ce sujet type est : ». Elle doit être écartée au profit de « Une épreuve blanche pédagogique ». À retenir : Les données ont été construites pour l’entraînement."
+            },
+            {
+              "id": "c",
+              "text": "Un rapport de contrôle réel",
+              "feedback": "Cette proposition (« Un rapport de contrôle réel ») ne répond pas correctement à la question « Ce sujet type est : ». Elle doit être écartée au profit de « Une épreuve blanche pédagogique ». À retenir : Les données ont été construites pour l’entraînement."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les données ont été construites pour l’entraînement."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Essai à vide ?",
+          "back": "Estime principalement pertes fer et branche magnétisante."
+        },
+        {
+          "id": "F2",
+          "front": "Essai en court-circuit ?",
+          "back": "Caractérise les pertes cuivre et l’impédance série au courant d’essai."
+        },
+        {
+          "id": "F3",
+          "front": "Théorème de Boucherot ?",
+          "back": "Addition algébrique séparée des puissances P et Q."
+        },
+        {
+          "id": "F4",
+          "front": "Puissance apparente ?",
+          "back": "S=√(P²+Q²)."
+        },
+        {
+          "id": "F5",
+          "front": "Puissance de compensation ?",
+          "back": "Qc=P(tanφ1−tanφ2) dans le modèle sinusoïdal."
+        },
+        {
+          "id": "F6",
+          "front": "Conformité TT : que faut-il vérifier ?",
+          "back": "Terre, DDR, temps de coupure, PE et prescriptions locales applicables."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Composer le sujet type transformateur et usine",
+          "instructions": [
+            "Traiter les exercices en temps limité et sans consulter les réponses.",
+            "Calculer le rapport et interpréter les essais à vide et en court-circuit.",
+            "Établir le bilan P/Q et calculer le facteur de puissance global.",
+            "Calculer la compensation théorique vers cosφ=0,95 et commenter les risques de surcompensation/harmoniques.",
+            "Analyser le schéma TT en listant toutes les données nécessaires à la vérification.",
+            "Corriger avec le barème indicatif et identifier les notions à réviser."
+          ],
+          "safety": [
+            "Sujet d’entraînement uniquement ; aucun travail sur un poste réel.",
+            "Les valeurs de protection, tensions limites et temps de coupure doivent provenir du référentiel local applicable."
+          ]
+        }
+      ],
+      "schemaVersion": 1,
+      "moduleId": "M06",
+      "version": 1,
+      "status": "developed",
+      "level": "intermediate",
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Sujet type 2 : poste de transformation et usine (transformateur, Boucherot, TT)",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Un récepteur triphasé équilibré est alimenté sous 400 V entre phases, 50 Hz. Il absorbe une puissance active de 18 kW avec cosφ = 0,80. On néglige les harmoniques pour ce premier calcul.",
+        "tasks": [
+          "Calculer le courant de ligne.",
+          "Calculer la puissance apparente et la puissance réactive.",
+          "Indiquer les informations de plaque et les protections à vérifier avant mise en service."
+        ],
+        "correction": [
+          {
+            "step": "1. Courant",
+            "detail": "P = √3 U I cosφ, donc I = 18 000/(√3 × 400 × 0,80) ≈ 32,5 A."
+          },
+          {
+            "step": "2. Puissances",
+            "detail": "S = P/cosφ = 18/0,8 = 22,5 kVA. φ = arccos(0,8) ≈ 36,87°. Q = P tanφ = 18 × 0,75 = 13,5 kvar."
+          },
+          {
+            "step": "3. Vérifications",
+            "detail": "Vérifier plaque, tension/couplage, courant nominal, régime de service, cosφ, démarrage, section des conducteurs, protection contre surcharge et court-circuit, continuité PE et coordination. Les réglages dépendent du matériel et des règles applicables."
+          }
+        ],
+        "finalAnswer": "I ≈ 32,5 A ; S = 22,5 kVA ; Q ≈ 13,5 kvar. Le calcul suppose une charge équilibrée et sinusoïdale."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1590 @@
+{
+  "catalog": {
+    "schemaVersion": 1,
+    "id": "M07",
+    "title": "Travaux pratiques d’atelier : câblage, essais et mesures",
+    "description": "Méthodes de câblage, sécurité et dépannage, essais de machines et mesures instrumentées. Les activités sont prévues en simulation ou maquette didactique.",
+    "level": "intermediate",
+    "lessons": [
+      {
+        "id": "M07-L01",
+        "title": "Méthodologie de câblage d’armoire industrielle",
+        "estimatedMinutes": 110,
+        "status": "developed"
+      },
+      {
+        "id": "M07-L02",
+        "title": "Procédure de mise sous tension et dépannage",
+        "estimatedMinutes": 120,
+        "status": "developed"
+      },
+      {
+        "id": "M07-L03",
+        "title": "Essais de machines et mesures : oscilloscope et wattmètre",
+        "estimatedMinutes": 125,
+        "status": "developed"
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "id": "M07-L01",
+      "title": "Méthodologie de câblage d’armoire industrielle",
+      "estimatedMinutes": 110,
+      "objectives": [
+        "Préparer le câblage à partir d’un dossier technique.",
+        "Organiser l’implantation des composants.",
+        "Distinguer les cheminements puissance, commande et signaux.",
+        "Appliquer repérage, sections et serrage selon documents.",
+        "Décrire les contrôles hors tension avant réception.",
+        "Assurer traçabilité et mise à jour documentaire."
+      ],
+      "prerequisites": [
+        "Lecture de schémas électriques.",
+        "Connaissance de l’appareillage et des conducteurs.",
+        "Notions de protection et de consignation."
+      ],
+      "sections": [
+        {
+          "id": "s1",
+          "type": "course",
+          "title": "1. Préparer l’intervention et lire le dossier",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Avant toute implantation, réunir le schéma de puissance, le schéma de commande, la nomenclature, les plans d’implantation, les notices et les règles applicables. Vérifier les indices de révision et s’assurer que tous les documents décrivent la même version du système."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Repérer les sources d’énergie, les tensions, les courants, les circuits de commande et les fonctions de sécurité. En cas de contradiction documentaire, suspendre l’exécution et demander clarification ; ne pas improviser un raccordement."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "course",
+          "title": "2. Implantation des composants",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Organiser l’armoire selon les fonctions : alimentation, protections, commande, automate, interfaces, borniers et départs de puissance. Prévoir accessibilité, maintenance, ventilation et dissipation thermique. Les distances et dégagements doivent respecter les notices des fabricants."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les composants sensibles aux perturbations peuvent nécessiter une séparation physique des sources de puissance et des câbles de signaux. Éviter les croisements inutiles et appliquer les prescriptions CEM du matériel."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "course",
+          "title": "3. Cheminement et séparation des conducteurs",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Séparer autant que possible les conducteurs de puissance, commande, analogiques et communication. Si un croisement est nécessaire, le réaliser de manière organisée et généralement à angle proche de 90° lorsque la conception le permet."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Respecter rayons de courbure, taux de remplissage des goulottes, tenue mécanique, protection contre arêtes et chaleur. Les chemins de câbles ne doivent pas gêner la fermeture des portes ni l’accès aux organes de coupure."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "course",
+          "title": "4. Sections, couleurs et repérage",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La section des conducteurs dépend du courant, du mode de pose, de la température, du groupement, de la chute de tension, du court-circuit et des prescriptions applicables. Les couleurs et repères doivent respecter les règles en vigueur et la documentation du projet."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Chaque fil, borne et appareil doit être repéré de manière durable et cohérente avec les schémas. Le repérage facilite contrôle, dépannage et modification. Ne jamais se fier uniquement à la couleur d’un conducteur pour identifier sa fonction."
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "type": "course",
+          "title": "5. Raccordement et qualité mécanique",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Les embouts, cosses et accessoires doivent être adaptés au type et à la section du conducteur et aux bornes. Respecter les couples de serrage du constructeur avec l’outil adapté. Un serrage insuffisant peut provoquer échauffement et arc ; un serrage excessif peut détériorer borne ou conducteur."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Éviter brins coupés, cuivre apparent excessif, isolant pincé et efforts mécaniques sur les bornes. Prévoir maintien des câbles, presse-étoupes et décharge de traction selon environnement."
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "type": "course",
+          "title": "6. Contrôles hors tension avant mise en service",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Les contrôles comprennent inspection visuelle, conformité au schéma, repérage, continuité des conducteurs de protection, contrôle de serrage selon procédure et vérifications électriques adaptées. Les essais d’isolement doivent être réalisés avec les équipements sensibles déconnectés lorsque requis par leur fabricant."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La continuité de terre, l’isolement et la polarité doivent être vérifiés par des personnes compétentes avec des instruments appropriés. Les résultats sont consignés dans un procès-verbal ou une fiche de contrôle."
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "type": "course",
+          "title": "7. Dossier de câblage et traçabilité",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Mettre à jour les schémas « tel que construit » après modification autorisée. Consigner références, réglages, repérage, résultats de contrôle et réserves. Une armoire sans documentation à jour devient difficile à maintenir et augmente le risque d’erreur."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La traçabilité doit permettre de relier chaque borne physique au schéma et à la fonction correspondante. Les modifications non documentées sont à proscrire."
+            }
+          ]
+        },
+        {
+          "id": "s8",
+          "type": "course",
+          "title": "8. Préparation de la mise sous tension",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La mise sous tension est une étape distincte du câblage. Elle exige validation du dossier, inspection, contrôles électriques, fermeture des enveloppes, protections en place, zones dégagées, autorisation et personnel habilité."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les contrôles de simulation ou de maquette pédagogique ne remplacent pas les vérifications réglementaires et la réception d’une installation réelle."
+            },
+            {
+              "kind": "professional_application",
+              "title": "Application professionnelle",
+              "text": "La qualité du câblage d’une armoire se juge par sa conformité au dossier, sa sécurité, sa maintenabilité, son repérage et la qualité des contrôles documentés."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Méthodologie de câblage d’armoire industrielle",
+              "text": "Écris les données, les unités et la relation avant de calculer. Conserve les valeurs exactes pendant les étapes intermédiaires, vérifie le domaine de validité et arrondis seulement à la fin. Contrôle le résultat par estimation ou opération inverse avant de l'utiliser dans un calcul électrique. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Méthodologie de câblage d’armoire industrielle",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Méthodologie de câblage d’armoire industrielle\"><title>Méthodologie de câblage d’armoire industrielle</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Méthodologie de câblage d’armoire industrielle</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Données</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Modèle / formule</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Calcul ordonné</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Contrôle unités</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Vérification</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Conclusion</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Citer cinq documents ou informations à vérifier avant d’implanter une armoire.",
+          "correction": {
+            "answer": "Schémas puissance/commande, nomenclature, plan d’implantation, notices, révision documentaire et règles applicables.",
+            "explanation": "Le câblage doit suivre un dossier cohérent et à jour."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pourquoi séparer les câbles de puissance et les câbles analogiques ?",
+          "correction": {
+            "answer": "Pour limiter les perturbations électromagnétiques et préserver la qualité des signaux faibles.",
+            "explanation": "Les courants commutés de puissance peuvent induire des perturbations."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une borne exige un couple de serrage constructeur de 2,5 N·m. Peut-on serrer « au feeling » ?",
+          "correction": {
+            "answer": "Non. Utiliser l’outil adapté et appliquer le couple prescrit.",
+            "explanation": "Le serrage doit être reproductible et conforme au fabricant."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Citer trois défauts de câblage détectables à l’inspection visuelle.",
+          "correction": {
+            "answer": "Brins coupés, cuivre apparent, isolant pincé, mauvais repérage, câble non maintenu ou rayon de courbure excessif.",
+            "explanation": "L’inspection visuelle complète les mesures électriques."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pourquoi mettre à jour les schémas après une modification autorisée ?",
+          "correction": {
+            "answer": "Pour conserver la correspondance entre installation réelle et documentation et faciliter maintenance/sécurité.",
+            "explanation": "Le dossier « tel que construit » doit refléter l’état réel."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pourquoi déconnecter certains équipements électroniques avant un essai d’isolement ?",
+          "correction": {
+            "answer": "La tension d’essai du mégohmmètre peut endommager les entrées électroniques, variateurs, automates ou parafoudres.",
+            "explanation": "Respecter les notices et isoler les équipements sensibles."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Quel est le rôle du repérage des conducteurs ?",
+          "correction": {
+            "answer": "Identifier chaque liaison et permettre contrôle, dépannage et maintenance sans ambiguïté.",
+            "explanation": "Le repérage doit être durable et cohérent avec les schémas."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "conceptual",
+          "difficulty": 3,
+          "prompt": "La continuité du conducteur PE est-elle facultative si l’armoire fonctionne ?",
+          "correction": {
+            "answer": "Non. Elle constitue une fonction de protection et doit être contrôlée selon les règles applicables.",
+            "explanation": "Le fonctionnement apparent ne prouve pas la sécurité électrique."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Avant le câblage, il faut d’abord :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Lire et analyser les schémas et documents",
+              "feedback": "Bonne réponse. Les schémas et documents approuvés sont la référence du câblage."
+            },
+            {
+              "id": "b",
+              "text": "Mettre sous tension",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Supprimer les protections",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les schémas et documents approuvés sont la référence du câblage."
+        },
+        {
+          "id": "Q2",
+          "prompt": "Le repérage sert à :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Identifier conducteurs et appareils",
+              "feedback": "Bonne réponse. Il facilite contrôle et maintenance."
+            },
+            {
+              "id": "b",
+              "text": "Décorer l’armoire",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Augmenter la tension",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Il facilite contrôle et maintenance."
+        },
+        {
+          "id": "Q3",
+          "prompt": "La séparation puissance/analogique vise à :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Limiter les perturbations",
+              "feedback": "Bonne réponse. Les signaux faibles sont sensibles aux perturbations électromagnétiques."
+            },
+            {
+              "id": "b",
+              "text": "Augmenter la fréquence",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Supprimer la terre",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les signaux faibles sont sensibles aux perturbations électromagnétiques."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Le couple de serrage doit être :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Conforme à la notice constructeur",
+              "feedback": "Bonne réponse. Le couple prescrit protège borne et conducteur."
+            },
+            {
+              "id": "b",
+              "text": "Choisi au hasard",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Toujours maximal",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le couple prescrit protège borne et conducteur."
+        },
+        {
+          "id": "Q5",
+          "prompt": "Avant essai d’isolement, certains appareils doivent être :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Déconnectés selon leur notice",
+              "feedback": "Bonne réponse. La tension d’essai peut endommager l’électronique."
+            },
+            {
+              "id": "b",
+              "text": "Court-circuités au hasard",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Mis en marche",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La tension d’essai peut endommager l’électronique."
+        },
+        {
+          "id": "Q6",
+          "prompt": "Le conducteur PE assure :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "La fonction de protection des masses",
+              "feedback": "Bonne réponse. Le PE assure une liaison de protection."
+            },
+            {
+              "id": "b",
+              "text": "La commande de l’automate",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Le retour analogique",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le PE assure une liaison de protection."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Après modification autorisée, il faut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Mettre à jour les schémas « tel que construit »",
+              "feedback": "Bonne réponse. La documentation doit correspondre à l’installation réelle."
+            },
+            {
+              "id": "b",
+              "text": "Jeter les plans",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Ne rien consigner",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La documentation doit correspondre à l’installation réelle."
+        },
+        {
+          "id": "Q8",
+          "prompt": "La simulation de câblage remplace-t-elle les contrôles réels ?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Non",
+              "feedback": "Bonne réponse. La simulation ne remplace pas réception, contrôles et habilitation."
+            },
+            {
+              "id": "b",
+              "text": "Oui dans tous les cas",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Seulement si l’armoire est neuve",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La simulation ne remplace pas réception, contrôles et habilitation."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Quel document pilote le câblage ?",
+          "back": "Le dossier technique approuvé : schémas, nomenclature, implantation et notices."
+        },
+        {
+          "id": "F2",
+          "front": "Pourquoi séparer puissance et signaux ?",
+          "back": "Limiter les perturbations électromagnétiques."
+        },
+        {
+          "id": "F3",
+          "front": "Comment choisir le couple de serrage ?",
+          "back": "Selon la notice constructeur avec outil adapté."
+        },
+        {
+          "id": "F4",
+          "front": "Pourquoi repérer les fils ?",
+          "back": "Assurer identification, contrôle et maintenance."
+        },
+        {
+          "id": "F5",
+          "front": "Que vérifier avant essai d’isolement ?",
+          "back": "Déconnecter les équipements sensibles conformément à leurs notices."
+        },
+        {
+          "id": "F6",
+          "front": "Que signifie « tel que construit » ?",
+          "back": "Documentation mise à jour pour refléter l’installation réellement réalisée."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Étudier l’implantation d’une armoire didactique",
+          "instructions": [
+            "À partir d’un schéma fourni, dresser la liste des appareils et borniers.",
+            "Proposer une implantation séparant puissance, commande et signaux analogiques.",
+            "Établir un plan de repérage des conducteurs et borniers.",
+            "Identifier les risques liés au serrage, aux rayons de courbure et aux goulottes.",
+            "Construire une fiche de contrôle hors tension et une liste de documents à archiver."
+          ],
+          "safety": [
+            "Activité sur plan ou maquette TBTS uniquement.",
+            "Aucun câblage d’armoire alimentée par le réseau dans cette activité.",
+            "Les travaux réels exigent consignation, habilitation, outillage adapté et vérifications par personnel compétent."
+          ]
+        }
+      ],
+      "schemaVersion": 1,
+      "moduleId": "M07",
+      "version": 1,
+      "status": "developed",
+      "level": "intermediate",
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Méthodologie de câblage d’armoire industrielle",
+        "difficulty": 3,
+        "durationMinutes": 30,
+        "scenario": "Une petite installation industrielle du Niger doit être étudiée dans le cadre de la compétence « Méthodologie de câblage d’armoire industrielle ». Le réseau de référence est 230/400 V, 50 Hz. Les données détaillées doivent être confirmées sur le dossier technique et les plaques signalétiques ; les montants éventuels sont exprimés en FCFA.",
+        "tasks": [
+          "Extraire les données utiles, les inconnues et les hypothèses avant de choisir une méthode.",
+          "Présenter un calcul ou une justification technique cohérente avec le sujet, en indiquant les unités et limites du modèle.",
+          "Proposer deux contrôles de cohérence et une mesure de sécurité ou de validation avant toute application réelle."
+        ],
+        "correction": [
+          {
+            "step": "1. Analyse",
+            "detail": "Classer les données, les unités, les conditions d’exploitation et les informations manquantes liées à « Méthodologie de câblage d’armoire industrielle ». Ne pas inventer une valeur absente du dossier."
+          },
+          {
+            "step": "2. Résolution",
+            "detail": "Écrire la relation applicable, isoler l’inconnue, remplacer par les données disponibles, effectuer le calcul avec unités et conserver les chiffres intermédiaires avant arrondi."
+          },
+          {
+            "step": "3. Validation",
+            "detail": "Contrôler ordre de grandeur, cohérence dimensionnelle et compatibilité avec les plaques/notices. Faire confirmer les hypothèses, protections, conditions thermiques et procédure de sécurité par une personne habilitée."
+          }
+        ],
+        "finalAnswer": "Une copie complète explicite données, hypothèses, modèle, calcul, unités, interprétation et vérifications. Aucune mise en œuvre réelle ne doit être engagée sur la seule base d’un exercice pédagogique."
+      }
+    },
+    {
+      "id": "M07-L02",
+      "title": "Procédure de mise sous tension et dépannage",
+      "estimatedMinutes": 120,
+      "objectives": [
+        "Distinguer mise en service et dépannage.",
+        "Recueillir les symptômes et préparer un diagnostic.",
+        "Identifier les sources et énergies résiduelles.",
+        "Décrire consignation et VAT.",
+        "Choisir les mesures adaptées et interpréter les résultats.",
+        "Comprendre les limites de l’habilitation et rédiger un compte rendu."
+      ],
+      "prerequisites": [
+        "Lecture de schémas et appareillage.",
+        "Connaissances des mesures électriques.",
+        "Notions de sécurité et de protection."
+      ],
+      "sections": [
+        {
+          "id": "s1",
+          "type": "course",
+          "title": "1. Distinguer mise en service et dépannage",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La mise en service vérifie qu’une installation réalisée fonctionne conformément au dossier et aux exigences. Le dépannage vise à identifier puis corriger une anomalie. Dans les deux cas, la sécurité et la maîtrise des énergies précèdent toute action technique."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Une simulation de formation permet d’apprendre une démarche, mais elle ne confère aucune habilitation et n’autorise pas une intervention réelle. Les règles de l’employeur et les textes nationaux applicables prévalent."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "course",
+          "title": "2. Recueillir les symptômes et préparer le diagnostic",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Interroger l’utilisateur, relever alarmes, conditions d’apparition, historique et changements récents. Comparer les symptômes au fonctionnement attendu et au schéma. Ne pas réarmer plusieurs fois une protection sans comprendre la cause du déclenchement."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Établir des hypothèses classées : alimentation, commande, capteur, actionneur, protection, défaut mécanique ou paramétrage. Définir les vérifications nécessaires et les risques associés avant d’agir."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "course",
+          "title": "3. Identifier les sources d’énergie et sécuriser",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Identifier toutes les sources : réseau, alimentation auxiliaire, batterie, condensateurs, énergie mécanique, pression hydraulique/pneumatique et retour possible par une autre alimentation. Arrêter la machine par la procédure normale, puis appliquer la procédure de consignation adaptée."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La consignation implique séparation, condamnation, identification et vérification d’absence de tension selon procédure. Les énergies résiduelles doivent être dissipées ou maîtrisées. Les circuits peuvent être réalimentés par plusieurs sources."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "course",
+          "title": "4. Vérification d’absence de tension",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La VAT s’effectue avec un vérificateur adapté au domaine et à la tension, en bon état, selon une procédure incluant vérification de l’appareil avant et après la mesure. Un multimètre ordinaire ne remplace pas automatiquement un VAT."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La vérification porte sur tous les conducteurs concernés et les sources identifiées. Les mises à la terre et en court-circuit peuvent être exigées selon domaine et procédure. Les opérations sont réservées aux personnes formées et autorisées."
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "type": "course",
+          "title": "5. Mesures et diagnostic méthodique",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Les mesures hors tension (continuité, résistance, inspection) sont privilégiées lorsque suffisantes. Toute mesure sous tension doit être justifiée, autorisée, préparée par analyse de risque et réalisée par personnel habilité avec appareil et accessoires adaptés."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Choisir fonction, calibre, catégorie de mesure, tension assignée et point de mesure. Vérifier l’état des cordons, pointes, fusibles internes et limites de l’appareil. Ne jamais déplacer un cordon dans une entrée courant pour mesurer une tension."
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "type": "course",
+          "title": "6. Interpréter les résultats",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Comparer les mesures aux valeurs de référence du constructeur, au schéma et aux résultats précédents. Une mesure isolée ne suffit pas toujours : tenir compte du contexte, des tolérances, de la température et de l’état de fonctionnement."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Si le résultat est incohérent, vérifier d’abord le montage de mesure et l’appareil avant de conclure à un défaut de l’installation. Documenter les conditions et les valeurs."
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "type": "course",
+          "title": "7. Réparation, essais et remise en service",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La réparation doit être autorisée et effectuée avec composants conformes. Après correction, contrôler montage, serrage, protections, enveloppes, outils retirés et zone dégagée. La remise sous tension suit une procédure contrôlée et une autorisation."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Effectuer les essais fonctionnels prévus, vérifier les sécurités et informer les utilisateurs. Ne jamais shunter durablement un interverrouillage ou un dispositif de protection pour faire fonctionner la machine."
+            }
+          ]
+        },
+        {
+          "id": "s8",
+          "type": "course",
+          "title": "8. Habilitation, limites et compte rendu",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "L’habilitation électrique est délivrée par l’employeur selon les compétences, tâches et domaine concernés ; elle ne se déduit pas d’un cours ou d’un quiz. Le symbole BR et les limites associées doivent être compris à partir du référentiel national applicable et des prescriptions de l’employeur."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Un compte rendu décrit symptôme, risques, consignation, mesures autorisées, cause identifiée, action corrective, essais et réserves. En cas de doute, arrêter et faire intervenir la personne compétente."
+            },
+            {
+              "kind": "professional_application",
+              "title": "Application professionnelle",
+              "text": "Une démarche de dépannage structurée réduit les remplacements inutiles et prévient les accidents liés aux réalimentations imprévues ou aux énergies résiduelles."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Procédure de mise sous tension et dépannage",
+              "text": "La sécurité ne se déduit jamais d'un voyant éteint ni d'une commande ouverte. Identifie toutes les sources d'énergie, applique la consignation du site, vérifie l'absence de tension avec un VAT adapté selon la procédure (contrôle avant/après), puis protège contre toute réalimentation. Les travaux réels sont réservés aux personnes habilitées. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Procédure de mise sous tension et dépannage",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Procédure de mise sous tension et dépannage\"><title>Procédure de mise sous tension et dépannage</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Procédure de mise sous tension et dépannage</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Identifier sources</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Séparer / isoler</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Condamner</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Vérifier VAT</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Mise à la terre si</tspan><tspan x=\"726.0\" dy=\"20\">prescrite</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Autoriser les</tspan><tspan x=\"884.0\" dy=\"20\">travaux</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Quel est le premier travail devant une panne répétitive ?",
+          "correction": {
+            "answer": "Recueillir les symptômes, consulter le dossier et analyser les risques avant toute action.",
+            "explanation": "Le diagnostic commence par la compréhension et la préparation."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Citer quatre sources d’énergie à identifier avant consignation.",
+          "correction": {
+            "answer": "Réseau, alimentation auxiliaire, batterie, condensateurs, pression, énergie mécanique ou retour par une autre source.",
+            "explanation": "Toutes les énergies doivent être identifiées."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pourquoi un voyant éteint ne suffit-il pas à établir une VAT ?",
+          "correction": {
+            "answer": "Le voyant peut être défectueux ou ne pas surveiller tous les conducteurs ; une VAT adaptée est nécessaire.",
+            "explanation": "La preuve d’absence de tension suit une procédure formelle."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Quel contrôle privilégier si une continuité peut être vérifiée hors tension ?",
+          "correction": {
+            "answer": "Une mesure hors tension après consignation et vérification selon procédure.",
+            "explanation": "Éviter les mesures sous tension inutiles."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pourquoi faut-il vérifier la catégorie de mesure d’un multimètre ?",
+          "correction": {
+            "answer": "Pour s’assurer que l’appareil est conçu pour les transitoires et l’environnement électrique du point mesuré.",
+            "explanation": "Les catégories de mesure indiquent les contraintes d’installation supportées."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Après remplacement d’un composant, peut-on remettre immédiatement sous tension ?",
+          "correction": {
+            "answer": "Non : inspection, vérifications, retrait des outils, remise en état des protections et autorisation sont nécessaires.",
+            "explanation": "La remise en service suit une procédure contrôlée."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une simulation de dépannage donne-t-elle une habilitation BR ?",
+          "correction": {
+            "answer": "Non. L’habilitation est délivrée par l’employeur selon compétences et tâches.",
+            "explanation": "Une formation théorique ne remplace pas l’autorisation/habilitation."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "conceptual",
+          "difficulty": 3,
+          "prompt": "Que faire si une mesure sous tension n’est pas justifiée ou si l’on n’est pas habilité ?",
+          "correction": {
+            "answer": "Ne pas effectuer la mesure ; mettre en sécurité et faire intervenir une personne habilitée.",
+            "explanation": "La sécurité prime sur la recherche immédiate de panne."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Le dépannage commence par :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Analyse des symptômes et des risques",
+              "feedback": "Bonne réponse. Un diagnostic structuré précède toute action."
+            },
+            {
+              "id": "b",
+              "text": "Remplacement aléatoire",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Court-circuit volontaire",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Un diagnostic structuré précède toute action."
+        },
+        {
+          "id": "Q2",
+          "prompt": "Avant intervention, il faut identifier :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Toutes les sources d’énergie",
+              "feedback": "Bonne réponse. Les sources multiples et énergies résiduelles doivent être maîtrisées."
+            },
+            {
+              "id": "b",
+              "text": "Uniquement le bouton Marche",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Seulement la tension nominale",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les sources multiples et énergies résiduelles doivent être maîtrisées."
+        },
+        {
+          "id": "Q3",
+          "prompt": "La VAT se réalise :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Avec un vérificateur adapté et vérifié selon procédure",
+              "feedback": "Bonne réponse. Le vérificateur doit être adapté au domaine et contrôlé avant/après."
+            },
+            {
+              "id": "b",
+              "text": "Avec les doigts",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Avec un tournevis quelconque",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le vérificateur doit être adapté au domaine et contrôlé avant/après."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Un voyant éteint prouve-t-il l’absence de tension ?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Non",
+              "feedback": "Bonne réponse. Un voyant peut être défectueux ou incomplet."
+            },
+            {
+              "id": "b",
+              "text": "Oui toujours",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Seulement sur courant continu",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Un voyant peut être défectueux ou incomplet."
+        },
+        {
+          "id": "Q5",
+          "prompt": "Une mesure sous tension doit être :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Justifiée, autorisée et préparée par analyse de risque",
+              "feedback": "Bonne réponse. Les mesures sous tension exigent personnel et matériel adaptés."
+            },
+            {
+              "id": "b",
+              "text": "Réalisée systématiquement",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Effectuée avec n’importe quel appareil",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les mesures sous tension exigent personnel et matériel adaptés."
+        },
+        {
+          "id": "Q6",
+          "prompt": "Une simulation de formation :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Ne remplace ni habilitation ni procédure réelle",
+              "feedback": "Bonne réponse. La simulation est un outil pédagogique uniquement."
+            },
+            {
+              "id": "b",
+              "text": "Autorise toutes les interventions",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Supprime la consignation",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La simulation est un outil pédagogique uniquement."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Après réparation, il faut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Contrôler puis suivre la procédure de remise en service",
+              "feedback": "Bonne réponse. Les contrôles et essais précèdent la remise en service."
+            },
+            {
+              "id": "b",
+              "text": "Réarmer sans inspection",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Shunter les sécurités",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les contrôles et essais précèdent la remise en service."
+        },
+        {
+          "id": "Q8",
+          "prompt": "En cas de doute sur une opération électrique :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Arrêter et faire intervenir une personne compétente",
+              "feedback": "Bonne réponse. Ne jamais dépasser son domaine de compétence et d’autorisation."
+            },
+            {
+              "id": "b",
+              "text": "Continuer rapidement",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Supprimer la protection",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Ne jamais dépasser son domaine de compétence et d’autorisation."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Première étape du dépannage ?",
+          "back": "Analyser symptômes, dossier et risques."
+        },
+        {
+          "id": "F2",
+          "front": "Que faut-il identifier avant consignation ?",
+          "back": "Toutes les sources d’énergie et énergies résiduelles."
+        },
+        {
+          "id": "F3",
+          "front": "Que signifie VAT ?",
+          "back": "Vérification d’absence de tension avec vérificateur adapté."
+        },
+        {
+          "id": "F4",
+          "front": "Une simulation donne-t-elle une habilitation ?",
+          "back": "Non, l’habilitation relève de l’employeur et du référentiel applicable."
+        },
+        {
+          "id": "F5",
+          "front": "Quand faire une mesure sous tension ?",
+          "back": "Seulement si justifiée, autorisée et réalisée par personnel habilité avec matériel adapté."
+        },
+        {
+          "id": "F6",
+          "front": "Que consigner dans un rapport de dépannage ?",
+          "back": "Symptômes, risques, consignation, mesures, cause, action corrective et essais."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Simuler un diagnostic de défaut sur une armoire didactique",
+          "instructions": [
+            "À partir d’un scénario papier, relever les symptômes et les alarmes.",
+            "Consulter le schéma et lister les sources d’énergie possibles.",
+            "Décrire les étapes de consignation et de VAT sans les réaliser sur une installation réelle.",
+            "Choisir les contrôles hors tension pertinents pour distinguer défaut de câblage, capteur ou actionneur.",
+            "Rédiger un compte rendu avec hypothèses, vérifications, cause probable et action corrective proposée."
+          ],
+          "safety": [
+            "Activité sur documents ou simulateur uniquement.",
+            "Aucune opération réelle sous tension et aucune manipulation d’armoire alimentée.",
+            "L’habilitation BR ne peut être délivrée par cette application ; appliquer les règles nationales et de l’employeur."
+          ]
+        }
+      ],
+      "schemaVersion": 1,
+      "moduleId": "M07",
+      "version": 1,
+      "status": "developed",
+      "level": "intermediate",
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Procédure de mise sous tension et dépannage",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Une intervention de maintenance est prévue sur un départ moteur alimenté par un réseau 230/400 V, 50 Hz. Le dossier indique également une alimentation auxiliaire et un risque de réalimentation par un groupe électrogène.",
+        "tasks": [
+          "Lister les sources d’énergie à identifier avant intervention.",
+          "Décrire l’ordre général des mesures de consignation et de vérification, sans remplacer la procédure du site.",
+          "Expliquer pourquoi un voyant éteint ne prouve pas l’absence de tension."
+        ],
+        "correction": [
+          {
+            "step": "1. Sources",
+            "detail": "Identifier réseau principal, groupe électrogène, alimentation auxiliaire, circuits de commande, éventuelle énergie stockée (condensateurs) et toute source de retour."
+          },
+          {
+            "step": "2. Sécurisation",
+            "detail": "Appliquer la procédure de consignation approuvée : séparation de toutes les sources, condamnation/identification, dissipation des énergies stockées et vérification d’absence de tension avec VAT adapté, contrôlé avant et après usage. Ajouter les mesures complémentaires prévues par la procédure et l’analyse de risque."
+          },
+          {
+            "step": "3. Voyant",
+            "detail": "Un voyant peut être défectueux, mal câblé ou alimenté par une autre source. Il n’est pas un appareil de vérification d’absence de tension."
+          }
+        ],
+        "finalAnswer": "Toutes les sources doivent être identifiées et maîtrisées. Seule la procédure formelle de consignation et la VAT réalisée correctement permettent de confirmer l’absence de tension dans le cadre prévu."
+      }
+    },
+    {
+      "id": "M07-L03",
+      "title": "Essais de machines et mesures : oscilloscope et wattmètre",
+      "estimatedMinutes": 125,
+      "objectives": [
+        "Choisir un appareil et un calibre adaptés.",
+        "Utiliser les principes du multimètre et de la pince ampèremétrique.",
+        "Lire période, fréquence et amplitude à l’oscilloscope.",
+        "Appliquer la méthode des deux wattmètres.",
+        "Décrire les essais de base des machines.",
+        "Rédiger un compte rendu avec limites et incertitudes."
+      ],
+      "prerequisites": [
+        "Grandeurs électriques AC/DC.",
+        "Puissances monophasées et triphasées.",
+        "Notions de machines électriques."
+      ],
+      "sections": [
+        {
+          "id": "s1",
+          "type": "course",
+          "title": "1. Préparer une campagne de mesure",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Définir l’objectif : tension, courant, puissance, fréquence, forme d’onde, résistance ou isolement. Identifier le circuit, le régime, les points de mesure et les risques. Choisir un appareil adapté, avec plage, précision, catégorie et accessoires convenables."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Vérifier l’état de l’appareil, des cordons, des fusibles et de la batterie. Sélectionner la fonction avant connexion et respecter les bornes dédiées. Les mesures sur réseau réel sont réservées aux personnes habilitées."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "course",
+          "title": "2. Multimètre et pince ampèremétrique",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le multimètre mesure notamment tension, courant (dans les limites prévues), résistance et continuité. Pour une mesure de courant en série, le circuit doit être ouvert et l’appareil inséré dans le chemin du courant ; une pince ampèremétrique mesure le champ magnétique autour d’un conducteur sans ouvrir le circuit."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Ne jamais mesurer une tension avec le cordon branché sur l’entrée courant. Ne jamais mesurer une résistance sur un circuit alimenté. Décharger les condensateurs selon procédure avant mesure ohmique."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "course",
+          "title": "3. Oscilloscope et sondes",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "L’oscilloscope représente une grandeur électrique en fonction du temps. Il permet de mesurer amplitude, période, fréquence, déphasage, transitoires et distorsion. Le réglage vertical (V/div), horizontal (s/div), déclenchement et couplage doit être adapté au signal."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La masse d’un oscilloscope de table peut être reliée à la terre de protection. La connecter à un point actif peut provoquer un court-circuit dangereux. Utiliser des sondes différentielles ou isolées adaptées et respecter leurs limites ; ne jamais supprimer la terre de protection de l’oscilloscope."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "course",
+          "title": "4. Wattmètre et puissance triphasée",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un wattmètre mesure la puissance active selon le raccordement de ses circuits courant et tension. En triphasé trois fils, la méthode des deux wattmètres permet de mesurer la puissance active totale d’une charge équilibrée ou non : P=W1+W2, somme algébrique des indications."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour une charge équilibrée sinusoïdale, la différence des lectures permet de déterminer l’angle de déphasage. La convention de branchement et le signe des wattmètres doivent être respectés ; une lecture négative peut apparaître à faible facteur de puissance."
+            },
+            {
+              "kind": "formula",
+              "text": "P=W1+W2 ; tanφ=√3·(W1−W2)/(W1+W2)",
+              "explanation": "Formule pour charge triphasée équilibrée sinusoïdale et convention de branchement cohérente. Selon l’ordre des wattmètres, le signe de la différence peut être inversé ; le facteur de puissance utilise la valeur de φ correspondante."
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "type": "course",
+          "title": "5. Calculs à partir des mesures",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La puissance apparente triphasée équilibrée est S=√3UI. Le facteur de puissance est cosφ=P/S. Si les deux wattmètres sont utilisés, la somme algébrique donne P. Vérifier que les lectures sont compatibles avec le sens de puissance et le facteur de puissance."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour les charges déséquilibrées, non linéaires ou les formes d’onde fortement déformées, employer des instruments et méthodes adaptés à la mesure de puissance vraie et aux harmoniques."
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "type": "course",
+          "title": "6. Essais de machines électriques",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Les essais d’une machine peuvent inclure résistance d’enroulement, continuité, isolement, fonctionnement à vide, charge, vitesse, courant, puissance, température et vibrations. Chaque essai a des conditions, limites et critères propres au type de machine."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Avant un essai d’isolement, déconnecter les équipements électroniques, variateurs et capteurs sensibles conformément aux notices. La tension d’essai doit être choisie selon le moteur et les règles applicables ; les enroulements doivent être déchargés après essai."
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "type": "course",
+          "title": "7. Incertitudes et interprétation",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Toute mesure comporte une incertitude liée à l’appareil, à la méthode, à la résolution, à la température et au montage. Un résultat doit être présenté avec unité, plage et précision raisonnable. Éviter les chiffres significatifs excessifs."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Comparer les valeurs à la plaque, à la documentation et aux conditions d’essai. Une valeur inhabituelle nécessite de vérifier le branchement et l’instrument avant de conclure à un défaut."
+            }
+          ]
+        },
+        {
+          "id": "s8",
+          "type": "course",
+          "title": "8. Compte rendu et sécurité des mesures",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un compte rendu indique appareil et référence, catégorie, calibre, points de mesure, schéma de raccordement, conditions, résultats, incertitudes et conclusion. Les anomalies et limites de mesure doivent être signalées."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Ne jamais utiliser un oscilloscope relié à la terre sur un circuit flottant ou secteur sans dispositif de mesure approprié. Ne jamais contourner les protections de l’appareil."
+            },
+            {
+              "kind": "professional_application",
+              "title": "Application professionnelle",
+              "text": "Les mesures permettent de contrôler le fonctionnement d’un moteur, de diagnostiquer un déséquilibre et de vérifier les performances d’une installation sans confondre valeur instantanée, efficace et puissance."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Essais de machines et mesures : oscilloscope et wattmètre",
+              "text": "Avant toute mesure, définis la grandeur, le point de mesure, le calibre, la catégorie et les limites de l'appareil. Vérifie l'état des cordons et la méthode de branchement ; un ampèremètre se place en série et un voltmètre en parallèle. Ne réalise jamais de mesure sous tension sans habilitation et procédure adaptées. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Essais de machines et mesures : oscilloscope et wattmètre",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Essais de machines et mesures : oscilloscope et wattmètre\"><title>Essais de machines et mesures : oscilloscope et wattmètre</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Essais de machines et mesures : oscilloscope et wattmètre</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Grandeur à mesurer</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Choisir appareil</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Choisir calibre</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Raccorder selon</tspan><tspan x=\"568.0\" dy=\"20\">méthode</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Mesurer</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Consigner résultat</tspan><tspan x=\"884.0\" dy=\"20\">+ unité</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un signal périodique présente 5 divisions sur une base de temps de 2 ms/div. Calculer sa période et sa fréquence.",
+          "correction": {
+            "answer": "T=5×2 ms=10 ms ; f=1/0,01=100 Hz.",
+            "explanation": "La période est le nombre de divisions multiplié par le réglage temporel."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Deux wattmètres indiquent W1=2,0 kW et W2=1,0 kW. Calculer la puissance active totale.",
+          "correction": {
+            "answer": "P=2+1=3 kW.",
+            "explanation": "La puissance active est la somme algébrique des indications."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Avec W1=2 kW et W2=1 kW, calculer tanφ selon la convention de la formule du cours.",
+          "correction": {
+            "answer": "tanφ=√3×(2−1)/(2+1)=√3/3≈0,577.",
+            "explanation": "La formule s’applique à une charge équilibrée sinusoïdale et une convention de branchement cohérente."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une charge triphasée absorbe P=3 kW sous 400 V et I=5 A. Calculer cosφ.",
+          "correction": {
+            "answer": "S=√3×400×5≈3464 VA ; cosφ=3000/3464≈0,866.",
+            "explanation": "cosφ=P/S."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un oscilloscope est réglé à 5 V/div. Un signal occupe 3 divisions crête-à-crête. Calculer Vpp.",
+          "correction": {
+            "answer": "Vpp=15 V.",
+            "explanation": "Amplitude crête-à-crête = divisions × V/div, hors facteur de sonde."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Pourquoi ne faut-il jamais supprimer la terre de protection d’un oscilloscope de table ?",
+          "correction": {
+            "answer": "Parce que cela supprime une protection essentielle et peut rendre le châssis dangereux ; il faut employer une sonde différentielle ou solution isolée adaptée.",
+            "explanation": "La masse de la sonde peut être reliée à la terre."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Quel contrôle effectuer avant une mesure de résistance ?",
+          "correction": {
+            "answer": "S’assurer que le circuit est hors tension et que les condensateurs sont déchargés selon procédure.",
+            "explanation": "L’ohmmètre injecte son propre courant de mesure."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "conceptual",
+          "difficulty": 3,
+          "prompt": "Pourquoi une lecture wattmètre peut-elle être négative ?",
+          "correction": {
+            "answer": "Selon le facteur de puissance et le sens/convention de branchement, un des wattmètres peut indiquer une puissance négative ; il faut conserver le signe algébrique.",
+            "explanation": "La somme algébrique reste la puissance active totale."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Un oscilloscope visualise :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une grandeur en fonction du temps",
+              "feedback": "Bonne réponse. Il affiche la forme d’onde temporelle."
+            },
+            {
+              "id": "b",
+              "text": "Uniquement une résistance",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "La masse d’un appareil",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Il affiche la forme d’onde temporelle."
+        },
+        {
+          "id": "Q2",
+          "prompt": "Avec la méthode des deux wattmètres, P vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "W1+W2",
+              "feedback": "Bonne réponse. La puissance totale est la somme algébrique."
+            },
+            {
+              "id": "b",
+              "text": "W1−W2 toujours",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "W1×W2",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La puissance totale est la somme algébrique."
+        },
+        {
+          "id": "Q3",
+          "prompt": "La formule de tanφ avec deux wattmètres suppose :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une charge équilibrée sinusoïdale et une convention cohérente",
+              "feedback": "Bonne réponse. La relation est issue de la méthode des deux wattmètres pour triphasé équilibré."
+            },
+            {
+              "id": "b",
+              "text": "Un moteur monophasé uniquement",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Un circuit continu",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La relation est issue de la méthode des deux wattmètres pour triphasé équilibré."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Avant une mesure de résistance, le circuit doit être :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Hors tension et condensateurs déchargés selon procédure",
+              "feedback": "Bonne réponse. L’ohmmètre ne s’utilise pas sur circuit alimenté."
+            },
+            {
+              "id": "b",
+              "text": "Sous tension nominale",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "En court-circuit réseau",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "L’ohmmètre ne s’utilise pas sur circuit alimenté."
+        },
+        {
+          "id": "Q5",
+          "prompt": "La masse d’un oscilloscope de table est souvent :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Reliée à la terre de protection",
+              "feedback": "Bonne réponse. La connexion de masse peut créer un court-circuit si elle est placée sur un point actif."
+            },
+            {
+              "id": "b",
+              "text": "Toujours flottante",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Reliée au neutre par défaut",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La connexion de masse peut créer un court-circuit si elle est placée sur un point actif."
+        },
+        {
+          "id": "Q6",
+          "prompt": "Pour mesurer un courant sans ouvrir le circuit, on utilise :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une pince ampèremétrique adaptée",
+              "feedback": "Bonne réponse. La pince mesure le champ magnétique autour du conducteur."
+            },
+            {
+              "id": "b",
+              "text": "Un ohmmètre",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Une sonde logique seule",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La pince mesure le champ magnétique autour du conducteur."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Avant un essai d’isolement moteur, il faut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Déconnecter les équipements sensibles selon notice",
+              "feedback": "Bonne réponse. La tension d’essai peut endommager l’électronique."
+            },
+            {
+              "id": "b",
+              "text": "Laisser le variateur raccordé systématiquement",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Court-circuiter les capteurs",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La tension d’essai peut endommager l’électronique."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Un compte rendu de mesure doit indiquer :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Appareil, calibre, conditions, résultats et conclusion",
+              "feedback": "Bonne réponse. La traçabilité permet de reproduire et interpréter la mesure."
+            },
+            {
+              "id": "b",
+              "text": "Uniquement la valeur",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            },
+            {
+              "id": "c",
+              "text": "Le nom de la couleur du boîtier",
+              "feedback": "Incorrect. Revois la méthode et les règles de sécurité."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La traçabilité permet de reproduire et interpréter la mesure."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Que mesure un oscilloscope ?",
+          "back": "Une grandeur électrique en fonction du temps."
+        },
+        {
+          "id": "F2",
+          "front": "Deux wattmètres : puissance active ?",
+          "back": "P=W1+W2, somme algébrique."
+        },
+        {
+          "id": "F3",
+          "front": "Deux wattmètres : tanφ ?",
+          "back": "√3(W1−W2)/(W1+W2), selon convention et charge équilibrée."
+        },
+        {
+          "id": "F4",
+          "front": "Pourquoi ne pas supprimer la terre d’un oscilloscope ?",
+          "back": "La terre protège le châssis ; utiliser une sonde différentielle adaptée."
+        },
+        {
+          "id": "F5",
+          "front": "Avant mesure ohmique ?",
+          "back": "Mettre hors tension et décharger les condensateurs selon procédure."
+        },
+        {
+          "id": "F6",
+          "front": "Que documenter dans un relevé ?",
+          "back": "Appareil, calibre, points, conditions, résultats, incertitude et conclusion."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Exploiter un jeu de mesures sur machine triphasée",
+          "instructions": [
+            "À partir d’un relevé simulé, calculer période et fréquence d’un signal à l’oscilloscope.",
+            "Avec W1=2 kW et W2=1 kW, calculer la puissance active totale et tanφ dans les hypothèses du cours.",
+            "Comparer la puissance mesurée à √3UIcosφ pour un jeu de valeurs fourni par l’enseignant.",
+            "Rédiger une procédure de mesure sûre précisant appareil, catégorie, calibre, sondes et points de mesure.",
+            "Lister les précautions avant un essai d’isolement d’un moteur avec variateur et capteurs."
+          ],
+          "safety": [
+            "Exploitation de données et simulation uniquement.",
+            "Ne pas connecter un oscilloscope de table directement au secteur ou à un circuit flottant sans sondes différentielles/isolement appropriés et personnel habilité.",
+            "Les essais réels de machines exigent consignation, protections mécaniques, procédures et supervision qualifiée."
+          ]
+        }
+      ],
+      "schemaVersion": 1,
+      "moduleId": "M07",
+      "version": 1,
+      "status": "developed",
+      "level": "intermediate",
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Essais de machines et mesures : oscilloscope et wattmètre",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Lors d’un contrôle pédagogique hors installation réelle, on mesure une tension de 230 V AC et un courant de charge de 8,0 A. La charge est supposée monophasée et résistive pour l’estimation.",
+        "tasks": [
+          "Choisir le principe de branchement du voltmètre et de l’ampèremètre.",
+          "Calculer la puissance active estimée.",
+          "Rédiger trois éléments à inscrire dans un compte rendu de mesure."
+        ],
+        "correction": [
+          {
+            "step": "1. Branchement",
+            "detail": "Le voltmètre se branche en parallèle aux bornes de la charge ; l’ampèremètre se place en série dans le circuit, avec calibre et catégorie adaptés. En pratique, suivre les procédures de sécurité et ne pas intervenir sous tension sans habilitation."
+          },
+          {
+            "step": "2. Puissance",
+            "detail": "Pour une charge résistive monophasée, P = U I = 230 × 8,0 = 1 840 W, soit 1,84 kW."
+          },
+          {
+            "step": "3. Compte rendu",
+            "detail": "Indiquer appareil et référence, calibre/catégorie, points de mesure, conditions de fonctionnement, valeur avec unité, incertitude si connue et date/opérateur."
+          }
+        ],
+        "finalAnswer": "P estimée = 1,84 kW sous hypothèse de charge résistive (cosφ ≈ 1). Une charge réelle nécessite la mesure ou la connaissance du facteur de puissance."
+      }
+    }
+  ]
+}

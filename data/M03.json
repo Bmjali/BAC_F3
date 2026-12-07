@@ -1,0 +1,2699 @@
+{
+  "catalog": {
+    "schemaVersion": 1,
+    "id": "M03",
+    "title": "Électronique analogique et de puissance",
+    "description": "Chapitrage de départ repris de la structure de la v4 ; les contenus sont approfondis et les hypothèses de calcul explicitées.",
+    "level": "intermediate",
+    "lessons": [
+      {
+        "id": "M03-L01",
+        "title": "Amplificateurs opérationnels (AOP)",
+        "estimatedMinutes": 95,
+        "status": "developed"
+      },
+      {
+        "id": "M03-L02",
+        "title": "Redressement non commandé et commandé",
+        "estimatedMinutes": 110,
+        "status": "developed"
+      },
+      {
+        "id": "M03-L03",
+        "title": "Hacheurs (convertisseurs continu-continu)",
+        "estimatedMinutes": 110,
+        "status": "developed"
+      },
+      {
+        "id": "M03-L04",
+        "title": "Gradateurs et onduleurs autonomes",
+        "estimatedMinutes": 115,
+        "status": "developed"
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "schemaVersion": 1,
+      "id": "M03-L01",
+      "moduleId": "M03",
+      "title": "Amplificateurs opérationnels (AOP)",
+      "level": "intermediate",
+      "estimatedMinutes": 95,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Identifier les entrées et la sortie d'un AOP.",
+        "Distinguer modèle idéal et limites d'un composant réel.",
+        "Appliquer les règles du régime linéaire avec contre-réaction négative.",
+        "Calculer les gains inverseur et non-inverseur.",
+        "Reconnaître la saturation et le fonctionnement comparateur.",
+        "Vérifier alimentation, bande passante et amplitude de sortie."
+      ],
+      "prerequisites": [
+        "Loi d'Ohm et lois de Kirchhoff.",
+        "Diviseurs de tension et calcul littéral.",
+        "Notions de tension, courant, gain et alimentation continue."
+      ],
+      "sections": [
+        {
+          "id": "role",
+          "type": "course",
+          "title": "1. Rôle et domaines d'utilisation d'un amplificateur opérationnel",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un amplificateur opérationnel (AOP) est un amplificateur différentiel à grand gain, généralement utilisé avec une contre-réaction. Il possède deux entrées, notées non-inverseuse (+) et inverseuse (−), et une sortie. Sa fonction n'est pas de fournir automatiquement une sortie proportionnelle à une entrée dans toutes les situations : le résultat dépend du montage, de l'alimentation et de la contre-réaction."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Les AOP servent à amplifier, additionner, soustraire, filtrer, intégrer, dériver ou comparer des signaux. Ils sont présents dans les instruments de mesure, capteurs conditionneurs, régulateurs analogiques et interfaces de commande."
+            },
+            {
+              "kind": "professional_application",
+              "text": "Un capteur peut délivrer quelques millivolts alors que l'étage suivant exige un signal de plusieurs volts. Un AOP correctement configuré permet d'adapter le niveau, de filtrer le bruit et de réaliser une fonction de traitement analogique.",
+              "title": "Application en électronique"
+            },
+            {
+              "kind": "callout",
+              "text": "Un AOP ne peut pas fournir une tension de sortie supérieure à ses limites d'alimentation. Le gain théorique ne doit jamais être confondu avec l'amplitude réellement disponible."
+            }
+          ]
+        },
+        {
+          "id": "symbol",
+          "type": "course",
+          "title": "2. Symbole, entrées et modèle idéal",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le symbole comporte deux entrées différentielles et une sortie. La tension différentielle d'entrée est ε=V+−V−. Dans le modèle idéal, le gain en boucle ouverte A est supposé infini, l'impédance d'entrée infinie et l'impédance de sortie nulle."
+            },
+            {
+              "kind": "formula",
+              "text": "Vₛ = A (V⁺ − V⁻)",
+              "explanation": "Modèle en boucle ouverte ; A est très grand et la sortie est limitée par les rails d'alimentation en pratique."
+            },
+            {
+              "kind": "bullet",
+              "text": "Courants d'entrée idéaux : i+=i−=0."
+            },
+            {
+              "kind": "bullet",
+              "text": "Impédance d'entrée idéale : infinie."
+            },
+            {
+              "kind": "bullet",
+              "text": "Impédance de sortie idéale : nulle."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Ces hypothèses simplifient les calculs. Un composant réel présente courant de polarisation, tension de décalage, gain et bande passante finis, bruit, vitesse de balayage maximale et plage de mode commun limitée."
+            },
+            {
+              "kind": "callout",
+              "text": "Le modèle idéal est un outil de calcul. Pour un circuit réel, vérifier la fiche technique, l'alimentation, la plage d'entrée et la plage de sortie."
+            }
+          ]
+        },
+        {
+          "id": "linear",
+          "type": "course",
+          "title": "3. Régime linéaire et court-circuit virtuel",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Avec une contre-réaction négative correctement réalisée, un AOP peut fonctionner en régime linéaire. Tant que la sortie ne sature pas et que la boucle de contre-réaction reste stable, le gain élevé conduit à une différence ε très faible ; on utilise alors V+≈V−. Comme l'entrée idéale ne consomme aucun courant, aucun courant n'entre dans les bornes + et −."
+            },
+            {
+              "kind": "formula",
+              "text": "Régime linéaire idéal : V⁺ ≈ V⁻ et i⁺=i⁻=0",
+              "explanation": "Ces règles ne s'appliquent que lorsque la contre-réaction négative maintient l'AOP en régime linéaire."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le court-circuit virtuel n'est pas un fil reliant les entrées. Les deux tensions sont presque égales, mais les entrées restent électriquement distinctes et ne doivent pas être reliées entre elles."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Vérifier le court-circuit virtuel",
+              "steps": [
+                "Un montage inverseur possède l'entrée non-inverseuse reliée à la masse : V+=0 V.",
+                "En régime linéaire avec contre-réaction négative, V−≈0 V.",
+                "Le point V− est une masse virtuelle, mais il n'est pas relié physiquement à la masse par un conducteur idéal."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Ne pas appliquer V+=V− en régime saturé ou en boucle ouverte : cette approximation n'est alors pas valable."
+            }
+          ]
+        },
+        {
+          "id": "inverting",
+          "type": "course",
+          "title": "4. Montage amplificateur inverseur",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Dans le montage inverseur, le signal d'entrée est appliqué à l'entrée inverseuse à travers une résistance Rin. Une résistance Rf relie la sortie à cette même entrée. L'entrée non-inverseuse est reliée à la référence, souvent la masse. En régime linéaire idéal, le nœud inverseur est à potentiel virtuel nul."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le courant dans Rin vaut Ve/Rin. Comme le courant d'entrée de l'AOP est nul, ce courant traverse Rf. La loi d'Ohm sur Rf donne une sortie de signe opposé à l'entrée."
+            },
+            {
+              "kind": "formula",
+              "text": "Aᵥ = Vₛ/ Vₑ = − Rf/Rin",
+              "explanation": "Gain en tension idéal du montage inverseur, en régime linéaire et avec composants résistifs."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Calcul d'un gain inverseur",
+              "steps": [
+                "Rin=10 kΩ et Rf=47 kΩ.",
+                "Av=−47/10=−4,7.",
+                "Pour Ve=0,5 V, Vs=−2,35 V si l'alimentation permet cette excursion."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Le signe négatif indique une inversion de phase de 180° pour un signal sinusoïdal dans la bande passante. Vérifier que la sortie calculée reste dans les limites d'alimentation."
+            }
+          ]
+        },
+        {
+          "id": "noninverting",
+          "type": "course",
+          "title": "5. Montage amplificateur non-inverseur",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Dans le montage non-inverseur, le signal est appliqué à l'entrée +. Un pont résistif constitué de Rf entre sortie et entrée − et de R1 entre entrée − et référence assure la contre-réaction. Comme V−≈V+=Ve, la tension de sortie est déterminée par le diviseur résistif."
+            },
+            {
+              "kind": "formula",
+              "text": "Aᵥ = Vₛ/Vₑ = 1 + Rf/R1",
+              "explanation": "Gain idéal du montage non-inverseur. Il est positif et supérieur ou égal à 1 pour des résistances positives."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le signal de sortie est en phase avec le signal d'entrée dans la bande passante. L'impédance d'entrée est élevée dans le modèle idéal, ce qui permet de ne pas charger fortement une source de signal."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Calcul d'un montage non-inverseur",
+              "steps": [
+                "R1=10 kΩ et Rf=30 kΩ.",
+                "Av=1+30/10=4.",
+                "Pour Ve=0,25 V, Vs=1 V si l'AOP reste en régime linéaire."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Ne pas confondre les expressions : l'inverseur possède un signe négatif et un rapport Rf/Rin ; le non-inverseur possède 1+Rf/R1."
+            }
+          ]
+        },
+        {
+          "id": "saturation",
+          "type": "course",
+          "title": "6. Régime saturé et comparateur",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "En boucle ouverte, le gain différentiel très élevé fait que la sortie atteint rapidement une limite positive ou négative dès qu'une petite différence existe entre les entrées. On parle de saturation. Les niveaux de saturation sont proches des rails d'alimentation, mais ne les atteignent pas nécessairement selon le composant et la charge."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Un AOP peut être utilisé comme comparateur simple : il indique le signe de V+−V− par un niveau de sortie haut ou bas. Cependant, un comparateur dédié est généralement préférable pour des commutations rapides, propres et garanties."
+            },
+            {
+              "kind": "bullet",
+              "text": "Si V+ est supérieur à V−, la sortie tend vers la saturation positive."
+            },
+            {
+              "kind": "bullet",
+              "text": "Si V+ est inférieur à V−, la sortie tend vers la saturation négative."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La comparaison avec hystérésis utilise une rétroaction positive afin de créer deux seuils de basculement. Elle améliore l'immunité au bruit autour du seuil, mais le calcul des seuils dépend du réseau résistif et des niveaux de sortie."
+            },
+            {
+              "kind": "callout",
+              "text": "Un comparateur ne doit pas être analysé avec l'approximation V+=V− : cette approximation appartient au régime linéaire avec contre-réaction négative."
+            }
+          ]
+        },
+        {
+          "id": "limits",
+          "type": "course",
+          "title": "7. Limites réelles : alimentation, bande passante et saturation",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un AOP réel est limité par ses tensions d'alimentation, sa plage de mode commun, sa plage de sortie, son produit gain-bande, son slew rate et son courant de sortie. À fréquence élevée, le gain en boucle fermée disponible diminue. Pour une variation rapide, la sortie ne peut pas changer plus vite que la vitesse de balayage spécifiée."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La sortie peut saturer si le gain multiplié par l'entrée exige une tension supérieure à ce que l'alimentation autorise. Une saturation prolongée peut aussi entraîner un temps de récupération non négligeable selon la technologie."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Détecter une saturation",
+              "steps": [
+                "Un inverseur idéal a un gain de −10 et reçoit Ve=1 V.",
+                "Le calcul idéal donne Vs=−10 V.",
+                "Si l'AOP est alimenté sous ±5 V et ne peut sortir qu'environ ±3,5 V sous la charge considérée, la sortie sature : −10 V n'est pas réalisable."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Avant de valider un montage, contrôler aussi le brochage, le découplage des alimentations, la stabilité capacitive, la dissipation et la compatibilité de la charge."
+            },
+            {
+              "kind": "callout",
+              "text": "Un calcul de gain ne suffit pas à garantir le fonctionnement : l'alimentation et les caractéristiques dynamiques doivent être vérifiées."
+            }
+          ]
+        },
+        {
+          "id": "method",
+          "type": "course",
+          "title": "8. Méthode de résolution et synthèse",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour analyser un circuit à AOP, identifier d'abord le type de montage et le sens de la contre-réaction. Si une contre-réaction négative maintient le régime linéaire, poser V+≈V− et i+=i−=0. Écrire ensuite les lois des nœuds et les relations des résistances."
+            },
+            {
+              "kind": "bullet",
+              "text": "Étape 1 : relever les alimentations et vérifier que la sortie calculée est accessible."
+            },
+            {
+              "kind": "bullet",
+              "text": "Étape 2 : identifier les entrées + et − et la boucle de contre-réaction."
+            },
+            {
+              "kind": "bullet",
+              "text": "Étape 3 : choisir le modèle linéaire ou saturé ; ne pas les mélanger."
+            },
+            {
+              "kind": "bullet",
+              "text": "Étape 4 : appliquer Kirchhoff et la loi d'Ohm pour calculer le gain."
+            },
+            {
+              "kind": "bullet",
+              "text": "Étape 5 : vérifier signe, unités, phase, bande passante et limites de sortie."
+            },
+            {
+              "kind": "professional_application",
+              "text": "Les AOP sont utiles pour amplifier un capteur, filtrer une mesure ou comparer un signal à un seuil. La qualité du résultat dépend autant du choix du composant que du calcul du réseau de contre-réaction.",
+              "title": "À retenir pour le technicien"
+            },
+            {
+              "kind": "callout",
+              "text": "Les essais sur montage réel se font avec alimentation limitée en courant, découplage correct et respect des tensions maximales des entrées."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Amplificateurs opérationnels (AOP)",
+              "text": "Identifie la topologie et le sens de circulation de l'énergie avant d'appliquer une formule. Distingue valeur moyenne, valeur efficace, valeur crête et fondamentale ; précise les hypothèses idéales (chutes, commutations, charge). Les condensateurs et bus DC peuvent rester chargés après coupure : applique la procédure de décharge et de vérification. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Amplificateurs opérationnels (AOP)",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Amplificateurs opérationnels (AOP)\"><title>Amplificateurs opérationnels (AOP)</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Amplificateurs opérationnels (AOP)</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Source</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Convertisseur</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Commande</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Filtrage</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Charge</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Mesure /</tspan><tspan x=\"884.0\" dy=\"20\">protection</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un inverseur a Rin=10 kΩ et Rf=33 kΩ. Calculer son gain en tension.",
+          "correction": {
+            "answer": "Av=−Rf/Rin=−33/10=−3,3.",
+            "explanation": "Le signe négatif traduit l'inversion."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un inverseur de gain −5 reçoit 0,4 V. Calculer Vs idéal.",
+          "correction": {
+            "answer": "Vs=−5×0,4=−2 V, sous réserve de non-saturation.",
+            "explanation": "Multiplier l'entrée par le gain signé."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un non-inverseur a R1=10 kΩ et Rf=40 kΩ. Calculer Av.",
+          "correction": {
+            "answer": "Av=1+40/10=5.",
+            "explanation": "La formule non-inverseuse comporte le terme 1."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Un non-inverseur de gain 3 reçoit 0,8 V. Calculer la sortie idéale.",
+          "correction": {
+            "answer": "Vs=3×0,8=2,4 V, si l'alimentation permet cette sortie.",
+            "explanation": "Vérifier ensuite la plage de sortie réelle."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Un inverseur a Rin=22 kΩ et Rf=100 kΩ. Pour Ve=0,2 V, calculer Vs.",
+          "correction": {
+            "answer": "Av=−100/22≈−4,545 ; Vs≈−0,909 V.",
+            "explanation": "Utiliser les mêmes unités pour les résistances."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "written",
+          "difficulty": 2,
+          "prompt": "Un AOP est alimenté sous ±5 V ; le calcul idéal demande Vs=+8 V. Que se passe-t-il ?",
+          "correction": {
+            "answer": "La sortie sature près de sa limite positive ; elle ne peut pas atteindre +8 V.",
+            "explanation": "La sortie est limitée par les rails et les caractéristiques du composant."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "written",
+          "difficulty": 3,
+          "prompt": "Dans un régime linéaire idéal, V+=1,2 V et la contre-réaction est négative. Estimer V−.",
+          "correction": {
+            "answer": "V−≈1,2 V si le montage reste stable et non saturé.",
+            "explanation": "Le court-circuit virtuel est une approximation de régime linéaire."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "written",
+          "difficulty": 3,
+          "prompt": "Pourquoi le court-circuit virtuel ne doit-il pas être utilisé en boucle ouverte ?",
+          "correction": {
+            "answer": "En boucle ouverte, le gain élevé conduit généralement la sortie en saturation ; l'égalité V+≈V− n'est pas imposée.",
+            "explanation": "La règle dépend de la contre-réaction négative et du régime linéaire."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Le gain idéal d'un amplificateur inverseur est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Rf/Rin",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "b",
+              "text": "−Rf/Rin",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "c",
+              "text": "1+Rf/R1",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Le signe négatif traduit l'inversion."
+        },
+        {
+          "id": "Q2",
+          "prompt": "En régime linéaire avec contre-réaction négative, on utilise :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "V+≈V−",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "V+=0 toujours",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "I+=infini",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La différence d'entrée est très faible dans le modèle idéal."
+        },
+        {
+          "id": "Q3",
+          "prompt": "Le courant d'entrée idéal d'un AOP vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Infini",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "b",
+              "text": "Zéro",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "c",
+              "text": "Le courant de sortie",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "L'impédance d'entrée idéale est infinie."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Le gain idéal du non-inverseur vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "−Rf/R1",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "b",
+              "text": "Rf/R1",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "1+Rf/R1",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            }
+          ],
+          "correctChoiceId": "c",
+          "explanation": "La formule comprend le terme 1."
+        },
+        {
+          "id": "Q5",
+          "prompt": "Le signe négatif du gain inverseur indique :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une inversion de phase",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "b",
+              "text": "Une saturation certaine",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "c",
+              "text": "Une amplification nulle",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La sortie est inversée par rapport à l'entrée dans la bande utile."
+        },
+        {
+          "id": "Q6",
+          "prompt": "En boucle ouverte, un AOP avec petite différence d'entrée tend souvent vers :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Le régime linéaire garanti",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "b",
+              "text": "La saturation",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "c",
+              "text": "Un gain nul",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Le gain en boucle ouverte est très élevé."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Si le calcul donne une sortie au-delà des rails d'alimentation :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "La sortie atteint la valeur calculée",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "b",
+              "text": "La sortie sature",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "c",
+              "text": "Le gain devient infini",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "La tension de sortie est physiquement limitée."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Le court-circuit virtuel signifie :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Les entrées sont reliées par un fil",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            },
+            {
+              "id": "b",
+              "text": "Leurs tensions sont presque égales sans liaison physique",
+              "feedback": "Bonne réponse. Cette proposition applique correctement la notion."
+            },
+            {
+              "id": "c",
+              "text": "Le courant d'entrée est infini",
+              "feedback": "Réponse incorrecte. Revois la définition et les hypothèses du modèle."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Il s'agit d'une égalité approximative des potentiels, pas d'une connexion physique."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Règle du court-circuit virtuel ?",
+          "back": "V+≈V− en régime linéaire avec contre-réaction négative."
+        },
+        {
+          "id": "F2",
+          "front": "Courant d'entrée idéal ?",
+          "back": "i+=i−=0."
+        },
+        {
+          "id": "F3",
+          "front": "Gain inverseur ?",
+          "back": "Av=−Rf/Rin."
+        },
+        {
+          "id": "F4",
+          "front": "Gain non-inverseur ?",
+          "back": "Av=1+Rf/R1."
+        },
+        {
+          "id": "F5",
+          "front": "Que signifie saturation ?",
+          "back": "La sortie atteint une limite imposée par l'alimentation et le composant."
+        },
+        {
+          "id": "F6",
+          "front": "Pourquoi vérifier la bande passante ?",
+          "back": "Le gain disponible diminue lorsque la fréquence augmente."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Étude comparative de deux amplificateurs AOP",
+          "instructions": [
+            "Calculer le gain d'un inverseur avec Rin=10 kΩ et Rf=47 kΩ.",
+            "Calculer la sortie pour Ve=0,2 V, puis vérifier le signe et l'amplitude.",
+            "Calculer le gain d'un non-inverseur avec R1=10 kΩ et Rf=30 kΩ.",
+            "Pour Ve=0,5 V, calculer la sortie idéale et vérifier la compatibilité avec une alimentation ±5 V.",
+            "Comparer les deux montages : signe, gain minimal, impédance d'entrée idéale.",
+            "Proposer un test de laboratoire à basse tension avec alimentation limitée et oscilloscope."
+          ],
+          "safety": [
+            "Utiliser une alimentation basse tension et limitée en courant.",
+            "Vérifier le brochage et les tensions maximales de l'AOP avant branchement.",
+            "Ne jamais dépasser les limites d'alimentation ou court-circuiter la sortie."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Amplificateurs opérationnels (AOP)",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Un convertisseur idéal reçoit une tension continue de 48 V et alimente une charge. Pour un hacheur abaisseur, le rapport cyclique est α = 0,60. Les pertes sont négligées pour le calcul théorique.",
+        "tasks": [
+          "Calculer la tension moyenne de sortie.",
+          "Si la charge absorbe 5 A, calculer la puissance moyenne de sortie et le courant moyen d’entrée idéal.",
+          "Citer les limites à vérifier sur les composants et le montage réel."
+        ],
+        "correction": [
+          {
+            "step": "1. Tension",
+            "detail": "Pour un hacheur abaisseur idéal en conduction continue, Us = αE = 0,60 × 48 = 28,8 V."
+          },
+          {
+            "step": "2. Puissances et courant",
+            "detail": "Psortie = Us × Is = 28,8 × 5 = 144 W. En idéal, Pentrée = Psortie, donc Ientrée = 144/48 = 3 A."
+          },
+          {
+            "step": "3. Réalité",
+            "detail": "Vérifier tension/courant et pertes des interrupteurs, diode, inductance et condensateur, ondulation, fréquence de commutation, refroidissement, protections et isolement. Le résultat idéal n’est pas un dimensionnement de composant."
+          }
+        ],
+        "finalAnswer": "Us = 28,8 V ; Psortie = 144 W ; Ientrée idéal = 3 A. Le modèle suppose composants idéaux et conduction continue."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "M03-L02",
+      "moduleId": "M03",
+      "title": "Redressement non commandé et commandé",
+      "level": "intermediate",
+      "estimatedMinutes": 110,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Distinguer redressement simple alternance, double alternance et triphasé.",
+        "Calculer les valeurs moyenne et efficace dans les topologies usuelles.",
+        "Expliquer le rôle des diodes et thyristors.",
+        "Évaluer l’effet de l’angle d’amorçage et du filtrage.",
+        "Choisir les composants et protections en tenant compte des contraintes électriques et thermiques."
+      ],
+      "prerequisites": [
+        "Sinusoïdes, valeurs efficaces et valeurs crêtes.",
+        "Loi de Faraday et notions de composants semi-conducteurs.",
+        "Puissance électrique et conversions d’unités."
+      ],
+      "sections": [
+        {
+          "id": "principle",
+          "type": "course",
+          "title": "1. Fonction du redressement",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un redresseur est un convertisseur statique qui transforme une tension alternative en une tension unidirectionnelle. La sortie peut être ondulée ; un filtre capacitif, inductif ou un ensemble de filtrage peut réduire cette ondulation selon la charge."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Un redresseur non commandé utilise des diodes : leur conduction dépend spontanément de la polarité instantanée et du circuit. Un redresseur commandé utilise notamment des thyristors (SCR), dont l’amorçage est déclenché par une impulsion de gâchette lorsque le composant est polarisé en direct."
+            },
+            {
+              "kind": "professional_application",
+              "text": "Les redresseurs alimentent des bus continus, chargeurs, variateurs, électrolyseurs et alimentations industrielles. Le choix dépend de la puissance, de l’ondulation admissible, du facteur de puissance, de la réversibilité et des contraintes harmoniques.",
+              "title": "Application professionnelle"
+            },
+            {
+              "kind": "callout",
+              "text": "La tension redressée n’est pas nécessairement parfaitement continue. Toujours distinguer valeur moyenne, valeur efficace et ondulation."
+            }
+          ]
+        },
+        {
+          "id": "diode",
+          "type": "course",
+          "title": "2. Diode et redressement simple alternance",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La diode idéale conduit lorsque son anode est plus positive que sa cathode et bloque dans le sens inverse. En simple alternance avec une charge résistive, une seule alternance de la sinusoïde apparaît à la sortie ; l’autre est bloquée."
+            },
+            {
+              "kind": "formula",
+              "text": "Pour v_s=V_m sin(ωt) : V_moy=V_m/π ; V_eff=V_m/2",
+              "explanation": "Redressement simple alternance idéal, diode idéale et charge résistive. V_m est la valeur crête de la sinusoïde d’entrée."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Calcul de la valeur moyenne",
+              "steps": [
+                "Entrée sinusoïdale : V_eff,entrée=24 V.",
+                "V_m=√2×24≈33,94 V.",
+                "V_moy=33,94/π≈10,8 V."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le redressement simple alternance est simple mais exploite une seule alternance. L’ondulation est importante et la fréquence fondamentale de l’ondulation est égale à celle du réseau."
+            },
+            {
+              "kind": "callout",
+              "text": "Les formules ci-dessus ne prennent pas en compte la chute directe de la diode, la résistance du transformateur ni les effets de la charge."
+            }
+          ]
+        },
+        {
+          "id": "bridge",
+          "type": "course",
+          "title": "3. Redressement double alternance monophasé",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le pont de Graëtz comporte quatre diodes. Deux diodes conduisent pendant une alternance et les deux autres pendant l’alternance opposée. Le courant dans la charge résistive garde le même sens : les deux alternances sont exploitées."
+            },
+            {
+              "kind": "formula",
+              "text": "V_moy = 2V_m/π ; V_eff idéal = V_m/√2",
+              "explanation": "Pont monophasé idéal avec charge résistive. La valeur efficace de la sinusoïde redressée en double alternance est égale à celle de la sinusoïde d’entrée."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La fréquence de l’ondulation principale est doublée : pour un réseau à 50 Hz, elle est de 100 Hz. En pratique, deux diodes sont en série dans le chemin de conduction du pont, ce qui entraîne une chute de tension totale."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Pont de Graëtz alimenté par 24 V efficaces",
+              "steps": [
+                "V_m=24√2≈33,94 V.",
+                "V_moy=2×33,94/π≈21,6 V.",
+                "Pour des diodes au silicium, retrancher approximativement deux chutes directes dans l’estimation de la tension instantanée en conduction."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Ne pas appliquer la formule de moyenne simple alternance à un pont double alternance : le facteur 2 est essentiel."
+            }
+          ]
+        },
+        {
+          "id": "threephase",
+          "type": "course",
+          "title": "4. Redressement triphasé",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Les redresseurs triphasés utilisent les trois phases pour fournir une tension continue présentant généralement une ondulation plus faible qu’un redresseur monophasé de puissance comparable. Le pont triphasé à six diodes est appelé pont à six pulses : deux diodes conduisent à chaque instant, une du groupe supérieur et une du groupe inférieur."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour un pont triphasé idéal à diodes, avec courant continu suffisamment lissé et source équilibrée, la valeur moyenne vaut environ 1,35 fois la tension efficace composée U_LL."
+            },
+            {
+              "kind": "formula",
+              "text": "V_dc,moy ≈ 1,35 U_LL",
+              "explanation": "Pont triphasé à six diodes, hypothèses idéales usuelles et courant de charge suffisamment continu. Les chutes des composants et l’empiètement de commutation réduisent la valeur réelle."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Exemple sur réseau 400 V entre phases",
+              "steps": [
+                "U_LL=400 V.",
+                "V_dc,moy≈1,35×400=540 V.",
+                "La valeur réelle dépend des impédances, des chutes des diodes et du régime de charge."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "La formule 1,35 U_LL concerne le pont triphasé à six diodes ; elle ne doit pas être utilisée pour un redresseur monophasé."
+            }
+          ]
+        },
+        {
+          "id": "controlled",
+          "type": "course",
+          "title": "5. Redressement commandé par thyristors",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le thyristor possède une anode, une cathode et une gâchette. Il peut être amorcé par une impulsion de gâchette lorsqu’il est polarisé en direct. Une fois amorcé, il reste conducteur tant que le courant ne descend pas sous le courant de maintien, dans les conditions de commutation du circuit."
+            },
+            {
+              "kind": "paragraph",
+              "text": "L’angle d’amorçage α est mesuré à partir du point de référence de la tension alternative. En retardant l’amorçage, on modifie la durée de conduction et la valeur moyenne de la tension redressée. Le circuit de commande doit être synchronisé avec le réseau."
+            },
+            {
+              "kind": "formula",
+              "text": "Pont monophasé entièrement commandé : V_dc=(2V_m/π) cos α",
+              "explanation": "Formule idéale en conduction continue avec courant de charge suffisamment lissé, source sinusoïdale et commutation idéale. La formule et le domaine de fonctionnement dépendent de la topologie et du régime de courant."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Effet de l’angle d’amorçage",
+              "steps": [
+                "Pour V_m=100 V, la valeur moyenne à α=0° vaut 2×100/π≈63,7 V.",
+                "À α=60°, V_dc≈63,7×cos60°≈31,8 V.",
+                "À α=90°, la valeur moyenne idéale est nulle dans ce modèle."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "La relation en cos α ne s’applique pas indistinctement à tous les redresseurs commandés. Vérifier pont, charge et mode de conduction avant le calcul."
+            }
+          ]
+        },
+        {
+          "id": "filter",
+          "type": "course",
+          "title": "6. Filtrage et ondulation",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un condensateur placé en parallèle sur la charge se charge près des crêtes de la tension redressée et se décharge dans la charge entre deux crêtes. Il réduit l’ondulation mais augmente les courants de recharge impulsionnels et peut accroître les contraintes sur les diodes et le transformateur."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Une inductance en série s’oppose aux variations rapides du courant et contribue à lisser le courant. Les filtres LC ou π combinent les deux effets. Le dimensionnement dépend du courant de charge, de la fréquence d’ondulation, de l’ondulation admissible et des caractéristiques des composants."
+            },
+            {
+              "kind": "formula",
+              "text": "Approximation condensateur : ΔV ≈ I_charge /(f_ond C)",
+              "explanation": "Ondulation crête-à-crête approximative pour un courant de charge presque constant et une décharge quasi linéaire du condensateur. f_ond est la fréquence des crêtes de recharge : environ 2f en double alternance monophasée."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Estimer un condensateur de filtrage",
+              "steps": [
+                "Pont double alternance sur réseau 50 Hz : f_ond≈100 Hz.",
+                "I_charge=0,5 A et C=2 200 µF=0,0022 F.",
+                "ΔV≈0,5/(100×0,0022)≈2,27 V crête-à-crête."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Cette approximation ne remplace pas le calcul du courant d’ondulation, du courant de crête, de l’ESR et de la tension nominale du condensateur."
+            }
+          ]
+        },
+        {
+          "id": "selection",
+          "type": "course",
+          "title": "7. Choix des composants et protections",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La diode ou le thyristor doit supporter une tension inverse répétitive suffisante, un courant moyen et efficace adaptés, ainsi que les pointes de courant de démarrage et de charge du condensateur. Le refroidissement et le montage thermique doivent respecter les données du constructeur."
+            },
+            {
+              "kind": "bullet",
+              "text": "Vérifier la tension inverse maximale, avec marge et transitoires du réseau."
+            },
+            {
+              "kind": "bullet",
+              "text": "Vérifier courant moyen, courant efficace, courant de surcharge et courant de pointe."
+            },
+            {
+              "kind": "bullet",
+              "text": "Prévoir fusibles ou protections adaptés, dissipateur thermique, ventilation et protection contre les contacts directs."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Un transformateur d’isolement peut être requis selon l’architecture et les objectifs de sécurité, mais il ne remplace ni la mise à la terre des masses ni les protections. Les condensateurs peuvent conserver une charge dangereuse après coupure."
+            },
+            {
+              "kind": "callout",
+              "text": "Avant intervention, isoler l’alimentation, vérifier l’absence de tension et décharger les condensateurs avec une méthode et un outil adaptés. Ne jamais les court-circuiter avec un tournevis."
+            }
+          ]
+        },
+        {
+          "id": "method",
+          "type": "course",
+          "title": "8. Méthode de résolution et synthèse",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour résoudre un exercice de redressement, identifier d’abord la topologie : simple alternance, pont monophasé, pont triphasé ou pont commandé. Relever ensuite la tension donnée (simple ou composée, efficace ou crête), le type de charge et les hypothèses de conduction."
+            },
+            {
+              "kind": "bullet",
+              "text": "Convertir une valeur efficace sinusoïdale en valeur crête avec V_m=√2 V_eff."
+            },
+            {
+              "kind": "bullet",
+              "text": "Choisir la formule moyenne correspondant exactement à la topologie."
+            },
+            {
+              "kind": "bullet",
+              "text": "Pour un pont commandé, identifier l’angle α et le régime de conduction."
+            },
+            {
+              "kind": "bullet",
+              "text": "Pour le filtrage capacitif, convertir les microfarads en farads et utiliser la fréquence d’ondulation."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Présenter le résultat avec son unité et préciser les hypothèses idéales. Une réponse professionnelle mentionne les chutes des composants, les limites thermiques, les protections et les risques de charge résiduelle."
+            },
+            {
+              "kind": "callout",
+              "text": "La tension continue d’un redresseur peut être mortelle, même après déconnexion si un condensateur reste chargé. Les manipulations pratiques sont réservées aux montages pédagogiques protégés et supervisés."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Redressement non commandé et commandé",
+              "text": "Précise si U désigne la tension composée (souvent 400 V) ou si V désigne la tension simple (souvent 230 V) dans un réseau 230/400 V, 50 Hz. La relation P=√3·U·I·cosφ suppose un système triphasé équilibré et U composée. Contrôle les unités et le facteur de puissance. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Redressement non commandé et commandé",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Redressement non commandé et commandé\"><title>Redressement non commandé et commandé</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Redressement non commandé et commandé</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Réseau triphasé</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">L1</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">L2</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">L3</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Charge équilibrée</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">P = √3 U I cos φ</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Une tension secondaire sinusoïdale vaut 24 V efficaces. Calculer sa valeur crête.",
+          "correction": {
+            "answer": "V_m=√2×24≈33,94 V.",
+            "explanation": "La valeur crête d’une sinusoïde est √2 fois sa valeur efficace."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Calculer la valeur moyenne d’un redresseur simple alternance idéal pour V_m=50 V.",
+          "correction": {
+            "answer": "V_moy=50/π≈15,9 V.",
+            "explanation": "La formule simple alternance est V_m/π."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Calculer la valeur moyenne d’un pont monophasé idéal pour V_m=50 V.",
+          "correction": {
+            "answer": "V_moy=2×50/π≈31,8 V.",
+            "explanation": "Le pont double alternance exploite les deux alternances."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Un pont triphasé idéal alimente une charge à partir de U_LL=380 V. Estimer V_dc,moy.",
+          "correction": {
+            "answer": "V_dc≈1,35×380=513 V.",
+            "explanation": "Utiliser la tension composée efficace et la formule du pont à six diodes."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Un pont entièrement commandé idéal a V_m=120 V et α=60°, en conduction continue. Calculer V_dc.",
+          "correction": {
+            "answer": "V_dc=(2×120/π)cos60°≈38,2 V.",
+            "explanation": "La formule idéale en cos α exige les hypothèses de conduction continue précisées dans le cours."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Un pont double alternance fonctionne à 50 Hz. Quelle est la fréquence d’ondulation principale ?",
+          "correction": {
+            "answer": "f_ond=2×50=100 Hz.",
+            "explanation": "En double alternance, deux crêtes sont obtenues par période réseau."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "numeric",
+          "difficulty": 3,
+          "prompt": "I=0,4 A, f_ond=100 Hz et C=1 000 µF. Estimer l’ondulation ΔV.",
+          "correction": {
+            "answer": "C=0,001 F ; ΔV≈0,4/(100×0,001)=4 V.",
+            "explanation": "La formule est une approximation de décharge quasi linéaire."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "written",
+          "difficulty": 3,
+          "prompt": "Pourquoi faut-il décharger un condensateur avant d’intervenir sur un redresseur ?",
+          "correction": {
+            "answer": "Il peut conserver une énergie électrique dangereuse après coupure. Il faut appliquer une procédure de décharge adaptée puis vérifier l’absence de tension.",
+            "explanation": "La coupure du réseau ne garantit pas que le bus continu est déchargé."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Une diode idéale conduit lorsque :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Son anode est plus positive que sa cathode",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "Sa cathode est toujours reliée à la terre",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "La tension est nulle",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La polarisation directe permet la conduction."
+        },
+        {
+          "id": "Q2",
+          "prompt": "La valeur moyenne simple alternance idéale est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "V_m/π",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "2V_m/π",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "V_m/√2",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Une seule alternance positive est transmise."
+        },
+        {
+          "id": "Q3",
+          "prompt": "Dans un pont de Graëtz monophasé, combien de diodes conduisent simultanément en idéal ?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "b",
+              "text": "Deux",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "c",
+              "text": "Quatre",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Deux diodes conduisent par alternance."
+        },
+        {
+          "id": "Q4",
+          "prompt": "La fréquence d’ondulation d’un pont double alternance monophasé sur 50 Hz est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "25 Hz",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "b",
+              "text": "50 Hz",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "100 Hz",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            }
+          ],
+          "correctChoiceId": "c",
+          "explanation": "Il y a deux crêtes de sortie par période réseau."
+        },
+        {
+          "id": "Q5",
+          "prompt": "La valeur moyenne approximative d’un pont triphasé à six diodes est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "1,35 U_LL",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "0,45 U_LL",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "π U_LL",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "C’est la formule usuelle en hypothèses idéales et courant continu lissé."
+        },
+        {
+          "id": "Q6",
+          "prompt": "Le thyristor est amorcé par :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une impulsion de gâchette lorsqu’il est polarisé en direct",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "Une commande de grille négative obligatoire",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Une hausse de température uniquement",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "L’impulsion de gâchette déclenche l’amorçage sous polarisation directe."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Pour un pont entièrement commandé idéal en conduction continue, Vdc varie selon :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "cos α",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "sinus de la température",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "la résistance des balais",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La formule moyenne contient cos α dans les hypothèses données."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Après coupure d’un redresseur filtré, le condensateur :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Peut rester chargé",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "Est toujours instantanément déchargé",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Ne peut jamais stocker d’énergie",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Une procédure de décharge et une vérification sont nécessaires."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Formule moyenne simple alternance ?",
+          "back": "V_moy=V_m/π, idéal avec charge résistive."
+        },
+        {
+          "id": "F2",
+          "front": "Formule moyenne pont double alternance ?",
+          "back": "V_moy=2V_m/π, idéal."
+        },
+        {
+          "id": "F3",
+          "front": "Fréquence ondulation pont monophasé double alternance ?",
+          "back": "f_ond=2f réseau."
+        },
+        {
+          "id": "F4",
+          "front": "Pont triphasé six diodes : moyenne ?",
+          "back": "Vdc≈1,35 U_LL, hypothèses usuelles précisées."
+        },
+        {
+          "id": "F5",
+          "front": "Rôle du thyristor ?",
+          "back": "Interrupteur commandé amorcé par gâchette sous polarisation directe."
+        },
+        {
+          "id": "F6",
+          "front": "Ondulation avec condensateur ?",
+          "back": "ΔV≈I/(f_ond C), approximation de décharge quasi linéaire."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Étude comparative de trois redresseurs",
+          "instructions": [
+            "Pour une source monophasée de 24 V efficaces, calculer V_m.",
+            "Calculer la valeur moyenne idéale en simple alternance puis en pont double alternance.",
+            "Calculer la fréquence d’ondulation pour un réseau 50 Hz.",
+            "Avec I=0,3 A et C=1 500 µF, estimer l’ondulation du pont filtré.",
+            "Pour un réseau triphasé 400 V entre phases, estimer la moyenne d’un pont à six diodes.",
+            "Établir une liste de vérifications avant mise sous tension : composants, polarités, protections, isolement et décharge."
+          ],
+          "safety": [
+            "Activité de calcul uniquement, aucune connexion au réseau réel.",
+            "Les condensateurs doivent être déchargés avec un dispositif approprié et contrôlés avant intervention.",
+            "Les essais réels nécessitent alimentation protégée, isolement adapté, carter et supervision."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Redressement non commandé et commandé",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Un récepteur triphasé équilibré est alimenté sous 400 V entre phases, 50 Hz. Il absorbe une puissance active de 18 kW avec cosφ = 0,80. On néglige les harmoniques pour ce premier calcul.",
+        "tasks": [
+          "Calculer le courant de ligne.",
+          "Calculer la puissance apparente et la puissance réactive.",
+          "Indiquer les informations de plaque et les protections à vérifier avant mise en service."
+        ],
+        "correction": [
+          {
+            "step": "1. Courant",
+            "detail": "P = √3 U I cosφ, donc I = 18 000/(√3 × 400 × 0,80) ≈ 32,5 A."
+          },
+          {
+            "step": "2. Puissances",
+            "detail": "S = P/cosφ = 18/0,8 = 22,5 kVA. φ = arccos(0,8) ≈ 36,87°. Q = P tanφ = 18 × 0,75 = 13,5 kvar."
+          },
+          {
+            "step": "3. Vérifications",
+            "detail": "Vérifier plaque, tension/couplage, courant nominal, régime de service, cosφ, démarrage, section des conducteurs, protection contre surcharge et court-circuit, continuité PE et coordination. Les réglages dépendent du matériel et des règles applicables."
+          }
+        ],
+        "finalAnswer": "I ≈ 32,5 A ; S = 22,5 kVA ; Q ≈ 13,5 kvar. Le calcul suppose une charge équilibrée et sinusoïdale."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "M03-L03",
+      "moduleId": "M03",
+      "title": "Hacheurs (convertisseurs continu-continu)",
+      "level": "intermediate",
+      "estimatedMinutes": 110,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Définir période, fréquence et rapport cyclique.",
+        "Expliquer les topologies Buck, Boost et Buck-Boost.",
+        "Calculer les tensions moyennes dans les modèles idéaux.",
+        "Décrire les rôles de l’inductance, du condensateur et de la MLI.",
+        "Établir un bilan de puissance et calculer le rendement.",
+        "Identifier les protections et précautions d’essai."
+      ],
+      "prerequisites": [
+        "Loi d’Ohm et puissance électrique.",
+        "Énergie stockée dans les composants L et C.",
+        "Notions de diode et d’interrupteur commandé."
+      ],
+      "sections": [
+        {
+          "id": "purpose",
+          "type": "course",
+          "title": "1. Fonction d’un hacheur",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un hacheur est un convertisseur statique continu-continu. Il transforme une tension continue en une autre tension continue de valeur moyenne réglable, en commutant périodiquement un interrupteur électronique. Le réglage s’effectue souvent par modulation de largeur d’impulsion (MLI ou PWM)."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La période de commutation T comprend un temps de conduction t_on et un temps de blocage. Le rapport cyclique α=t_on/T varie entre 0 et 1. La fréquence de commutation vaut f=1/T."
+            },
+            {
+              "kind": "formula",
+              "text": "α = t_on/T ; f = 1/T",
+              "explanation": "α est sans unité, t_on et T doivent être exprimés dans la même unité."
+            },
+            {
+              "kind": "professional_application",
+              "text": "Les hacheurs sont utilisés dans les alimentations à découpage, les entraînements de moteurs à courant continu, les systèmes de stockage et certaines interfaces photovoltaïques.",
+              "title": "Application professionnelle"
+            },
+            {
+              "kind": "callout",
+              "text": "Le hacheur ne crée pas d’énergie : il adapte le niveau de tension et le courant, avec des pertes de commutation et de conduction."
+            }
+          ]
+        },
+        {
+          "id": "buck",
+          "type": "course",
+          "title": "2. Hacheur abaisseur (Buck)",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le hacheur abaisseur fournit une tension moyenne inférieure à la tension continue d’entrée. Dans le modèle idéal en conduction continue, l’interrupteur applique V_in à l’inductance pendant αT et la diode de roue libre assure le chemin du courant pendant la phase de blocage."
+            },
+            {
+              "kind": "formula",
+              "text": "V_out = α V_in",
+              "explanation": "Buck idéal en régime permanent, conduction continue, composants parfaits et ondulation suffisamment faible."
+            },
+            {
+              "kind": "paragraph",
+              "text": "L’inductance limite les variations du courant et transfère l’énergie vers la charge. Le condensateur de sortie réduit l’ondulation de tension. Le courant de l’inductance ne s’interrompt pas en conduction continue."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Abaisser 24 V à environ 9 V",
+              "steps": [
+                "V_in=24 V et V_out souhaitée=9 V.",
+                "α=V_out/V_in=9/24=0,375.",
+                "Le rapport cyclique idéal est donc 37,5 %."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "La relation Vout=αVin ne s’applique pas sans réserve en conduction discontinue, avec pertes ou en présence de limitations de commande."
+            }
+          ]
+        },
+        {
+          "id": "boost",
+          "type": "course",
+          "title": "3. Hacheur élévateur (Boost)",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le hacheur élévateur fournit une tension de sortie supérieure à la tension d’entrée. Lorsque l’interrupteur est fermé, l’inductance stocke de l’énergie. Lorsqu’il s’ouvre, l’inductance restitue son énergie à travers la diode vers le condensateur et la charge, en ajoutant sa tension à celle de la source."
+            },
+            {
+              "kind": "formula",
+              "text": "V_out = V_in /(1−α)",
+              "explanation": "Boost idéal en conduction continue, régime permanent et composants parfaits, avec 0≤α<1."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Élever 12 V vers 24 V",
+              "steps": [
+                "V_in=12 V et V_out=24 V.",
+                "α=1−V_in/V_out=1−12/24=0,5.",
+                "Rapport cyclique idéal : 50 %."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Lorsque α se rapproche de 1, le modèle idéal prédit une tension très élevée. En pratique, les pertes, la résistance des composants, les limites de courant, les surtensions et la stabilité empêchent cette croissance idéale."
+            },
+            {
+              "kind": "callout",
+              "text": "Un convertisseur Boost ne permet pas d’obtenir une puissance gratuite : le courant d’entrée augmente et les pertes limitent le rendement."
+            }
+          ]
+        },
+        {
+          "id": "buckboost",
+          "type": "course",
+          "title": "4. Hacheur abaisseur-élévateur",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le convertisseur Buck-Boost classique inverse la polarité de la tension de sortie par rapport à l’entrée. Il peut produire une valeur absolue inférieure ou supérieure à la tension d’entrée, selon le rapport cyclique."
+            },
+            {
+              "kind": "formula",
+              "text": "V_out = − [α/(1−α)] V_in",
+              "explanation": "Buck-Boost inverseur idéal en conduction continue et composants parfaits. Le signe négatif indique l’inversion de polarité."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Rapport cyclique de 40 %",
+              "steps": [
+                "V_in=12 V et α=0,4.",
+                "V_out=−(0,4/0,6)×12=−8 V.",
+                "La valeur absolue est 8 V et la polarité est inversée."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Il existe d’autres topologies non-inversantes et isolées. Il faut donc toujours préciser le schéma étudié avant d’appliquer une relation de conversion."
+            },
+            {
+              "kind": "callout",
+              "text": "Le terme Buck-Boost désigne plusieurs familles de convertisseurs ; la formule ci-dessus correspond au montage inverseur élémentaire."
+            }
+          ]
+        },
+        {
+          "id": "pwm",
+          "type": "course",
+          "title": "5. Commande par modulation de largeur d’impulsion",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La MLI commande l’interrupteur à fréquence généralement fixe et fait varier la durée de conduction. Le rapport cyclique définit la valeur moyenne dans les modèles idéaux. La commande peut être analogique ou numérique, avec comparateur, générateur de rampe ou microcontrôleur."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La fréquence de commutation influence la taille des composants magnétiques et des filtres, mais aussi les pertes de commutation, les émissions électromagnétiques et les contraintes de commande. Une fréquence plus élevée ne signifie pas automatiquement un meilleur rendement."
+            },
+            {
+              "kind": "bullet",
+              "text": "La commande doit éviter la conduction simultanée de deux interrupteurs incompatibles dans un bras (temps mort)."
+            },
+            {
+              "kind": "bullet",
+              "text": "La boucle de régulation compare la sortie à une consigne et corrige le rapport cyclique."
+            },
+            {
+              "kind": "bullet",
+              "text": "Les limites de courant, de tension et de température doivent être intégrées à la commande."
+            },
+            {
+              "kind": "callout",
+              "text": "Le temps mort est une protection de commande essentielle dans les convertisseurs à demi-pont ou pont complet."
+            }
+          ]
+        },
+        {
+          "id": "inductor",
+          "type": "course",
+          "title": "6. Rôle de l’inductance et du condensateur",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "L’inductance stocke l’énergie magnétique E_L=½LI² et s’oppose aux variations rapides du courant selon v_L=L di/dt. Le condensateur stocke l’énergie électrique E_C=½CV² et s’oppose aux variations rapides de tension selon i_C=C dv/dt."
+            },
+            {
+              "kind": "formula",
+              "text": "E_L=½LI² ; E_C=½CV²",
+              "explanation": "L en henrys, I en ampères, C en farads et V en volts ; énergie en joules."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le dimensionnement des filtres dépend de l’ondulation de courant et de tension, de la fréquence de commutation, du courant moyen, des transitoires et des contraintes thermiques. L’ESR des condensateurs et la résistance des bobines provoquent des pertes."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Énergie stockée",
+              "steps": [
+                "L=2 mH=0,002 H et I=3 A.",
+                "E_L=½×0,002×3²=0,009 J.",
+                "C=470 µF=0,00047 F et V=24 V : E_C≈0,135 J."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "Les composants de filtrage peuvent conserver de l’énergie après l’arrêt. Prévoir décharge, vérification et procédures de consignation."
+            }
+          ]
+        },
+        {
+          "id": "losses",
+          "type": "course",
+          "title": "7. Rendement, pertes et dimensionnement",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le rendement du convertisseur est η=P_sortie/P_entrée. Les pertes proviennent de la conduction des semi-conducteurs, des commutations, de la résistance des bobines, de l’ESR des condensateurs et de la consommation de commande."
+            },
+            {
+              "kind": "formula",
+              "text": "P_entrée = P_sortie + P_pertes ; η=P_sortie/P_entrée",
+              "explanation": "Bilan énergétique en régime établi ; les puissances doivent être mesurées au même périmètre du convertisseur."
+            },
+            {
+              "kind": "example",
+              "text": "",
+              "title": "Calcul de rendement",
+              "steps": [
+                "Pentrée=120 W et Psortie=108 W.",
+                "Ppertes=120−108=12 W.",
+                "η=108/120=0,90 soit 90 %."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Le choix d’un convertisseur tient compte des tensions minimale et maximale, du courant continu et de crête, de la puissance, de la plage de rapport cyclique, du rendement, du refroidissement et des protections."
+            },
+            {
+              "kind": "callout",
+              "text": "Ne jamais dimensionner un composant uniquement sur la valeur moyenne : les courants et tensions de crête peuvent être beaucoup plus élevés."
+            }
+          ]
+        },
+        {
+          "id": "safety",
+          "type": "course",
+          "title": "8. Protections, diagnostic et méthode",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Les convertisseurs doivent être protégés contre surintensité, surtension, court-circuit, surchauffe, inversion de polarité et défaut de commande selon la topologie. Les inductances et condensateurs peuvent produire des surtensions à la commutation si les boucles de courant et les dispositifs d’écrêtage sont mal conçus."
+            },
+            {
+              "kind": "bullet",
+              "text": "Contrôler la polarité des condensateurs électrolytiques et des diodes."
+            },
+            {
+              "kind": "bullet",
+              "text": "Vérifier les calibres des interrupteurs, diodes, inductances et fusibles."
+            },
+            {
+              "kind": "bullet",
+              "text": "Prévoir dissipateurs, ventilation et mesure de température."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour résoudre un exercice, identifier la topologie et le régime de conduction, convertir les unités, appliquer la relation idéale du rapport cyclique, puis contrôler les valeurs limites. Pour un bilan, calculer puissance d’entrée, sortie et pertes."
+            },
+            {
+              "kind": "callout",
+              "text": "Les essais de hacheurs se font avec alimentation limitée en courant, protections, charge adaptée et supervision. Décharger les condensateurs et vérifier l’absence de tension avant intervention."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Hacheurs (convertisseurs continu-continu)",
+              "text": "Identifie la topologie et le sens de circulation de l'énergie avant d'appliquer une formule. Distingue valeur moyenne, valeur efficace, valeur crête et fondamentale ; précise les hypothèses idéales (chutes, commutations, charge). Les condensateurs et bus DC peuvent rester chargés après coupure : applique la procédure de décharge et de vérification. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Hacheurs (convertisseurs continu-continu)",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Hacheurs (convertisseurs continu-continu)\"><title>Hacheurs (convertisseurs continu-continu)</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Hacheurs (convertisseurs continu-continu)</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Source</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Convertisseur</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Commande</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Filtrage</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Charge</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Mesure /</tspan><tspan x=\"884.0\" dy=\"20\">protection</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un Buck idéal reçoit 24 V et fonctionne avec α=0,25. Calculer Vout.",
+          "correction": {
+            "answer": "Vout=0,25×24=6 V.",
+            "explanation": "En conduction continue idéale, Vout=αVin."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un Buck doit produire 15 V à partir de 30 V. Calculer α idéal.",
+          "correction": {
+            "answer": "α=15/30=0,5, soit 50 %.",
+            "explanation": "Le rapport cyclique est le rapport Vout/Vin pour le Buck idéal."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un Boost reçoit 12 V avec α=0,4. Calculer Vout idéal.",
+          "correction": {
+            "answer": "Vout=12/(1−0,4)=20 V.",
+            "explanation": "Utiliser la relation Boost en conduction continue."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Un Boost doit passer de 10 V à 25 V. Calculer α idéal.",
+          "correction": {
+            "answer": "α=1−10/25=0,6, soit 60 %.",
+            "explanation": "Réarranger Vout=Vin/(1−α)."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Un Buck-Boost inverseur a Vin=15 V et α=0,5. Calculer Vout.",
+          "correction": {
+            "answer": "Vout=−(0,5/0,5)×15=−15 V.",
+            "explanation": "Le signe négatif indique l’inversion de polarité."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Un convertisseur absorbe 200 W et fournit 180 W. Calculer rendement et pertes.",
+          "correction": {
+            "answer": "Pertes=20 W ; η=180/200=0,90=90 %.",
+            "explanation": "Le rendement compare la puissance de sortie à la puissance d’entrée."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "numeric",
+          "difficulty": 3,
+          "prompt": "Une inductance de 4 mH porte un courant de 2 A. Calculer son énergie magnétique.",
+          "correction": {
+            "answer": "E=½×0,004×2²=0,008 J.",
+            "explanation": "Convertir les millihenrys en henrys."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "written",
+          "difficulty": 3,
+          "prompt": "Pourquoi faut-il prévoir un temps mort dans un demi-pont ?",
+          "correction": {
+            "answer": "Pour éviter que les interrupteurs haut et bas conduisent simultanément, ce qui créerait un court-circuit du bus continu.",
+            "explanation": "Le temps mort évite le shoot-through et doit être adapté aux temps de commutation."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Un hacheur est un convertisseur :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Continu-continu",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "Alternatif-alternatif uniquement",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Mécanique-hydraulique",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Il adapte une tension continue à une autre tension continue."
+        },
+        {
+          "id": "Q2",
+          "prompt": "Le rapport cyclique est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "t_on/T",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "T/t_on",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "f/T",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Il correspond à la fraction de période pendant laquelle l’interrupteur conduit."
+        },
+        {
+          "id": "Q3",
+          "prompt": "Pour un Buck idéal en conduction continue :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Vout=αVin",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "Vout=Vin/(1−α)",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Vout=−αVin",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le Buck est abaisseur."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Pour un Boost idéal en conduction continue :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Vout=αVin",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "b",
+              "text": "Vout=Vin/(1−α)",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "c",
+              "text": "Vout=Vin(1−α)",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Le Boost élève la tension."
+        },
+        {
+          "id": "Q5",
+          "prompt": "Le Buck-Boost inverseur classique :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Inverse la polarité de sortie",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "Ne comporte jamais d’inductance",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Produit toujours Vout=Vin",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le signe négatif de la relation indique l’inversion."
+        },
+        {
+          "id": "Q6",
+          "prompt": "L’inductance s’oppose principalement :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Aux variations rapides du courant",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "Aux variations de couleur",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "À toute tension continue",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "vL=L di/dt."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Le rendement est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Psortie/Pentrée",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "Pentrée/Psortie",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Ppertes/Pentrée",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le rendement mesure la fraction de puissance d’entrée transférée en sortie."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Le temps mort d’un demi-pont sert à :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Éviter la conduction simultanée des interrupteurs opposés",
+              "feedback": "Bonne réponse. La relation est correctement appliquée."
+            },
+            {
+              "id": "b",
+              "text": "Augmenter le nombre de phases",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            },
+            {
+              "id": "c",
+              "text": "Supprimer le condensateur",
+              "feedback": "Incorrect. Reprends la définition et les hypothèses du cours."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Il prévient le court-circuit direct du bus continu."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Rapport cyclique ?",
+          "back": "α=t_on/T."
+        },
+        {
+          "id": "F2",
+          "front": "Buck idéal ?",
+          "back": "Vout=αVin."
+        },
+        {
+          "id": "F3",
+          "front": "Boost idéal ?",
+          "back": "Vout=Vin/(1−α)."
+        },
+        {
+          "id": "F4",
+          "front": "Buck-Boost inverseur idéal ?",
+          "back": "Vout=−[α/(1−α)]Vin."
+        },
+        {
+          "id": "F5",
+          "front": "Énergie d’une inductance ?",
+          "back": "E=½LI²."
+        },
+        {
+          "id": "F6",
+          "front": "Rendement ?",
+          "back": "η=Psortie/Pentrée."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Dimensionnement préliminaire d’un convertisseur Buck et Boost",
+          "instructions": [
+            "Pour un Buck 24 V vers 9 V, calculer le rapport cyclique idéal.",
+            "Pour un Boost 12 V vers 24 V, calculer le rapport cyclique idéal.",
+            "Comparer les courants d’entrée et de sortie à puissance approximativement conservée, en explicitant le rôle du rendement.",
+            "Calculer le rendement d’un convertisseur qui absorbe 80 W et fournit 72 W.",
+            "Identifier les contraintes de tension et de courant à vérifier sur l’interrupteur et la diode.",
+            "Proposer trois protections ou contrôles avant un essai sur banc."
+          ],
+          "safety": [
+            "Simulation et calcul uniquement dans cette activité.",
+            "Essais physiques uniquement sur banc isolé/protégé avec limitation de courant et arrêt d’urgence.",
+            "Décharger les condensateurs, consigner et vérifier l’absence de tension avant toute intervention."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Hacheurs (convertisseurs continu-continu)",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Un convertisseur idéal reçoit une tension continue de 48 V et alimente une charge. Pour un hacheur abaisseur, le rapport cyclique est α = 0,60. Les pertes sont négligées pour le calcul théorique.",
+        "tasks": [
+          "Calculer la tension moyenne de sortie.",
+          "Si la charge absorbe 5 A, calculer la puissance moyenne de sortie et le courant moyen d’entrée idéal.",
+          "Citer les limites à vérifier sur les composants et le montage réel."
+        ],
+        "correction": [
+          {
+            "step": "1. Tension",
+            "detail": "Pour un hacheur abaisseur idéal en conduction continue, Us = αE = 0,60 × 48 = 28,8 V."
+          },
+          {
+            "step": "2. Puissances et courant",
+            "detail": "Psortie = Us × Is = 28,8 × 5 = 144 W. En idéal, Pentrée = Psortie, donc Ientrée = 144/48 = 3 A."
+          },
+          {
+            "step": "3. Réalité",
+            "detail": "Vérifier tension/courant et pertes des interrupteurs, diode, inductance et condensateur, ondulation, fréquence de commutation, refroidissement, protections et isolement. Le résultat idéal n’est pas un dimensionnement de composant."
+          }
+        ],
+        "finalAnswer": "Us = 28,8 V ; Psortie = 144 W ; Ientrée idéal = 3 A. Le modèle suppose composants idéaux et conduction continue."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "M03-L04",
+      "moduleId": "M03",
+      "title": "Gradateurs et onduleurs autonomes",
+      "level": "intermediate",
+      "estimatedMinutes": 115,
+      "version": 1,
+      "status": "developed",
+      "objectives": [
+        "Expliquer le principe du réglage de tension alternative par angle de retard.",
+        "Décrire le fonctionnement d’un gradateur monophasé à triac ou à deux thyristors.",
+        "Calculer la valeur efficace de sortie pour une charge résistive dans le modèle idéal.",
+        "Distinguer gradateur et convertisseur alternatif-continu.",
+        "Décrire un onduleur autonome monophasé en demi-pont et en pont complet.",
+        "Interpréter fréquence, rapport cyclique, MLI et filtrage de sortie.",
+        "Identifier les risques électriques et les protections nécessaires."
+      ],
+      "prerequisites": [
+        "Notions de tension sinusoïdale, période, fréquence et valeur efficace.",
+        "Fonctionnement d’une diode, d’un thyristor et d’un interrupteur commandé.",
+        "Puissance active et loi d’Ohm.",
+        "Notions de hacheur et de commande MLI."
+      ],
+      "sections": [
+        {
+          "id": "role",
+          "type": "course",
+          "title": "1. Rôle des gradateurs et des onduleurs",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un gradateur est un convertisseur alternatif-alternatif direct : il règle la valeur efficace appliquée à une charge à partir d’une source alternative de même fréquence, sans passer par un étage continu intermédiaire. Il agit généralement en retardant l’amorçage des composants commandés à chaque alternance."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Un onduleur autonome transforme une source continue en tension alternative. Il impose la fréquence et la forme d’onde de sortie au moyen d’interrupteurs électroniques commandés. Il est utilisé dans les alimentations sans interruption, les variateurs de vitesse, les installations photovoltaïques autonomes et les alimentations AC."
+            },
+            {
+              "kind": "bullet",
+              "text": "Gradateur : entrée AC, sortie AC réglable ; la fréquence fondamentale reste celle du réseau dans le montage usuel."
+            },
+            {
+              "kind": "bullet",
+              "text": "Onduleur : entrée DC, sortie AC ; la fréquence de sortie est déterminée par la commande."
+            },
+            {
+              "kind": "professional_application",
+              "title": "Application professionnelle",
+              "text": "Le gradateur peut régler la puissance d’un chauffage résistif ou la luminosité d’une lampe compatible. L’onduleur alimente des récepteurs alternatifs à partir d’une batterie ou d’un bus continu."
+            },
+            {
+              "kind": "callout",
+              "text": "Ne pas confondre gradateur, redresseur commandé et onduleur : leurs formes d’énergie d’entrée et de sortie sont différentes."
+            }
+          ]
+        },
+        {
+          "id": "phase-control",
+          "type": "course",
+          "title": "2. Principe du gradateur monophasé",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Dans un gradateur monophasé à charge résistive, deux thyristors montés tête-bêche ou un triac commandent les deux alternances. À chaque demi-période, le composant est amorcé avec un retard angulaire α mesuré depuis le passage par zéro de la tension. Après amorçage, il conduit tant que le courant reste supérieur au courant de maintien ; avec une charge purement résistive, l’extinction se produit naturellement au passage du courant par zéro."
+            },
+            {
+              "kind": "formula",
+              "text": "ω=2πf ; α=ωtα",
+              "explanation": "ω est la pulsation en rad/s, f la fréquence en hertz, tα le retard temporel et α l’angle de retard en radians. En degrés, une période vaut 360° et une demi-période 180°."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Pour une charge résistive, la conduction s’étend de α à π pendant l’alternance positive, puis de π+α à 2π pendant l’alternance négative. Lorsque α augmente, l’intervalle de conduction diminue et la valeur efficace appliquée à la charge baisse."
+            },
+            {
+              "kind": "example",
+              "title": "Convertir un retard temporel en angle",
+              "text": "",
+              "steps": [
+                "Le réseau est à 50 Hz : T=1/f=20 ms et une demi-période vaut 10 ms.",
+                "Le retard de commande est tα=2,5 ms.",
+                "α=180°×2,5/10=45° (soit π/4 rad)."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "L’angle α est un retard de commande, pas un rapport cyclique de hacheur. Toujours préciser la convention de mesure utilisée."
+            }
+          ]
+        },
+        {
+          "id": "rms",
+          "type": "course",
+          "title": "3. Valeur efficace et puissance d’une charge résistive",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour une source sinusoïdale de valeur efficace Vs alimentant une résistance R par un gradateur idéal symétrique, la tension de charge est nulle de 0 à α, suit la sinusoïde de α à π, puis présente la demi-alternance négative correspondante. L’intégration du carré de cette tension sur une période conduit à la relation suivante."
+            },
+            {
+              "kind": "formula",
+              "text": "Vch,rms = Vs × √[(π−α+½ sin(2α))/π]",
+              "explanation": "Relation pour gradateur monophasé idéal, charge purement résistive, commande symétrique sur les deux alternances ; α en radians entre 0 et π. Vs est la valeur efficace de la sinusoïde d’entrée."
+            },
+            {
+              "kind": "formula",
+              "text": "P = Vch,rms²/R ; Ich,rms=Vch,rms/R",
+              "explanation": "Pour une résistance pure, la puissance active dissipée vaut V efficace au carré divisé par R. Les formules ne décrivent pas directement une charge inductive ou électronique non linéaire."
+            },
+            {
+              "kind": "example",
+              "title": "Gradateur alimentant une résistance",
+              "text": "",
+              "steps": [
+                "Vs=230 V, R=100 Ω et α=90°=π/2 rad.",
+                "sin(2α)=sin(π)=0 ; le facteur sous la racine vaut (π/2)/π=0,5.",
+                "Vch,rms=230×√0,5≈162,6 V.",
+                "P≈162,6²/100≈264,4 W. À pleine conduction, la puissance serait 230²/100=529 W."
+              ]
+            },
+            {
+              "kind": "callout",
+              "text": "La puissance n’est pas proportionnelle à l’angle α. Pour une résistance, elle est proportionnelle au carré de la tension efficace réellement appliquée."
+            }
+          ]
+        },
+        {
+          "id": "components",
+          "type": "course",
+          "title": "4. Composants, charges et limites du gradateur",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Le triac est un composant bidirectionnel adapté à la commande de courant alternatif. Deux thyristors montés en antiparallèle réalisent une fonction comparable, avec des commandes de gâchette séparées. Un circuit de synchronisation détecte le passage par zéro et un circuit de commande délivre les impulsions d’amorçage."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Avec une charge inductive, le courant est déphasé par rapport à la tension. Le thyristor peut continuer à conduire après le passage par zéro de la tension ; l’angle d’extinction β dépend alors de la charge et de la commande. La formule de tension efficace précédente, établie pour R pure, ne doit pas être appliquée sans adaptation."
+            },
+            {
+              "kind": "bullet",
+              "text": "Prévoir un calibre en courant et en tension adapté, ainsi qu’une marge thermique et un refroidissement approprié."
+            },
+            {
+              "kind": "bullet",
+              "text": "Étudier les perturbations harmoniques, les parasites de commutation et la compatibilité électromagnétique."
+            },
+            {
+              "kind": "bullet",
+              "text": "Un réseau RC d’amortissement (snubber) peut être nécessaire selon le composant et la charge ; son dimensionnement doit être vérifié."
+            },
+            {
+              "kind": "callout",
+              "text": "Un triac peut être détruit par surintensité, surtension ou échauffement. Le choix du composant ne se fait pas uniquement à partir du courant nominal de la charge."
+            }
+          ]
+        },
+        {
+          "id": "inverter",
+          "type": "course",
+          "title": "5. Principe de l’onduleur autonome monophasé",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Un onduleur autonome comporte une source continue, un ou plusieurs bras d’interrupteurs commandés, une commande électronique et une charge. Les interrupteurs peuvent être des MOSFET ou des IGBT selon la tension, le courant et la fréquence. Les diodes antiparallèles fournissent un chemin au courant lorsque la charge est inductive."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dans un pont complet en H, quatre interrupteurs sont disposés en deux bras. En commandant alternativement les diagonales, la tension appliquée à la charge prend idéalement les valeurs +Vdc et −Vdc. Il faut interdire la fermeture simultanée des deux interrupteurs d’un même bras, qui court-circuiterait le bus continu."
+            },
+            {
+              "kind": "formula",
+              "text": "Vcharge ∈ {+Vdc, −Vdc} (pont complet idéal, commande bipolaire) ",
+              "explanation": "Cette description correspond à une commande en onde carrée bipolaire sans temps mort ; les commutations réelles comportent des temps morts et des chutes de tension."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dans un demi-pont alimenté par un bus scindé équilibré, la tension de sortie prend idéalement +Vdc/2 ou −Vdc/2 par rapport au point milieu. Le pont complet applique une amplitude double à la charge pour le même bus continu."
+            },
+            {
+              "kind": "example",
+              "title": "Tension de sortie d’un pont complet",
+              "text": "",
+              "steps": [
+                "Le bus continu vaut Vdc=48 V.",
+                "En commande bipolaire idéale, la tension instantanée de sortie alterne entre +48 V et −48 V.",
+                "La valeur efficace de cette onde carrée bipolaire est 48 V, car son carré vaut 48² pendant toute la période."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "waveform",
+          "type": "course",
+          "title": "6. Onde carrée, fondamentale et MLI",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Une onde carrée bipolaire idéale contient la fondamentale et des harmoniques impaires. Sa valeur efficace totale est Vdc pour un pont complet, mais sa fondamentale sinusoïdale est plus faible. Pour une onde carrée symétrique ±Vdc, l’amplitude crête de la fondamentale vaut 4Vdc/π et sa valeur efficace vaut 2√2 Vdc/π."
+            },
+            {
+              "kind": "formula",
+              "text": "V1,rms = (2√2/π) Vdc ≈ 0,900 Vdc",
+              "explanation": "Fondamentale d’une onde carrée bipolaire idéale ±Vdc. Cette valeur ne doit pas être confondue avec la valeur efficace totale de l’onde carrée, égale à Vdc."
+            },
+            {
+              "kind": "paragraph",
+              "text": "La modulation de largeur d’impulsion (MLI ou PWM) fait commuter les interrupteurs à une fréquence porteuse plus élevée que la fréquence fondamentale souhaitée. En modulant les durées des impulsions, on ajuste la composante fondamentale. Un filtre LC peut atténuer les composantes de commutation afin d’obtenir une tension plus proche d’une sinusoïde."
+            },
+            {
+              "kind": "bullet",
+              "text": "La fréquence fondamentale détermine la fréquence AC fournie à la charge (par exemple 50 Hz)."
+            },
+            {
+              "kind": "bullet",
+              "text": "La fréquence de découpage influence les pertes, le bruit acoustique, les filtres et les perturbations électromagnétiques."
+            },
+            {
+              "kind": "bullet",
+              "text": "Le taux de distorsion harmonique dépend de la stratégie MLI, du filtre et de la charge."
+            },
+            {
+              "kind": "example",
+              "title": "Fondamentale d’un onduleur 48 V",
+              "text": "",
+              "steps": [
+                "Vdc=48 V pour un pont complet produisant une onde carrée ±48 V.",
+                "V1,rms≈0,900×48≈43,2 V.",
+                "La valeur efficace totale de l’onde reste 48 V ; 43,2 V correspond seulement à la fondamentale."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "control-protection",
+          "type": "course",
+          "title": "7. Commande, protections et rendement",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "La commande génère les signaux des interrupteurs, impose la fréquence et la stratégie de modulation, surveille les mesures et gère les défauts. Dans un bras d’onduleur, un temps mort est inséré entre l’arrêt d’un interrupteur et la mise en conduction de son complémentaire pour éviter le court-circuit du bus."
+            },
+            {
+              "kind": "bullet",
+              "text": "Protection contre les surintensités et courts-circuits, avec arrêt rapide et coordination des fusibles ou disjoncteurs."
+            },
+            {
+              "kind": "bullet",
+              "text": "Surveillance de la tension du bus continu, des surtensions transitoires et de la sous-tension batterie."
+            },
+            {
+              "kind": "bullet",
+              "text": "Surveillance thermique des semi-conducteurs et du dissipateur."
+            },
+            {
+              "kind": "bullet",
+              "text": "Précharge des condensateurs de bus lorsque leur capacité et la source l’exigent."
+            },
+            {
+              "kind": "bullet",
+              "text": "Mise à la terre, isolement, enveloppe, ventilation et protections différentielles selon l’architecture et les règles applicables."
+            },
+            {
+              "kind": "formula",
+              "text": "η = Psortie/Pentrée × 100 %",
+              "explanation": "Le rendement compare les puissances actives utiles et absorbées. Les pertes comprennent conduction, commutation, commande, magnétisme et filtrage."
+            },
+            {
+              "kind": "callout",
+              "text": "Le bus continu et les condensateurs peuvent rester dangereux après coupure. Une vérification d’absence de tension et une procédure de décharge sont indispensables avant intervention."
+            }
+          ]
+        },
+        {
+          "id": "method",
+          "type": "course",
+          "title": "8. Méthode de résolution et choix du convertisseur",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Pour traiter un exercice, commencer par identifier la nature de la source (AC ou DC), la nature de la charge (R, RL ou électronique), le convertisseur, la convention de mesure et les hypothèses (composants idéaux ou réels, régime permanent, commande symétrique). Relever ensuite les grandeurs connues et convertir les angles en radians lorsque la formule l’exige."
+            },
+            {
+              "kind": "bullet",
+              "text": "Pour un gradateur résistif : déterminer α, calculer Vch,rms avec la formule adaptée, puis P=V²/R."
+            },
+            {
+              "kind": "bullet",
+              "text": "Pour un onduleur : préciser demi-pont ou pont complet, Vdc, forme d’onde et fréquence ; distinguer valeur efficace totale et fondamentale."
+            },
+            {
+              "kind": "bullet",
+              "text": "Pour une charge inductive : tenir compte du déphasage, du courant de roue libre et de l’angle d’extinction ; ne pas réutiliser automatiquement les résultats de la charge résistive."
+            },
+            {
+              "kind": "bullet",
+              "text": "Pour une réalisation : vérifier composants, commande complémentaire, temps mort, protections, refroidissement et compatibilité de la charge."
+            },
+            {
+              "kind": "professional_application",
+              "title": "Diagnostic en atelier",
+              "text": "Si un onduleur affiche une tension efficace correcte mais chauffe anormalement, vérifier la forme d’onde, la fréquence de découpage, le courant de charge, le refroidissement et les pertes de commutation ; la seule mesure RMS ne suffit pas à qualifier la qualité de l’énergie."
+            },
+            {
+              "kind": "callout",
+              "text": "Les relations idéales servent à comprendre et à dimensionner au premier ordre. Les notices constructeur et les normes applicables restent indispensables pour une réalisation réelle."
+            },
+            {
+              "kind": "callout",
+              "title": "Point de vigilance — Gradateurs et onduleurs autonomes",
+              "text": "Identifie la topologie et le sens de circulation de l'énergie avant d'appliquer une formule. Distingue valeur moyenne, valeur efficace, valeur crête et fondamentale ; précise les hypothèses idéales (chutes, commutations, charge). Les condensateurs et bus DC peuvent rester chargés après coupure : applique la procédure de décharge et de vérification. Repère de contexte : pour les études de réseau, utiliser les données de l’énoncé (référence pédagogique possible 230/400 V, 50 Hz) ; exprimer les budgets en FCFA et appliquer les déclassements constructeur en ambiance chaude sahélienne. Les cas de pompage solaire et de secours par groupe électrogène doivent intégrer les conditions réelles du site."
+            },
+            {
+              "kind": "diagram",
+              "title": "Schéma de synthèse — Gradateurs et onduleurs autonomes",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 310\" role=\"img\" aria-label=\"Schéma pédagogique : Gradateurs et onduleurs autonomes\"><title>Gradateurs et onduleurs autonomes</title><rect x=\"8\" y=\"8\" width=\"944\" height=\"294\" rx=\"16\" fill=\"#ffffff\" stroke=\"#d5e2ea\"/><text x=\"480\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#12304a\">Gradateurs et onduleurs autonomes</text><rect x=\"24\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"94.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"94.0\" dy=\"0\">Source</tspan></text><path d=\"M166 144 H179\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M172 138 L179 144 L172 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"182\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"252.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"252.0\" dy=\"0\">Convertisseur</tspan></text><path d=\"M324 144 H337\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M330 138 L337 144 L330 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"340\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"410.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"410.0\" dy=\"0\">Commande</tspan></text><path d=\"M482 144 H495\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M488 138 L495 144 L488 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"498\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"568.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"568.0\" dy=\"0\">Filtrage</tspan></text><path d=\"M640 144 H653\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M646 138 L653 144 L646 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"656\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"726.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"726.0\" dy=\"0\">Charge</tspan></text><path d=\"M798 144 H811\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><path d=\"M804 138 L811 144 L804 150\" fill=\"none\" stroke=\"#245b7a\" stroke-width=\"2.5\"/><rect x=\"814\" y=\"88\" width=\"140\" height=\"112\" rx=\"12\" fill=\"#edf5fa\" stroke=\"#47728d\" stroke-width=\"2\"/><text x=\"884.0\" y=\"126\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#17374e\"><tspan x=\"884.0\" dy=\"0\">Mesure /</tspan><tspan x=\"884.0\" dy=\"20\">protection</tspan></text><text x=\"480\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" fill=\"#526b7a\">Chaîne fonctionnelle simplifiée — adapter les choix aux données et aux prescriptions du dossier technique.</text></svg>",
+              "caption": "Schéma fonctionnel pédagogique. Il ne remplace pas un schéma constructeur, un schéma normatif ou un dossier d’exécution."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "E1",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un gradateur est alimenté par un réseau de 50 Hz. Le retard temporel de commande est de 3 ms après le passage par zéro. Calculer l’angle α en degrés.",
+          "correction": {
+            "answer": "α=180°×3/10=54°.",
+            "explanation": "À 50 Hz, T=20 ms et la demi-période vaut 10 ms. L’angle de retard est le rapport du retard temporel à la demi-période multiplié par 180°."
+          }
+        },
+        {
+          "id": "E2",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Un gradateur idéal alimente une résistance R=80 Ω sous Vs=230 V efficaces. Pour α=90°, calculer la tension efficace de charge puis la puissance dissipée.",
+          "correction": {
+            "answer": "Vch≈230/√2≈162,6 V ; P≈162,6²/80≈330,5 W.",
+            "explanation": "À α=π/2, le terme sin(2α) est nul et le facteur sous la racine vaut 1/2. La puissance d’une résistance est V efficace au carré divisé par R."
+          }
+        },
+        {
+          "id": "E3",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Un chauffage résistif de 100 Ω est alimenté directement sous 230 V. Calculer sa puissance nominale, puis donner la puissance idéale lorsque le gradateur règle la tension efficace à 115 V.",
+          "correction": {
+            "answer": "Pnom=230²/100=529 W ; P réglée=115²/100=132,25 W.",
+            "explanation": "La puissance varie comme le carré de la tension efficace aux bornes de la résistance. Diviser la tension par deux divise la puissance par quatre."
+          }
+        },
+        {
+          "id": "E4",
+          "type": "conceptual",
+          "difficulty": 2,
+          "prompt": "Expliquer pourquoi la formule de tension efficace d’un gradateur résistif ne s’applique pas directement à une charge fortement inductive.",
+          "correction": {
+            "answer": "Le courant est déphasé et peut continuer après le passage par zéro de la tension ; l’extinction dépend de l’angle β et de la dynamique de la charge.",
+            "explanation": "Pour une résistance pure, courant et tension sont en phase et le thyristor s’éteint au zéro de courant, coïncidant avec le zéro de tension. Avec une inductance, ce n’est plus vrai."
+          }
+        },
+        {
+          "id": "E5",
+          "type": "numeric",
+          "difficulty": 1,
+          "prompt": "Un onduleur en pont complet idéal applique une onde carrée bipolaire ±60 V à une charge. Calculer la valeur efficace totale de cette onde.",
+          "correction": {
+            "answer": "Veff=60 V.",
+            "explanation": "La tension vaut +60 V ou −60 V ; son carré vaut toujours 3600 V². La racine de la moyenne du carré est donc 60 V."
+          }
+        },
+        {
+          "id": "E6",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Un pont complet produit une onde carrée idéale ±48 V. Calculer la valeur efficace de sa fondamentale sinusoïdale.",
+          "correction": {
+            "answer": "V1,rms=(2√2/π)×48≈43,2 V.",
+            "explanation": "La fondamentale d’une onde carrée bipolaire a une amplitude crête 4Vdc/π. Sa valeur efficace est cette amplitude divisée par √2."
+          }
+        },
+        {
+          "id": "E7",
+          "type": "conceptual",
+          "difficulty": 2,
+          "prompt": "Pourquoi faut-il insérer un temps mort entre les commandes des deux interrupteurs d’un même bras d’onduleur ?",
+          "correction": {
+            "answer": "Pour empêcher leur conduction simultanée, qui créerait un court-circuit direct du bus continu.",
+            "explanation": "Les temps de commutation et de stockage des composants ne sont pas nuls. Sans temps mort, les deux interrupteurs peuvent conduire simultanément pendant une transition."
+          }
+        },
+        {
+          "id": "E8",
+          "type": "numeric",
+          "difficulty": 2,
+          "prompt": "Un onduleur fournit 900 W à la charge et absorbe 1 000 W sur son bus continu. Calculer son rendement et les pertes totales correspondantes.",
+          "correction": {
+            "answer": "η=900/1000×100=90 % ; pertes=1000−900=100 W.",
+            "explanation": "Le rendement est le rapport de la puissance utile de sortie à la puissance absorbée. La différence correspond aux pertes du convertisseur."
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "Q1",
+          "prompt": "Un gradateur monophasé usuel transforme :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une tension alternative en une tension alternative réglable",
+              "feedback": "Exact : le gradateur est un convertisseur AC-AC direct."
+            },
+            {
+              "id": "b",
+              "text": "Une tension continue en tension alternative",
+              "feedback": "Cela décrit un onduleur, pas un gradateur."
+            },
+            {
+              "id": "c",
+              "text": "Une tension alternative en tension continue",
+              "feedback": "Cela décrit un redresseur."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Le gradateur règle la tension alternative appliquée à la charge, généralement sans changer la fréquence du réseau."
+        },
+        {
+          "id": "Q2",
+          "prompt": "Dans un gradateur résistif, si l’angle de retard α augmente :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "La durée de conduction augmente",
+              "feedback": "Non : le début de conduction est retardé."
+            },
+            {
+              "id": "b",
+              "text": "La durée de conduction diminue",
+              "feedback": "Exact : l’amorçage intervient plus tard dans chaque demi-période."
+            },
+            {
+              "id": "c",
+              "text": "La fréquence du réseau augmente",
+              "feedback": "Le gradateur ne modifie pas la fréquence du réseau."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "La conduction commence à α et s’arrête à π pour chaque demi-alternance résistive."
+        },
+        {
+          "id": "Q3",
+          "prompt": "La formule de Vch,rms en fonction de α présentée dans le cours suppose :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une charge purement résistive et une commande symétrique idéale",
+              "feedback": "Exact : ces hypothèses définissent la relation utilisée."
+            },
+            {
+              "id": "b",
+              "text": "Une charge fortement inductive quelconque",
+              "feedback": "Non : le courant inductif peut se prolonger après le zéro de tension."
+            },
+            {
+              "id": "c",
+              "text": "Un onduleur triphasé",
+              "feedback": "Non : la formule concerne un gradateur monophasé."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Les hypothèses du modèle sont essentielles ; pour une charge RL, l’angle d’extinction doit être pris en compte."
+        },
+        {
+          "id": "Q4",
+          "prompt": "Pour une résistance, la puissance active dissipée est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Veff/R",
+              "feedback": "Cette expression n’a pas l’unité d’une puissance."
+            },
+            {
+              "id": "b",
+              "text": "Veff²/R",
+              "feedback": "Exact : la loi de Joule s’écrit P=Veff²/R."
+            },
+            {
+              "id": "c",
+              "text": "R/Veff²",
+              "feedback": "Cette expression n’a pas l’unité d’une puissance."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "On utilise la valeur efficace de la tension aux bornes de la résistance."
+        },
+        {
+          "id": "Q5",
+          "prompt": "Un onduleur autonome convertit :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Une source continue en tension alternative",
+              "feedback": "Exact : il synthétise une tension AC à partir d’un bus DC."
+            },
+            {
+              "id": "b",
+              "text": "Une tension alternative en tension continue",
+              "feedback": "Cela correspond à un redresseur."
+            },
+            {
+              "id": "c",
+              "text": "Une tension alternative en une autre tension alternative uniquement par retard d’amorçage",
+              "feedback": "Cela correspond au principe d’un gradateur."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La fréquence et la forme d’onde de sortie de l’onduleur sont fixées par sa commande."
+        },
+        {
+          "id": "Q6",
+          "prompt": "Dans un pont complet idéal en commande bipolaire, la tension instantanée appliquée à la charge vaut :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "+Vdc ou −Vdc",
+              "feedback": "Exact : les diagonales sont commandées alternativement."
+            },
+            {
+              "id": "b",
+              "text": "Toujours Vdc/2",
+              "feedback": "Cette valeur ne décrit pas le pont complet bipolaire."
+            },
+            {
+              "id": "c",
+              "text": "Uniquement zéro",
+              "feedback": "Le pont applique une polarité puis l’autre à la charge."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La tension de sortie change de signe à chaque demi-période dans le modèle idéal considéré."
+        },
+        {
+          "id": "Q7",
+          "prompt": "Pour une onde carrée bipolaire ±Vdc, la valeur efficace totale est :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Vdc",
+              "feedback": "Exact : le carré de la tension est constant et égal à Vdc²."
+            },
+            {
+              "id": "b",
+              "text": "0,5 Vdc",
+              "feedback": "Non : cette valeur ne correspond pas à la RMS totale de ±Vdc."
+            },
+            {
+              "id": "c",
+              "text": "2Vdc",
+              "feedback": "Non : l’amplitude instantanée est Vdc."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "La valeur efficace totale est distincte de la valeur efficace de la seule fondamentale."
+        },
+        {
+          "id": "Q8",
+          "prompt": "Le temps mort d’un bras d’onduleur sert principalement à :",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Augmenter la tension du bus",
+              "feedback": "Le temps mort ne règle pas la tension du bus."
+            },
+            {
+              "id": "b",
+              "text": "Éviter la conduction simultanée des interrupteurs complémentaires",
+              "feedback": "Exact : il évite le court-circuit du bus pendant les transitions."
+            },
+            {
+              "id": "c",
+              "text": "Supprimer toutes les harmoniques",
+              "feedback": "Le temps mort ne supprime pas les harmoniques ; il peut même en introduire."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Le temps mort compense les délais de commutation et protège le bras contre un shoot-through."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "F1",
+          "front": "Que convertit un gradateur ?",
+          "back": "Une tension alternative en une tension alternative réglable, généralement à la même fréquence réseau."
+        },
+        {
+          "id": "F2",
+          "front": "Que représente l’angle α d’un gradateur ?",
+          "back": "Le retard d’amorçage mesuré depuis le passage par zéro de chaque alternance."
+        },
+        {
+          "id": "F3",
+          "front": "Quelle est la relation de puissance pour une résistance ?",
+          "back": "P=Veff²/R, avec Veff mesurée aux bornes de la résistance."
+        },
+        {
+          "id": "F4",
+          "front": "Que convertit un onduleur autonome ?",
+          "back": "Une source continue en tension alternative à fréquence imposée par la commande."
+        },
+        {
+          "id": "F5",
+          "front": "Quelle tension fournit un pont complet bipolaire idéal ?",
+          "back": "Une onde carrée alternant entre +Vdc et −Vdc."
+        },
+        {
+          "id": "F6",
+          "front": "Pourquoi le temps mort est-il nécessaire ?",
+          "back": "Pour éviter que les deux interrupteurs d’un même bras conduisent simultanément et court-circuitent le bus DC."
+        },
+        {
+          "id": "F7",
+          "front": "Valeur efficace totale d’une onde carrée ±Vdc ?",
+          "back": "Veff=Vdc. La fondamentale seule vaut environ 0,900 Vdc."
+        },
+        {
+          "id": "F8",
+          "front": "Pourquoi filtrer la sortie MLI ?",
+          "back": "Pour atténuer les composantes de commutation et rapprocher la tension de sortie d’une sinusoïde."
+        }
+      ],
+      "practicalActivities": [
+        {
+          "id": "PA1",
+          "title": "Étude et simulation d’un gradateur et d’un onduleur monophasés",
+          "instructions": [
+            "Travail sur schémas et simulation basse tension uniquement : identifier la source, les interrupteurs, la charge et les protections d’un gradateur monophasé.",
+            "Pour Vs=24 V efficaces, R=24 Ω et α=60°, calculer Vch,rms avec la relation du cours puis la puissance dissipée.",
+            "Comparer les résultats pour α=0°, 60°, 90° et 150° et tracer qualitativement l’évolution de la tension efficace et de la puissance.",
+            "Étudier un pont complet idéal alimenté par Vdc=24 V : représenter les états +24 V et −24 V sur une période de 20 ms (50 Hz).",
+            "Calculer la valeur efficace totale de l’onde carrée et la valeur efficace de sa fondamentale.",
+            "Dessiner les signaux de commande des interrupteurs d’un bras et montrer le temps mort entre commandes complémentaires.",
+            "Établir une fiche de contrôle : tension bus, polarité, protections, temps mort, refroidissement, isolement et décharge des condensateurs.",
+            "Rédiger une conclusion comparant les usages et les limites du gradateur et de l’onduleur."
+          ],
+          "safety": [
+            "Activité à réaliser en calcul ou simulation ; ne pas connecter un montage d’étude directement au réseau 230 V.",
+            "Tout prototype réel doit être alimenté par une source isolée et limitée en courant, avec protections et supervision d’un enseignant qualifié.",
+            "Un bus continu et ses condensateurs peuvent conserver une tension dangereuse après arrêt : appliquer une procédure de décharge et vérifier l’absence de tension avec un appareil adapté.",
+            "Ne jamais sonder un circuit de puissance avec un oscilloscope relié à la terre sans méthode de mesure et sondes différentielles adaptées."
+          ]
+        }
+      ],
+      "assessment": {
+        "passThreshold": 70,
+        "questionIds": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8"
+        ]
+      },
+      "bacSynthesis": {
+        "title": "Synthèse BAC F3 — Gradateurs et onduleurs autonomes",
+        "difficulty": 3,
+        "durationMinutes": 25,
+        "scenario": "Un convertisseur idéal reçoit une tension continue de 48 V et alimente une charge. Pour un hacheur abaisseur, le rapport cyclique est α = 0,60. Les pertes sont négligées pour le calcul théorique.",
+        "tasks": [
+          "Calculer la tension moyenne de sortie.",
+          "Si la charge absorbe 5 A, calculer la puissance moyenne de sortie et le courant moyen d’entrée idéal.",
+          "Citer les limites à vérifier sur les composants et le montage réel."
+        ],
+        "correction": [
+          {
+            "step": "1. Tension",
+            "detail": "Pour un hacheur abaisseur idéal en conduction continue, Us = αE = 0,60 × 48 = 28,8 V."
+          },
+          {
+            "step": "2. Puissances et courant",
+            "detail": "Psortie = Us × Is = 28,8 × 5 = 144 W. En idéal, Pentrée = Psortie, donc Ientrée = 144/48 = 3 A."
+          },
+          {
+            "step": "3. Réalité",
+            "detail": "Vérifier tension/courant et pertes des interrupteurs, diode, inductance et condensateur, ondulation, fréquence de commutation, refroidissement, protections et isolement. Le résultat idéal n’est pas un dimensionnement de composant."
+          }
+        ],
+        "finalAnswer": "Us = 28,8 V ; Psortie = 144 W ; Ientrée idéal = 3 A. Le modèle suppose composants idéaux et conduction continue."
+      }
+    }
+  ]
+}
